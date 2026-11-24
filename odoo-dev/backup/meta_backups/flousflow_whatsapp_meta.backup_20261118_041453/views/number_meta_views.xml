@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_whatsapp_number_form_meta" model="ir.ui.view">
+    <field name="name">flousflow.whatsapp.number.form.meta</field>
+    <field name="model">flousflow.whatsapp.number</field>
+    <field name="inherit_id" ref="flousflow_whatsapp.view_whatsapp_number_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[.//field[@name='connector_session_key']]" position="attributes">
+        <attribute name="invisible">True</attribute>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Meta Cloud API" groups="flousflow_whatsapp.group_whatsapp_admin">
+          <group>
+            <group string="WhatsApp Business Account">
+              <field name="meta_waba_id"/>
+              <field name="meta_business_id"/>
+              <field name="meta_phone_number_id"/>
+              <field name="meta_display_phone_number" readonly="1"/>
+              <field name="meta_verified_name" readonly="1"/>
+            </group>
+            <group string="Connection">
+              <field name="meta_access_token" password="True"/>
+              <field name="meta_connection_state" widget="badge"/>
+              <field name="meta_last_error" readonly="1"/>
+              <button name="action_test_meta_connection" type="object" string="Test Meta Connection" class="oe_highlight"/>
+              <button name="action_clear_meta_credentials" type="object" string="Clear Meta Credentials" confirm="Clear the Meta credentials for this number?"/>
+            </group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

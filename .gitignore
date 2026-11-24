@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+**/whatsapp-session/
+**/session-odoo19/
+node_modules/

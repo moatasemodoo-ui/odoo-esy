@@ -1,0 +1,33 @@
+{
+    'name': 'Travel & Tourism Management',
+    'version': '19.0.1.0.0',
+    'category': 'Services/Travel',
+    'summary': 'Manage travel bookings, tours, travelers, visas, flights, hotels and payments',
+    'license': 'LGPL-3',
+    'depends': ['base', 'mail', 'account', 'sale_management', 'contacts', 'web'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/sequences.xml',
+        'data/travel_seed.xml',
+        'views/travel_setup_views.xml',
+        'views/travel_booking_views.xml',
+        'views/travel_traveler_views.xml',
+        'views/travel_visa_views.xml',
+        'views/travel_reports.xml',
+        'views/res_config_settings_views.xml',
+        'reports/travel_reports.xml',
+        'reports/report_templates.xml',
+        'views/travel_menus.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'travel_tourism/static/src/js/dashboard.js',
+            'travel_tourism/static/src/xml/dashboard.xml',
+            'travel_tourism/static/src/css/dashboard.css',
+        ],
+    },
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+}

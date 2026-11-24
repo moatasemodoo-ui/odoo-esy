@@ -1,0 +1,32 @@
+{
+    'name': 'International Procurement Management',
+    'version': '19.0.1.0.0',
+    'category': 'Purchases/Operations',
+    'summary': 'Manage international sourcing, tenders, deals, letters of credit, guarantees and shipments',
+    'license': 'LGPL-3',
+    'depends': ['base', 'mail', 'purchase', 'purchase_stock', 'account', 'stock', 'web'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/sequences.xml',
+        'data/procurement_seed.xml',
+        'views/procurement_setup_views.xml',
+        'views/procurement_deal_views.xml',
+        'views/procurement_finance_views.xml',
+        'views/procurement_reports.xml',
+        'views/res_config_settings_views.xml',
+        'reports/procurement_reports.xml',
+        'reports/report_templates.xml',
+        'views/procurement_menus.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'international_procurement/static/src/js/dashboard.js',
+            'international_procurement/static/src/xml/dashboard.xml',
+            'international_procurement/static/src/css/dashboard.css',
+        ],
+    },
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+}

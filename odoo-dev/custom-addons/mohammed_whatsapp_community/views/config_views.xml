@@ -1,0 +1,43 @@
+<odoo>
+    <record id="mwc_default_config" model="mwc.whatsapp.config">
+        <field name="name">Meta Embedded Signup</field>
+        <field name="graph_api_version">v26.0</field>
+    </record>
+    <record id="view_mwc_config_form" model="ir.ui.view">
+        <field name="name">mwc.whatsapp.config.form</field>
+        <field name="model">mwc.whatsapp.config</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Connection">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>WhatsApp Business</h1>
+                        <div class="text-muted">Connect your business WhatsApp account to Odoo.</div>
+                    </div>
+                    <div class="my-3">
+                        <field name="connect_button" widget="mwc_meta_connect" nolabel="1" readonly="1" groups="base.group_system"/>
+                    </div>
+                    <group string="Provider configuration" groups="base.group_system">
+                        <group>
+                            <field name="meta_app_id"/>
+                            <field name="embedded_signup_config_id"/>
+                            <field name="partner_solution_id"/>
+                        </group>
+                        <group>
+                            <field name="meta_app_secret" password="True"/>
+                            <field name="graph_api_version"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_mwc_config" model="ir.actions.act_window">
+        <field name="name">WhatsApp Connection</field>
+        <field name="res_model">mwc.whatsapp.config</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_mwc_config_form"/>
+        <field name="res_id" ref="mwc_default_config"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

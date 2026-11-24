@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mohammed_whatsapp_enterprise.WhatsAppPanel">
+        <div class="o_mwe_whatsapp">
+            <button class="o_mwe_float_button" t-on-click="togglePanel" title="WhatsApp">
+                <i class="fa fa-whatsapp"/>
+            </button>
+            <div t-if="state.open" class="o_mwe_panel">
+                <div class="o_mwe_header">
+                    <strong>Mohammed WhatsApp</strong>
+                    <button t-on-click="togglePanel">×</button>
+                </div>
+                <div class="o_mwe_body">
+                    <div class="o_mwe_contacts">
+                        <div t-foreach="state.conversations" t-as="c" t-key="c.id"
+                             class="o_mwe_contact" t-on-click="() => selectConversation(c)">
+                            <strong t-esc="c.name"/>
+                            <small t-esc="c.phone || ''"/>
+                        </div>
+                    </div>
+                    <div class="o_mwe_chat">
+                        <t t-if="state.selected">
+                            <div class="o_mwe_chat_title" t-esc="state.selected.name"/>
+                            <div class="o_mwe_messages">
+                                <div t-foreach="state.messages" t-as="msg" t-key="msg.id"
+                                     t-att-class="'o_mwe_message ' + msg.direction">
+                                    <span t-esc="msg.body"/>
+                                </div>
+                            </div>
+                            <div class="o_mwe_send">
+                                <input t-model="state.text" placeholder="اكتب رسالتك..."/>
+                                <button t-on-click="sendMessage">إرسال</button>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="o_mwe_empty">اختر محادثة</div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

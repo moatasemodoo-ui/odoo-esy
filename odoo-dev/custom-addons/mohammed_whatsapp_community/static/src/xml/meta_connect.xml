@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mohammed_whatsapp_community.MetaConnect">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <button type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="state.busy || !state.ready"
+                    t-on-click="onConnect">
+                <t t-if="state.busy">جاري التجهيز...</t>
+                <t t-elif="state.connected">تم الربط</t>
+                <t t-else="">ربط WhatsApp مع Meta</t>
+            </button>
+            <span t-if="state.connected" class="text-success">
+                <i class="fa fa-check-circle me-1"/> متصل
+            </span>
+            <span t-elif="loadError" class="text-danger" role="status">
+                تعذر تجهيز الربط. راجع إعدادات التطبيق.
+            </span>
+        </div>
+    </t>
+</templates>

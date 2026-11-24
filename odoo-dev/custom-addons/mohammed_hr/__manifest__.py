@@ -1,0 +1,30 @@
+{
+    "name": "Mohammed HR - Employee & Payroll Management",
+    "version": "19.0.2.0.0",
+    "category": "Human Resources/Payroll",
+    "summary": "Employee management, payroll, advances, rewards, penalties, dashboard and reports",
+    "author": "Mohammed HR",
+    "license": "LGPL-3",
+    "depends": ["hr", "account", "mail", "web"],
+    "data": [
+        "security/mohammed_hr_groups.xml",
+        "security/ir.model.access.csv",
+        "data/sequence.xml",
+        "views/company_views.xml",
+        "views/hr_employee_views.xml",
+        "views/hr_documents_views.xml",
+        "views/payroll_views.xml",
+        "views/report_views.xml",
+        "views/menu.xml",
+        "report/payslip_report.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "mohammed_hr/static/src/js/dashboard.js",
+            "mohammed_hr/static/src/xml/dashboard.xml",
+            "mohammed_hr/static/src/scss/dashboard.scss",
+        ],
+    },
+    "application": True,
+    "installable": True,
+}

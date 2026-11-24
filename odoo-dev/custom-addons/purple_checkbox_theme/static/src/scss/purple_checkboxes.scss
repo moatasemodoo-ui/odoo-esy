@@ -1,0 +1,21 @@
+/* High-specificity override for Odoo's native and list-row checkboxes. */
+.o_web_client .o-checkbox > input.form-check-input:checked,
+.o_web_client .o_list_view .o_list_record_selector input[type="checkbox"]:checked,
+.o_web_client .o_list_view thead input[type="checkbox"]:checked,
+.o_web_client input.form-check-input[type="checkbox"]:checked {
+    accent-color: #d9579a !important;
+    background-color: #d9579a !important;
+    border-color: #f08abd !important;
+    box-shadow: 0 0 0 0.12rem rgba(217, 87, 154, 0.3) !important;
+}
+
+.o_web_client .o-checkbox > input.form-check-input:not(:checked),
+.o_web_client .o_list_view input[type="checkbox"]:not(:checked) {
+    accent-color: #f08abd !important;
+    border-color: #f08abd !important;
+}
+
+/* Hide the horizontal app/menu sections only while the home launcher is open. */
+body:has(.o_home_menu) .o_main_navbar .o_menu_sections {
+    display: none !important;
+}

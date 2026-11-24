@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="whatsapp_connector.WhatsAppChatField">
+        <div class="o_whatsapp_live_chat">
+            <div class="o_whatsapp_live_chat_messages" t-ref="messages">
+                <div t-if="state.loading" class="text-muted o_whatsapp_chat_loading">Loading messages…</div>
+                <t t-foreach="state.messages" t-as="message" t-key="message.id">
+                    <div t-if="message.direction === 'inbound'" class="o_whatsapp_live_message_row o_whatsapp_live_message_incoming">
+                        <div class="o_whatsapp_live_bubble">
+                            <div class="o_whatsapp_live_body"><t t-esc="message.body || 'Media message'"/></div>
+                            <div class="o_whatsapp_live_meta"><t t-esc="formatTime(message.message_date)"/></div>
+                        </div>
+                    </div>
+                    <div t-else="" class="o_whatsapp_live_message_row o_whatsapp_live_message_outgoing">
+                        <div class="o_whatsapp_live_bubble">
+                            <div class="o_whatsapp_live_body"><t t-esc="message.body || 'Media message'"/></div>
+                            <div class="o_whatsapp_live_meta">
+                                <t t-esc="formatTime(message.message_date)"/>
+                                <span t-if="message.status" t-esc="message.status"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <div t-if="!state.loading &amp;&amp; !state.messages.length" class="o_whatsapp_chat_empty">
+                    No messages yet
+                </div>
+            </div>
+            <div t-if="state.windowOpen" class="o_whatsapp_live_chat_composer">
+                <textarea class="form-control o_whatsapp_live_chat_input"
+                    rows="2"
+                    placeholder="Type a message…"
+                    t-model="state.draft"
+                    t-on-keydown="onKeydown"/>
+                <button type="button" class="btn btn-primary o_whatsapp_live_send"
+                    title="Send"
+                    t-att-disabled="state.sending || !state.draft.trim()"
+                    t-on-click="sendMessage">
+                    <i class="fa fa-paper-plane"/>
+                </button>
+            </div>
+            <div t-else="" class="alert alert-info mb-0">
+                The 24-hour customer service window is closed. You can reply here after the customer messages you, or send an approved template.
+            </div>
+        </div>
+    </t>
+</templates>

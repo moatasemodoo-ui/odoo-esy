@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_inventory_count_report" model="ir.actions.report">
+        <field name="name">تقرير جرد المخزون</field>
+        <field name="model">stock.inventory.count.pro</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_inventory_count_pro.inventory_count_report_document</field>
+        <field name="report_file">stock_inventory_count_pro.inventory_count_report_document</field>
+        <field name="binding_model_id" ref="model_stock_inventory_count_pro"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

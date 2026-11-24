@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_whatsapp_new_conversation_form" model="ir.ui.view">
+        <field name="name">whatsapp.new.conversation.form</field>
+        <field name="model">whatsapp.new.conversation</field>
+        <field name="arch" type="xml">
+            <form string="New WhatsApp Conversation">
+                <group>
+                    <field name="partner_id" options="{'no_create': True}"/>
+                    <field name="name" invisible="partner_id"/>
+                    <field name="phone" placeholder="9677XXXXXXXX"/>
+                </group>
+                <footer>
+                    <button name="action_open_conversation" type="object" string="Open Conversation" class="oe_highlight"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_whatsapp_new_conversation" model="ir.actions.act_window">
+        <field name="name">New Conversation</field>
+        <field name="res_model">whatsapp.new.conversation</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_whatsapp_new_conversation_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

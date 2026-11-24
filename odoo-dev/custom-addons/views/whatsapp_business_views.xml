@@ -1,0 +1,80 @@
+<odoo>
+    <record id="view_partner_form_whatsapp_button" model="ir.ui.view">
+        <field name="name">res.partner.form.whatsapp.button</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_whatsapp" type="object" class="oe_stat_button" icon="fa-whatsapp">
+                    <div class="o_stat_info"><span class="o_stat_text">WhatsApp</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_form_whatsapp_button" model="ir.ui.view">
+        <field name="name">sale.order.form.whatsapp.button</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp" invisible="not partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_move_form_whatsapp_button" model="ir.ui.view">
+        <field name="name">account.move.form.whatsapp.button</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp" invisible="not partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_form_whatsapp_button" model="ir.ui.view">
+        <field name="name">purchase.order.form.whatsapp.button</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp" invisible="not partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_form_whatsapp_button" model="ir.ui.view">
+        <field name="name">crm.lead.form.whatsapp.button</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp" invisible="not phone and not partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_whatsapp_button" model="ir.ui.view">
+        <field name="name">project.task.form.whatsapp.button</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp" invisible="not partner_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_picking_form_whatsapp_button" model="ir.ui.view">
+        <field name="name">stock.picking.form.whatsapp.button</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_whatsapp" type="object" string="WhatsApp" icon="fa-whatsapp" invisible="not partner_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

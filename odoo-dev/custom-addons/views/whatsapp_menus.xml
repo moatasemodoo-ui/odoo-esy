@@ -1,0 +1,34 @@
+<odoo>
+    <record id="action_whatsapp_conversations" model="ir.actions.act_window">
+        <field name="name">Conversations</field>
+        <field name="res_model">whatsapp.conversation</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+    <record id="action_whatsapp_messages" model="ir.actions.act_window">
+        <field name="name">Messages</field>
+        <field name="res_model">whatsapp.message</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_whatsapp_conversation_search" model="ir.ui.view">
+        <field name="name">whatsapp.conversation.search</field>
+        <field name="model">whatsapp.conversation</field>
+        <field name="arch" type="xml">
+            <search string="Search Conversations">
+                <field name="name"/><field name="phone"/><field name="partner_id"/>
+                <filter name="open" string="Open" domain="[('state','=','open')]"/>
+                <filter name="closed" string="Closed" domain="[('state','=','closed')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_partner" string="Contact" context="{'group_by':'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <menuitem id="menu_whatsapp_root" name="WhatsApp" sequence="35" groups="base.group_user"/>
+    <menuitem id="menu_whatsapp_new_conversation" name="New Conversation" parent="menu_whatsapp_root" action="action_whatsapp_new_conversation" sequence="5"/>
+    <menuitem id="menu_whatsapp_conversations" name="Inbox" parent="menu_whatsapp_root" action="action_whatsapp_conversations" sequence="10"/>
+    <menuitem id="menu_whatsapp_messages" name="Messages" parent="menu_whatsapp_root" action="action_whatsapp_messages" sequence="20"/>
+    <menuitem id="menu_whatsapp_templates" name="Message Templates" parent="menu_whatsapp_root" action="action_whatsapp_templates" sequence="30"/>
+    <menuitem id="menu_whatsapp_template_rules" name="Template Rules" parent="menu_whatsapp_root" action="action_whatsapp_template_rules" sequence="40" groups="base.group_system"/>
+</odoo>

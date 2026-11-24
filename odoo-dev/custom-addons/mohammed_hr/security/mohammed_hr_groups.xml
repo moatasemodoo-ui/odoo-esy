@@ -1,0 +1,10 @@
+<odoo>
+  <record id="group_mhr_user" model="res.groups">
+    <field name="name">مسؤول شؤون الموظفين</field>
+    <field name="implied_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+  </record>
+  <record id="group_mhr_manager" model="res.groups">
+    <field name="name">مدير شؤون الموظفين</field>
+    <field name="implied_ids" eval="[(4, ref('group_mhr_user'))]"/>
+  </record>
+</odoo>

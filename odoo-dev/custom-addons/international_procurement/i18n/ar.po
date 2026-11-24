@@ -1,0 +1,218 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo International Procurement\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_procurement_root
+msgid "International Procurement"
+msgstr "المشتريات الخارجية"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_operations
+msgid "Procurement Operations"
+msgstr "عمليات المشتريات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_deals
+msgid "Deals and Tenders"
+msgstr "الصفقات والمناقصات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_shipments
+msgid "Shipments and Customs"
+msgstr "الشحن والتخليص الجمركي"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_finance
+msgid "Trade Finance"
+msgstr "تمويل التجارة"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_lcs
+msgid "Letters of Credit"
+msgstr "الاعتمادات المستندية"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_guarantees
+msgid "Bank Guarantees"
+msgstr "الضمانات البنكية"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_payments
+msgid "Payments"
+msgstr "المدفوعات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_reports
+msgid "Reports"
+msgstr "التقارير"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_deal_analysis
+msgid "Deal Analysis"
+msgstr "تحليل الصفقات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_lc_analysis
+msgid "LC Exposure"
+msgstr "تعرض الاعتمادات المستندية"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_guarantee_analysis
+msgid "Guarantee Exposure"
+msgstr "تعرض الضمانات البنكية"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_expiring_guarantees
+msgid "Expiring Guarantees"
+msgstr "الضمانات القريبة من الانتهاء"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_upcoming_shipments
+msgid "Upcoming Shipments"
+msgstr "الشحنات القادمة"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_configuration
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_types
+msgid "Procurement Types"
+msgstr "أنواع المشتريات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_categories
+msgid "Categories"
+msgstr "الفئات"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_incoterms
+msgid "Incoterms"
+msgstr "شروط التجارة الدولية"
+
+#. module: international_procurement
+#: model:ir.ui.menu,name:international_procurement.menu_international_ports
+msgid "Ports and Airports"
+msgstr "الموانئ والمطارات"
+
+#. module: international_procurement
+#: model:res.groups,name:international_procurement.group_international_procurement_user
+msgid "International Procurement User"
+msgstr "مستخدم المشتريات الخارجية"
+
+#. module: international_procurement
+#: model:res.groups,name:international_procurement.group_international_procurement_manager
+msgid "International Procurement Manager"
+msgstr "مدير المشتريات الخارجية"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__title
+msgid "Title"
+msgstr "عنوان الصفقة"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__procurement_method
+msgid "Procurement Method"
+msgstr "طريقة الشراء"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__procurement_type_id
+msgid "Procurement Type"
+msgstr "نوع المشتريات"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__category_id
+msgid "Category"
+msgstr "الفئة"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__requester_id
+msgid "Requester"
+msgstr "مقدم الطلب"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__buyer_id
+msgid "Buyer"
+msgstr "مسؤول المشتريات"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__vendor_id
+msgid "Awarded Supplier"
+msgstr "المورد المرشح"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__origin_country_id
+msgid "Country of Origin"
+msgstr "بلد المنشأ"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__quotation_deadline
+msgid "Quotation Deadline"
+msgstr "آخر موعد لاستلام العروض"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__expected_delivery_date
+msgid "Expected Delivery Date"
+msgstr "تاريخ التسليم المتوقع"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__agreement_number
+msgid "Agreement Number"
+msgstr "رقم الاتفاقية"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__incoterm_id
+msgid "Incoterm"
+msgstr "شرط التجارة الدولية"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__loading_port_id
+msgid "Port of Loading"
+msgstr "ميناء الشحن"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__discharge_port_id
+msgid "Port of Discharge"
+msgstr "ميناء التفريغ"
+
+#. module: international_procurement
+#: model:ir.model.fields,field_description:international_procurement.field_international_purchase_deal__amount_total
+msgid "Amount Total"
+msgstr "الإجمالي"
+
+#. module: international_procurement
+#: model_terms:ir.ui.view,arch_db:international_procurement.view_international_deal_form
+msgid "Send RFQ"
+msgstr "إرسال طلب عرض سعر"
+
+#. module: international_procurement
+#: model_terms:ir.ui.view,arch_db:international_procurement.view_international_deal_form
+msgid "Open Tender"
+msgstr "فتح المناقصة"
+
+#. module: international_procurement
+#: model_terms:ir.ui.view,arch_db:international_procurement.view_international_deal_form
+msgid "Start Evaluation"
+msgstr "بدء التقييم"
+
+#. module: international_procurement
+#: model_terms:ir.ui.view,arch_db:international_procurement.view_international_deal_form
+msgid "Award Supplier"
+msgstr "ترسية المورد"
+
+#. module: international_procurement
+#: model_terms:ir.ui.view,arch_db:international_procurement.view_international_deal_form
+msgid "Create Purchase Order"
+msgstr "إنشاء أمر شراء"

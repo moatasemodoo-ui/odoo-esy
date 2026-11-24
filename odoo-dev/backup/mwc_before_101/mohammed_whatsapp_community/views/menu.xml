@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_mwc_inbox" model="ir.actions.client">
+        <field name="name">WhatsApp Inbox</field>
+        <field name="tag">mwc_whatsapp.inbox</field>
+    </record>
+    <menuitem id="menu_mwc_root" name="WhatsApp" sequence="35" groups="base.group_user"/>
+    <menuitem id="menu_mwc_inbox" name="Inbox" parent="menu_mwc_root" action="action_mwc_inbox" sequence="1" groups="base.group_user"/>
+    <menuitem id="menu_mwc_templates" name="Approved Templates" parent="menu_mwc_root" action="action_mwc_templates" sequence="20" groups="base.group_user"/>
+    <menuitem id="menu_mwc_accounts" name="WhatsApp Accounts" parent="menu_mwc_root" action="action_mwc_accounts" sequence="30" groups="base.group_system"/>
+    <menuitem id="menu_mwc_config" name="Meta Setup" parent="menu_mwc_root" action="action_mwc_config" sequence="40" groups="base.group_system"/>
+</odoo>

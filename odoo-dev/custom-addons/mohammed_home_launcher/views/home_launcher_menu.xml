@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_mohammed_home_launcher" model="ir.actions.client">
+        <field name="name">مركز التطبيقات</field>
+        <field name="tag">mohammed_home_launcher</field>
+    </record>
+
+    <menuitem
+        id="menu_mohammed_home_launcher"
+        name="مركز التطبيقات"
+        action="action_mohammed_home_launcher"
+        sequence="1"
+    />
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inventory_count_user,inventory.count.user,model_stock_inventory_count_pro,stock.group_stock_user,1,1,1,0
+access_inventory_count_line_user,inventory.count.line.user,model_stock_inventory_count_pro_line,stock.group_stock_user,1,1,1,0
+access_inventory_count_team_user,inventory.count.team.user,model_custom_stock_inventory_team,stock.group_stock_user,1,1,1,0

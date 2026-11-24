@@ -1,0 +1,49 @@
+
+/* Arabic RTL - Odoo 19 Community */
+html:has(body.o_rtl) .o_web_client,
+html:has(body.o_rtl) .o_web_client .o_action_manager,
+html:has(body.o_rtl) .o_web_client .o_content,
+html:has(body.o_rtl) .o_web_client .o_form_view,
+html:has(body.o_rtl) .o_web_client .o_list_view,
+html:has(body.o_rtl) .o_web_client .o_list_table,
+html:has(body.o_rtl) .o_web_client .o_kanban_view {
+    direction: rtl !important;
+}
+
+html:has(body.o_rtl) .o_form_view,
+html:has(body.o_rtl) .o_list_view,
+html:has(body.o_rtl) .o_list_table,
+html:has(body.o_rtl) .o_content {
+    text-align: right !important;
+}
+
+/* Form labels and fields */
+html:has(body.o_rtl) .o_form_view .o_group,
+html:has(body.o_rtl) .o_form_view .o_inner_group,
+html:has(body.o_rtl) .o_form_view .o_wrap_field {
+    direction: rtl !important;
+}
+
+/* List table columns */
+html:has(body.o_rtl) .o_list_view table,
+html:has(body.o_rtl) .o_list_view th,
+html:has(body.o_rtl) .o_list_view td {
+    direction: rtl !important;
+    text-align: right !important;
+}
+/* Minimal navbar while the app grid is open */
+body:has(.o_min_app_grid_menu) .o_main_navbar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body:has(.o_min_app_grid_menu) .o_main_navbar .o_menu_brand,
+body:has(.o_min_app_grid_menu) .o_main_navbar .o_menu_sections {
+    display: none !important;
+}
+
+body:has(.o_min_app_grid_menu) .o_main_navbar .o_navbar_apps_menu,
+body:has(.o_min_app_grid_menu) .o_main_navbar .o_menu_systray {
+    visibility: visible !important;
+}

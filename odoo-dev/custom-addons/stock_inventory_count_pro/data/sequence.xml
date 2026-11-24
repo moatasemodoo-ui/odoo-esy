@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_stock_inventory_count" model="ir.sequence">
+        <field name="name">Inventory Count</field>
+        <field name="code">stock.inventory.count.pro</field>
+        <field name="prefix">INV-COUNT-</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

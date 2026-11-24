@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mwc_config_system,mwc.config.system,model_mwc_whatsapp_config,base.group_system,1,1,1,1
+access_mwc_account_user,mwc.account.user,model_mwc_whatsapp_account,base.group_user,1,0,0,0
+access_mwc_account_system,mwc.account.system,model_mwc_whatsapp_account,base.group_system,1,1,1,1
+access_mwc_conversation_user,mwc.conversation.user,model_mwc_whatsapp_conversation,base.group_user,1,1,1,0
+access_mwc_message_user,mwc.message.user,model_mwc_whatsapp_message,base.group_user,1,0,0,0
+access_mwc_template_user,mwc.template.user,model_mwc_whatsapp_template,base.group_user,1,0,0,0
+access_mwc_template_system,mwc.template.system,model_mwc_whatsapp_template,base.group_system,1,1,1,1

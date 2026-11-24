@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_whatsapp_compose_wizard_form" model="ir.ui.view">
+        <field name="name">whatsapp.compose.wizard.form</field>
+        <field name="model">whatsapp.compose.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send WhatsApp Message">
+                <group>
+                    <field name="conversation_id"/>
+                    <field name="send_mode" widget="radio"/>
+                    <field name="template_id" invisible="send_mode != 'template'" required="send_mode == 'template'" readonly="template_rule_id" options="{'no_create': True}"/>
+                    <field name="template_parameters" invisible="send_mode != 'template'" placeholder="Enter each variable on a separate line..."/>
+                    <field name="template_rule_id" invisible="1"/>
+                    <field name="business_model" invisible="1"/>
+                    <field name="business_res_id" invisible="1"/>
+                    <field name="report_record_path" invisible="1"/>
+                    <field name="report_id" invisible="send_mode != 'template'" readonly="template_rule_id" options="{'no_create': True}"/>
+                    <field name="body" placeholder="Write your message..." invisible="send_mode != 'text'" required="send_mode == 'text'"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="oe_highlight"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

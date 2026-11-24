@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mhr_loan_user,mhr.loan user,model_mhr_loan,group_mhr_user,1,1,1,0
+access_mhr_loan_manager,mhr.loan manager,model_mhr_loan,group_mhr_manager,1,1,1,1
+access_mhr_installment_user,mhr.installment user,model_mhr_loan_installment,group_mhr_user,1,1,1,0
+access_mhr_adjustment_user,mhr.adjustment user,model_mhr_adjustment,group_mhr_user,1,1,1,0
+access_mhr_adjustment_manager,mhr.adjustment manager,model_mhr_adjustment,group_mhr_manager,1,1,1,1
+access_mhr_batch_user,mhr.batch user,model_mhr_payroll_batch,group_mhr_user,1,1,1,0
+access_mhr_payslip_user,mhr.payslip user,model_mhr_payslip,group_mhr_user,1,1,1,0

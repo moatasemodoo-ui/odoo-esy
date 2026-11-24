@@ -1,0 +1,587 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo WhatsApp Business 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Business"
+msgstr "واتساب للأعمال"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Conversations"
+msgstr "محادثات واتساب"
+
+#. module: whatsapp_connector
+msgid "Conversations"
+msgstr "المحادثات"
+
+#. module: whatsapp_connector
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: whatsapp_connector
+msgid "Approved Templates"
+msgstr "القوالب المعتمدة"
+
+#. module: whatsapp_connector
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: whatsapp_connector
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: whatsapp_connector
+msgid "State"
+msgstr "الحالة"
+
+#. module: whatsapp_connector
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: whatsapp_connector
+msgid "Closed"
+msgstr "مغلقة"
+
+#. module: whatsapp_connector
+msgid "Received"
+msgstr "مستلمة"
+
+#. module: whatsapp_connector
+msgid "Sent"
+msgstr "مرسلة"
+
+#. module: whatsapp_connector
+msgid "Delivered"
+msgstr "تم التسليم"
+
+#. module: whatsapp_connector
+msgid "Read"
+msgstr "مقروءة"
+
+#. module: whatsapp_connector
+msgid "Failed"
+msgstr "فشل الإرسال"
+
+#. module: whatsapp_connector
+msgid "Queued"
+msgstr "في قائمة الإرسال"
+
+#. module: whatsapp_connector
+msgid "Send Message"
+msgstr "إرسال رسالة"
+
+#. module: whatsapp_connector
+msgid "Open Chat"
+msgstr "فتح المحادثة"
+
+#. module: whatsapp_connector
+msgid "Conversation History"
+msgstr "سجل المحادثة"
+
+#. module: whatsapp_connector
+msgid "Close Conversation"
+msgstr "إغلاق المحادثة"
+
+#. module: whatsapp_connector
+msgid "Reopen Conversation"
+msgstr "إعادة فتح المحادثة"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Conversation"
+msgstr "محادثة واتساب"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Message"
+msgstr "رسالة واتساب"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Templates"
+msgstr "قوالب واتساب"
+
+#. module: whatsapp_connector
+msgid "Template"
+msgstr "القالب"
+
+#. module: whatsapp_connector
+msgid "Template Name"
+msgstr "اسم القالب"
+
+#. module: whatsapp_connector
+msgid "Template ID"
+msgstr "معرّف القالب"
+
+#. module: whatsapp_connector
+msgid "Language"
+msgstr "اللغة"
+
+#. module: whatsapp_connector
+msgid "Category"
+msgstr "الفئة"
+
+#. module: whatsapp_connector
+msgid "Utility"
+msgstr "خدمي"
+
+#. module: whatsapp_connector
+msgid "Marketing"
+msgstr "تسويقي"
+
+#. module: whatsapp_connector
+msgid "Authentication"
+msgstr "مصادقة"
+
+#. module: whatsapp_connector
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: whatsapp_connector
+msgid "Pending"
+msgstr "قيد المراجعة"
+
+#. module: whatsapp_connector
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: whatsapp_connector
+msgid "Paused"
+msgstr "متوقف مؤقتاً"
+
+#. module: whatsapp_connector
+msgid "Disabled"
+msgstr "معطل"
+
+#. module: whatsapp_connector
+msgid "Unknown"
+msgstr "غير معروف"
+
+#. module: whatsapp_connector
+msgid "Approved Template Body"
+msgstr "نص القالب المعتمد"
+
+#. module: whatsapp_connector
+msgid "Templates are managed and approved in Meta Business Manager. Use Sync Templates in Odoo Settings to refresh this list."
+msgstr "تُدار القوالب وتُعتمد في مدير أعمال Meta. استخدم مزامنة القوالب من إعدادات أودو لتحديث القائمة."
+
+#. module: whatsapp_connector
+msgid "Send WhatsApp Message"
+msgstr "إرسال رسالة واتساب"
+
+#. module: whatsapp_connector
+msgid "Compose WhatsApp Message"
+msgstr "كتابة رسالة واتساب"
+
+#. module: whatsapp_connector
+msgid "Free-form text"
+msgstr "رسالة نصية حرة"
+
+#. module: whatsapp_connector
+msgid "Approved template"
+msgstr "قالب معتمد"
+
+#. module: whatsapp_connector
+msgid "One positional parameter per line, in the same order as the approved Meta template."
+msgstr "أدخل قيمة واحدة في كل سطر، وبالترتيب نفسه لمتغيرات قالب Meta المعتمد."
+
+#. module: whatsapp_connector
+msgid "Enter one parameter value per line for variables in the template body."
+msgstr "أدخل قيمة واحدة في كل سطر لمتغيرات نص القالب."
+
+#. module: whatsapp_connector
+msgid "Write your message..."
+msgstr "اكتب رسالتك..."
+
+#. module: whatsapp_connector
+msgid "Enter each variable on a separate line..."
+msgstr "أدخل كل متغير في سطر منفصل..."
+
+#. module: whatsapp_connector
+msgid "Phone Number ID"
+msgstr "معرّف رقم الهاتف"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Business Account ID"
+msgstr "معرّف حساب واتساب للأعمال"
+
+#. module: whatsapp_connector
+msgid "Access Token"
+msgstr "رمز الوصول"
+
+#. module: whatsapp_connector
+msgid "Graph API version"
+msgstr "إصدار Graph API"
+
+#. module: whatsapp_connector
+msgid "Webhook Verify Token"
+msgstr "رمز التحقق من Webhook"
+
+#. module: whatsapp_connector
+msgid "Meta App Secret"
+msgstr "الرمز السري لتطبيق Meta"
+
+#. module: whatsapp_connector
+msgid "Webhook URL"
+msgstr "رابط Webhook"
+
+#. module: whatsapp_connector
+msgid "Test Connection"
+msgstr "اختبار الاتصال"
+
+#. module: whatsapp_connector
+msgid "Sync Templates"
+msgstr "مزامنة القوالب"
+
+#. module: whatsapp_connector
+msgid "Connection"
+msgstr "الاتصال"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Cloud API"
+msgstr "واجهة WhatsApp Cloud API"
+
+#. module: whatsapp_connector
+msgid "The Odoo webhook must be publicly reachable over HTTPS. Subscribe the WhatsApp Business Account to the messages webhook field in Meta."
+msgstr "يجب أن يكون Webhook أودو متاحاً عبر الإنترنت باستخدام HTTPS. اشترك في حقل messages لحساب واتساب للأعمال ضمن إعدادات Webhook في Meta."
+
+#. module: whatsapp_connector
+msgid "Enter the Phone Number ID and access token first."
+msgstr "أدخل معرّف رقم الهاتف ورمز الوصول أولاً."
+
+#. module: whatsapp_connector
+msgid "WhatsApp connection is active"
+msgstr "اتصال واتساب نشط"
+
+#. module: whatsapp_connector
+msgid "%(name)s (%(phone)s) connected successfully."
+msgstr "تم الاتصال بنجاح: %(name)s (%(phone)s)."
+
+#. module: whatsapp_connector
+msgid "Enter the WhatsApp Business Account ID and access token first."
+msgstr "أدخل معرّف حساب واتساب للأعمال ورمز الوصول أولاً."
+
+#. module: whatsapp_connector
+msgid "Meta connection failed: %s"
+msgstr "فشل الاتصال بـ Meta: %s"
+
+#. module: whatsapp_connector
+msgid "Could not connect to Meta: %s"
+msgstr "تعذر الاتصال بـ Meta: %s"
+
+#. module: whatsapp_connector
+msgid "Meta template sync failed: %s"
+msgstr "فشلت مزامنة القوالب من Meta: %s"
+
+#. module: whatsapp_connector
+msgid "Templates synchronized"
+msgstr "تمت مزامنة القوالب"
+
+#. module: whatsapp_connector
+msgid "%s templates loaded from Meta."
+msgstr "تم تحميل %s قالباً من Meta."
+
+#. module: whatsapp_connector
+msgid "Configure the WhatsApp Business Account ID and access token in Settings."
+msgstr "أدخل معرّف حساب واتساب للأعمال ورمز الوصول في الإعدادات."
+
+#. module: whatsapp_connector
+msgid "Configure the WhatsApp Phone Number ID and Access Token in Settings first."
+msgstr "أدخل معرّف رقم واتساب ورمز الوصول في الإعدادات أولاً."
+
+#. module: whatsapp_connector
+msgid "Only outgoing messages can be sent."
+msgstr "يمكن إرسال الرسائل الصادرة فقط."
+
+#. module: whatsapp_connector
+msgid "Only approved templates can be sent."
+msgstr "يمكن إرسال القوالب المعتمدة فقط."
+
+#. module: whatsapp_connector
+msgid "The 24-hour customer service window has expired. Send an approved template to contact this customer."
+msgstr "انتهت نافذة خدمة العملاء البالغة 24 ساعة. أرسل قالباً معتمداً للتواصل مع هذا العميل."
+
+#. module: whatsapp_connector
+msgid "WhatsApp API error: %s"
+msgstr "خطأ في WhatsApp API: %s"
+
+#. module: whatsapp_connector
+msgid "Could not connect to WhatsApp: %s"
+msgstr "تعذر الاتصال بواتساب: %s"
+
+#. module: whatsapp_connector
+msgid "Select an approved template."
+msgstr "اختر قالباً معتمداً."
+
+#. module: whatsapp_connector
+msgid "Enter a message to send."
+msgstr "أدخل رسالة لإرسالها."
+
+#. module: whatsapp_connector
+msgid "A conversation already exists for this phone number."
+msgstr "توجد محادثة مسبقاً مع رقم الهاتف هذا."
+
+#. module: whatsapp_connector
+msgid "This WhatsApp message was already received."
+msgstr "تم استلام رسالة واتساب هذه مسبقاً."
+
+#. module: whatsapp_connector
+msgid "This template name and language already exists."
+msgstr "يوجد هذا القالب باللغة نفسها مسبقاً."
+
+#. module: whatsapp_connector
+msgid "Message delivery failed"
+msgstr "فشل تسليم الرسالة"
+
+#. module: whatsapp_connector
+msgid "Phone Number ID from your Meta WhatsApp app."
+msgstr "معرّف رقم الهاتف من تطبيق WhatsApp في Meta."
+
+#. module: whatsapp_connector
+msgid "WABA ID is used to import your approved message templates."
+msgstr "يُستخدم معرّف WABA لاستيراد قوالب الرسائل المعتمدة."
+
+#. module: whatsapp_connector
+msgid "Permanent or system-user access token. Treat this as a secret."
+msgstr "رمز وصول دائم أو رمز مستخدم نظام. احتفظ به سرياً."
+
+#. module: whatsapp_connector
+msgid "Check that Meta accepts the Phone Number ID and access token."
+msgstr "تحقق من قبول Meta لمعرّف رقم الهاتف ورمز الوصول."
+
+#. module: whatsapp_connector
+msgid "Conversation"
+msgstr "المحادثة"
+
+#. module: whatsapp_connector
+msgid "Last Customer Message Date"
+msgstr "تاريخ آخر رسالة من العميل"
+
+#. module: whatsapp_connector
+msgid "Status"
+msgstr "الحالة"
+
+#. module: whatsapp_connector
+msgid "Failure Reason"
+msgstr "سبب الفشل"
+
+#. module: whatsapp_connector
+msgid "Company"
+msgstr "الشركة"
+
+#. module: whatsapp_connector
+msgid "Add a phone or mobile number to the customer first."
+msgstr "أضف رقم هاتف أو جوال للعميل أولاً."
+
+#. module: whatsapp_connector
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. module: whatsapp_connector
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: whatsapp_connector
+msgid "In Appeal"
+msgstr "قيد الاستئناف"
+
+#. module: whatsapp_connector
+msgid "Pending Deletion"
+msgstr "بانتظار الحذف"
+
+#. module: whatsapp_connector
+msgid "Deleted"
+msgstr "محذوف"
+
+#. module: whatsapp_connector
+msgid "Limit Exceeded"
+msgstr "تم تجاوز الحد"
+
+#. module: whatsapp_connector
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: whatsapp_connector
+msgid "Submit / Update on Meta"
+msgstr "إرسال إلى Meta / تحديثه"
+
+#. module: whatsapp_connector
+msgid "Template Body"
+msgstr "نص القالب"
+
+#. module: whatsapp_connector
+msgid "Write the message body. Use {{1}}, {{2}}, etc. for variables."
+msgstr "اكتب نص الرسالة واستخدم {{1}} و{{2}} وهكذا للمتغيرات."
+
+#. module: whatsapp_connector
+msgid "One sample value per line, matching {{1}}, {{2}}, etc."
+msgstr "أدخل قيمة نموذجية واحدة في كل سطر حسب ترتيب {{1}} و{{2}} وهكذا."
+
+#. module: whatsapp_connector
+msgid "New and edited templates are submitted to Meta for review. Only approved templates can be sent. Use Sync Templates to refresh their status."
+msgstr "تُرسل القوالب الجديدة والمعدلة إلى Meta للمراجعة. لا يمكن إرسال إلا القوالب المعتمدة. استخدم مزامنة القوالب لتحديث حالتها."
+
+#. module: whatsapp_connector
+msgid "Template name must use lowercase letters, numbers, and underscores only."
+msgstr "يجب أن يتكون اسم القالب من أحرف صغيرة وأرقام وشرطات سفلية فقط."
+
+#. module: whatsapp_connector
+msgid "Enter the template body before submitting it to Meta."
+msgstr "أدخل نص القالب قبل إرساله إلى Meta."
+
+#. module: whatsapp_connector
+msgid "Template variables must be numbered consecutively from {{1}}."
+msgstr "يجب ترقيم متغيرات القالب بالتسلسل بدءاً من {{1}}."
+
+#. module: whatsapp_connector
+msgid "Add one sample value for every numbered variable before submitting."
+msgstr "أضف قيمة نموذجية لكل متغير مرقم قبل الإرسال."
+
+#. module: whatsapp_connector
+msgid "Meta returned an unreadable response while submitting the template."
+msgstr "أعاد Meta استجابة غير قابلة للقراءة أثناء إرسال القالب."
+
+#. module: whatsapp_connector
+msgid "Meta rejected the template request: %s"
+msgstr "رفضت Meta طلب القالب: %s"
+
+#. module: whatsapp_connector
+msgid "Template submitted to Meta"
+msgstr "تم إرسال القالب إلى Meta"
+
+#. module: whatsapp_connector
+msgid "Meta received the template. Its status is %s; refresh templates after review."
+msgstr "استلمت Meta القالب. حالته %s؛ حدّث القوالب بعد المراجعة."
+
+#. module: whatsapp_connector
+msgid "Inbox"
+msgstr "صندوق الوارد"
+
+#. module: whatsapp_connector
+msgid "Message Templates"
+msgstr "قوالب الرسائل"
+
+#. module: whatsapp_connector
+msgid "Document Header"
+msgstr "مرفق القالب"
+
+#. module: whatsapp_connector
+msgid "PDF document"
+msgstr "ملف PDF"
+
+#. module: whatsapp_connector
+msgid "No header"
+msgstr "بدون ترويسة"
+
+#. module: whatsapp_connector
+msgid "PDF Attachment"
+msgstr "إرفاق ملف PDF"
+
+#. module: whatsapp_connector
+msgid "Meta App ID"
+msgstr "معرّف تطبيق Meta"
+
+#. module: whatsapp_connector
+msgid "Attach a PDF file to this document-header template."
+msgstr "أرفق ملف PDF بهذا القالب ذي ترويسة المستند."
+
+#. module: whatsapp_connector
+msgid "Only valid PDF files can be attached to a template."
+msgstr "يمكن إرفاق ملفات PDF صالحة فقط بالقالب."
+
+#. module: whatsapp_connector
+msgid "The PDF file cannot exceed 100 MB."
+msgstr "يجب ألا يتجاوز حجم ملف PDF مقدار 100 ميجابايت."
+
+#. module: whatsapp_connector
+msgid "Enter the Meta App ID in WhatsApp Settings before submitting a PDF template."
+msgstr "أدخل معرّف تطبيق Meta في إعدادات واتساب قبل إرسال قالب PDF."
+
+#. module: whatsapp_connector
+msgid "Template Rules"
+msgstr "قواعد القوالب"
+
+#. module: whatsapp_connector
+msgid "Business Model"
+msgstr "نوع المستند"
+
+#. module: whatsapp_connector
+msgid "Approved WhatsApp Template"
+msgstr "قالب واتساب المعتمد"
+
+#. module: whatsapp_connector
+msgid "PDF Report"
+msgstr "تقرير PDF"
+
+#. module: whatsapp_connector
+msgid "Report Record Path"
+msgstr "مسار سجل التقرير"
+
+#. module: whatsapp_connector
+msgid "Automatic Values"
+msgstr "القيم التلقائية"
+
+#. module: whatsapp_connector
+msgid "Template Variable"
+msgstr "متغير القالب"
+
+#. module: whatsapp_connector
+msgid "Odoo Field Path"
+msgstr "مسار حقل أودو"
+
+#. module: whatsapp_connector
+msgid "Choose a WhatsApp template with a PDF document header when a PDF report is configured."
+msgstr "اختر قالب واتساب بترويسة مستند PDF عند تحديد تقرير PDF."
+
+#. module: whatsapp_connector
+msgid "Set a report record path when the PDF report uses a different model."
+msgstr "حدد مسار سجل التقرير عندما يستخدم تقرير PDF نموذجاً مختلفاً."
+
+#. module: whatsapp_connector
+msgid "Set a report record path in the WhatsApp Template Rules setup."
+msgstr "حدد مسار سجل التقرير في إعداد قواعد قوالب واتساب."
+
+#. module: whatsapp_connector
+msgid "The configured report record path is invalid."
+msgstr "مسار سجل التقرير المحدد غير صالح."
+
+#. module: whatsapp_connector
+msgid "The configured report record path did not find a record for this PDF report."
+msgstr "لم يعثر مسار سجل التقرير المحدد على سجل لهذا التقرير."
+
+#. module: whatsapp_connector
+msgid "Map every template variable in the WhatsApp Template Rules setup."
+msgstr "اربط كل متغير في إعداد قواعد قوالب واتساب."
+
+#. module: whatsapp_connector
+msgid "New Conversation"
+msgstr "محادثة جديدة"
+
+#. module: whatsapp_connector
+msgid "WhatsApp Number"
+msgstr "رقم واتساب"
+
+#. module: whatsapp_connector
+msgid "Open Conversation"
+msgstr "فتح المحادثة"
+
+#. module: whatsapp_connector
+msgid "New WhatsApp message"
+msgstr "رسالة واتساب جديدة"
+
+#. module: whatsapp_connector
+msgid "Select a contact with a phone number or enter the WhatsApp number."
+msgstr "اختر جهة اتصال لها رقم هاتف أو أدخل رقم واتساب."
+
+#. module: whatsapp_connector
+msgid "Enter a valid WhatsApp phone number with its country code."
+msgstr "أدخل رقم واتساب صحيحاً مع رمز الدولة."
+
+#. module: whatsapp_connector
+msgid "Choose a template with a PDF document header to attach the business report."
+msgstr "اختر قالباً بترويسة PDF لإرفاق تقرير المستند."
+
+#. module: whatsapp_connector
+msgid "Choose template mode to send the configured business report."
+msgstr "اختر وضع القالب لإرسال تقرير المستند المحدد."

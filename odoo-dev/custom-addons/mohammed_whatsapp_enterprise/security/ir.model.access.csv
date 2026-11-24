@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_whatsapp_template_user,whatsapp.template.user,model_mohammed_whatsapp_template,base.group_user,1,1,1,1
+access_whatsapp_conversation_user,whatsapp.conversation.user,model_mohammed_whatsapp_conversation,base.group_user,1,1,1,1
+access_whatsapp_message_user,whatsapp.message.user,model_mohammed_whatsapp_message,base.group_user,1,1,1,1
