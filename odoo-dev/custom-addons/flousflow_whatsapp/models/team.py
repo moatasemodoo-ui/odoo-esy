@@ -83,14 +83,16 @@ class FlousflowWhatsappTeam(models.Model):
         local = now.replace(tzinfo=timezone.utc).astimezone(tz) if tz else now
         weekday = str(local.weekday())
         hour = local.hour + local.minute / 60.0
-        today = local.date()
         for attendance in calendar.attendance_ids:
             if attendance.dayofweek != weekday:
                 continue
-            if attendance.date_from and attendance.date_from > today:
-                continue
-            if attendance.date_to and attendance.date_to < today:
-                continue
+            # Odoo 19: resource.calendar.attendance has no date_from /
+            # date_to (those fields exist only on resource.calendar.leaves).
+            # Attendance lines are day-of-week + hours only, so there is
+            # no validity-date check to apply here. Accessing
+            # attendance.date_from raised AttributeError and broke every
+            # inbound message (ingest -> assign_available_agent ->
+            # is_working_now) and the assignment crons with HTTP 500.
             if attendance.hour_from <= hour < attendance.hour_to:
                 return True
         return False
