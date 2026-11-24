@@ -10,713 +10,918 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
+#. module: mohammed_hr
 msgid "Employee Evaluation"
 msgstr "تقييم موظف"
 
+#. module: mohammed_hr
 msgid "Employee Evaluation Line"
 msgstr "بند تقييم موظف"
 
+#. module: mohammed_hr
 msgid "أرصدة الإجازات"
 msgstr "أرصدة الإجازات"
 
+#. module: mohammed_hr
 msgid "أضف بنود التقييم قبل الإرسال."
 msgstr "أضف بنود التقييم قبل الإرسال."
 
+#. module: mohammed_hr
 msgid "أنواع الإجازات"
 msgstr "أنواع الإجازات"
 
+#. module: mohammed_hr
 msgid "إجازة بدون أجر"
 msgstr "إجازة بدون أجر"
 
+#. module: mohammed_hr
 msgid "إجازة سنوية"
 msgstr "إجازة سنوية"
 
+#. module: mohammed_hr
 msgid "إجازة مرضية"
 msgstr "إجازة مرضية"
 
+#. module: mohammed_hr
 msgid "إرسال للتقييم"
 msgstr "إرسال للتقييم"
 
+#. module: mohammed_hr
 msgid "إعادة كمسودة"
 msgstr "إعادة كمسودة"
 
+#. module: mohammed_hr
 msgid "إلغاء"
 msgstr "إلغاء"
 
+#. module: mohammed_hr
 msgid "اعتماد"
 msgstr "اعتماد"
 
+#. module: mohammed_hr
 msgid "الإجازات"
 msgstr "الإجازات"
 
+#. module: mohammed_hr
 msgid "الإعدادات"
 msgstr "الإعدادات"
 
+#. module: mohammed_hr
 msgid "إعدادات الحسابات"
 msgstr "إعدادات الحسابات"
 
+#. module: mohammed_hr
 msgid "البدلات الشهرية"
 msgstr "البدلات الشهرية"
 
+#. module: mohammed_hr
 msgid "التقدير"
 msgstr "التقدير"
 
+#. module: mohammed_hr
 msgid "التقييم"
 msgstr "التقييم"
 
+#. module: mohammed_hr
 msgid "التقييمات"
 msgstr "التقييمات"
 
+#. module: mohammed_hr
 msgid "التقارير"
 msgstr "التقارير"
 
+#. module: mohammed_hr
 msgid "الحالة"
 msgstr "الحالة"
 
+#. module: mohammed_hr
 msgid "الحضور"
 msgstr "الحضور"
 
+#. module: mohammed_hr
 msgid "الحضور والإجازات والتقييم"
 msgstr "الحضور والإجازات والتقييم"
 
+#. module: mohammed_hr
 msgid "الدرجة (0-5)"
 msgstr "الدرجة (0-5)"
 
+#. module: mohammed_hr
 msgid "الدرجة الإجمالية (0-5)"
 msgstr "الدرجة الإجمالية (0-5)"
 
+#. module: mohammed_hr
 msgid "الدرجة يجب أن تكون بين 0 و 5."
 msgstr "الدرجة يجب أن تكون بين 0 و 5."
 
+#. module: mohammed_hr
 msgid "الراتب الشهري"
 msgstr "الراتب الشهري"
 
+#. module: mohammed_hr
 msgid "الرصيد المتبقي (أيام)"
 msgstr "الرصيد المتبقي (أيام)"
 
+#. module: mohammed_hr
 msgid "الرواتب"
 msgstr "الرواتب"
 
+#. module: mohammed_hr
 msgid "الرواتب والسلف"
 msgstr "الرواتب والسلف"
 
+#. module: mohammed_hr
 msgid "الساعات المتوقعة حسب التقويم"
 msgstr "الساعات المتوقعة حسب التقويم"
 
+#. module: mohammed_hr
 msgid "السلف"
 msgstr "السلف"
 
+#. module: mohammed_hr
 msgid "الشركة"
 msgstr "الشركة"
 
+#. module: mohammed_hr
 msgid "المقيّم"
 msgstr "المقيّم"
 
+#. module: mohammed_hr
 msgid "المكافآت والجزاءات"
 msgstr "المكافآت والجزاءات"
 
+#. module: mohammed_hr
 msgid "الملاحظات"
 msgstr "الملاحظات"
 
+#. module: mohammed_hr
 msgid "الموظف"
 msgstr "الموظف"
 
+#. module: mohammed_hr
 msgid "الموظفون"
 msgstr "الموظفون"
 
+#. module: mohammed_hr
 msgid "الهدف / المعيار"
 msgstr "الهدف / المعيار"
 
+#. module: mohammed_hr
 msgid "الهدف المطلوب"
 msgstr "الهدف المطلوب"
 
+#. module: mohammed_hr
 msgid "الوزن (%)"
 msgstr "الوزن (%)"
 
+#. module: mohammed_hr
 msgid "الوزن يجب أن يكون بين 0 و 100."
 msgstr "الوزن يجب أن يكون بين 0 و 100."
 
+#. module: mohammed_hr
 msgid "بنود التقييم"
 msgstr "بنود التقييم"
 
+#. module: mohammed_hr
 msgid "تاريخ النهاية يجب أن يكون بعد تاريخ البداية."
 msgstr "تاريخ النهاية يجب أن يكون بعد تاريخ البداية."
 
+#. module: mohammed_hr
 msgid "تجميع"
 msgstr "تجميع"
 
+#. module: mohammed_hr
 msgid "تخصم من الراتب"
 msgstr "تخصم من الراتب"
 
+#. module: mohammed_hr
 msgid "تسجيل دخول / خروج"
 msgstr "تسجيل دخول / خروج"
 
+#. module: mohammed_hr
 msgid "تعليق"
 msgstr "تعليق"
 
+#. module: mohammed_hr
 msgid "تقرير الرواتب"
 msgstr "تقرير الرواتب"
 
+#. module: mohammed_hr
 msgid "تقرير السلف والأرصدة"
 msgstr "تقرير السلف والأرصدة"
 
+#. module: mohammed_hr
 msgid "تقرير المكافآت والجزاءات"
 msgstr "تقرير المكافآت والجزاءات"
 
+#. module: mohammed_hr
 msgid "تقرير تسليم الرواتب"
 msgstr "تقرير تسليم الرواتب"
 
+#. module: mohammed_hr
 msgid "تقييم"
 msgstr "تقييم"
 
+#. module: mohammed_hr
 msgid "تقييمات الموظفين"
 msgstr "تقييمات الموظفين"
 
+#. module: mohammed_hr
 msgid "تم تسجيل الخروج لهذا السجل مسبقاً."
 msgstr "تم تسجيل الخروج لهذا السجل مسبقاً."
 
+#. module: mohammed_hr
 msgid "جديد"
 msgstr "جديد"
 
+#. module: mohammed_hr
 msgid "جيد"
 msgstr "جيد"
 
+#. module: mohammed_hr
 msgid "جيد جداً"
 msgstr "جيد جداً"
 
+#. module: mohammed_hr
 msgid "حدد المقيّم قبل الإرسال."
 msgstr "حدد المقيّم قبل الإرسال."
 
+#. module: mohammed_hr
 msgid "دقائق التأخير"
 msgstr "دقائق التأخير"
 
+#. module: mohammed_hr
 msgid "رمز الرواتب"
 msgstr "رمز الرواتب"
 
+#. module: mohammed_hr
 msgid "سلف الموظفين"
 msgstr "سلف الموظفين"
 
+#. module: mohammed_hr
 msgid "طلبات الإجازة"
 msgstr "طلبات الإجازة"
 
+#. module: mohammed_hr
 msgid "ضعيف"
 msgstr "ضعيف"
 
+#. module: mohammed_hr
 msgid "كشوف الرواتب"
 msgstr "كشوف الرواتب"
 
+#. module: mohammed_hr
 msgid "لا يمكن إلغاء تقييم معتمد؛ أعد فتحه كمسودة أولاً إن لزم."
 msgstr "لا يمكن إلغاء تقييم معتمد؛ أعد فتحه كمسودة أولاً إن لزم."
 
+#. module: mohammed_hr
 msgid "لوحة التحكم"
 msgstr "لوحة التحكم"
 
+#. module: mohammed_hr
 msgid "مجموع أوزان بنود التقييم لا يجوز أن يتجاوز 100."
 msgstr "مجموع أوزان بنود التقييم لا يجوز أن يتجاوز 100."
 
+#. module: mohammed_hr
 msgid "مرسل للتقييم"
 msgstr "مرسل للتقييم"
 
+#. module: mohammed_hr
 msgid "مسودة"
 msgstr "مسودة"
 
+#. module: mohammed_hr
 msgid "مسير الرواتب"
 msgstr "مسير الرواتب"
 
+#. module: mohammed_hr
 msgid "مسيرات الرواتب"
 msgstr "مسيرات الرواتب"
 
+#. module: mohammed_hr
 msgid "معتمد"
 msgstr "معتمد"
 
+#. module: mohammed_hr
 msgid "مقبول"
 msgstr "مقبول"
 
+#. module: mohammed_hr
 msgid "ملاحظات"
 msgstr "ملاحظات"
 
+#. module: mohammed_hr
 msgid "ملاحظة"
 msgstr "ملاحظة"
 
+#. module: mohammed_hr
 msgid "ملغى"
 msgstr "ملغى"
 
+#. module: mohammed_hr
 msgid "ممتاز"
 msgstr "ممتاز"
 
+#. module: mohammed_hr
 msgid "من تاريخ"
 msgstr "من تاريخ"
 
+#. module: mohammed_hr
 msgid "إلى تاريخ"
 msgstr "إلى تاريخ"
 
+#. module: mohammed_hr
 msgid "نقاط التحسين"
 msgstr "نقاط التحسين"
 
+#. module: mohammed_hr
 msgid "نقاط القوة"
 msgstr "نقاط القوة"
 
+#. module: mohammed_hr
 msgid "وقت الخروج يجب أن يكون بعد وقت الدخول."
 msgstr "وقت الخروج يجب أن يكون بعد وقت الدخول."
 
+#. module: mohammed_hr
 msgid "يوجد تسجيل دخول مفتوح لهذا الموظف؛ سجّل الخروج أولاً."
 msgstr "يوجد تسجيل دخول مفتوح لهذا الموظف؛ سجّل الخروج أولاً."
 
+#. module: mohammed_hr
 msgid "مدير الموظف المباشر افتراضياً، ويمكن تغييره."
 msgstr "مدير الموظف المباشر افتراضياً، ويمكن تغييره."
 
+#. module: mohammed_hr
 msgid "مجموع ساعات العمل في تقويم الموظف ليوم الدخول. صفر في أيام العطل الأسبوعية أو عند غياب التقويم."
 msgstr "مجموع ساعات العمل في تقويم الموظف ليوم الدخول. صفر في أيام العطل الأسبوعية أو عند غياب التقويم."
 
+#. module: mohammed_hr
 msgid "الفرق بين وقت الدخول الفعلي وأول وقت عمل في تقويم الموظف لذلك اليوم، بالدقائق. صفر عند الحضور في الوقت أو قبله."
 msgstr "الفرق بين وقت الدخول الفعلي وأول وقت عمل في تقويم الموظف لذلك اليوم، بالدقائق. صفر عند الحضور في الوقت أو قبله."
 
+#. module: mohammed_hr
 msgid "عند تفعيلها تعتبر أيام هذا النوع من الإجازات غير مدفوعة الأجر، ويُرجع إليها عند احتساب الرواتب."
 msgstr "عند تفعيلها تعتبر أيام هذا النوع من الإجازات غير مدفوعة الأجر، ويُرجع إليها عند احتساب الرواتب."
 
+#. module: mohammed_hr
 msgid "رمز مختصر لهذا النوع يستخدم عند ربط الإجازات بكشوف الرواتب، مثال: ANNUAL."
 msgstr "رمز مختصر لهذا النوع يستخدم عند ربط الإجازات بكشوف الرواتب، مثال: ANNUAL."
 
+#. module: mohammed_hr
 msgid "أيام الرصيد المعتمد لهذا الموظف في هذا النوع مطروحاً منها الإجازات المعتمدة. في طلب مسودة يظهر الرصيد المتاح قبل هذا الطلب، وفي طلب معتمد يظهر الرصيد بعد خصم هذا الطلب."
 msgstr "أيام الرصيد المعتمد لهذا الموظف في هذا النوع مطروحاً منها الإجازات المعتمدة. في طلب مسودة يظهر الرصيد المتاح قبل هذا الطلب، وفي طلب معتمد يظهر الرصيد بعد خصم هذا الطلب."
 
+#. module: mohammed_hr
 msgid "المتوسط المرجح لدرجات البنود حسب أوزانها. صفر عند غياب البنود أو غياب الأوزان."
 msgstr "المتوسط المرجح لدرجات البنود حسب أوزانها. صفر عند غياب البنود أو غياب الأوزان."
 
+#. module: mohammed_hr
 msgid "أيام الإجازة بدون أجر"
 msgstr "أيام الإجازة بدون أجر"
 
+#. module: mohammed_hr
 msgid "خصم الإجازة بدون أجر"
 msgstr "خصم الإجازة بدون أجر"
 
+#. module: mohammed_hr
 msgid "تطبيق خصم الإجازة بدون أجر"
 msgstr "تطبيق خصم الإجازة بدون أجر"
 
+#. module: mohammed_hr
 msgid "إجازات بدون أجر المحتسبة"
 msgstr "إجازات بدون أجر المحتسبة"
 
+#. module: mohammed_hr
 msgid "أيام الحضور"
 msgstr "أيام الحضور"
 
+#. module: mohammed_hr
 msgid "أيام الغياب (حسب الحضور)"
 msgstr "أيام الغياب (حسب الحضور)"
 
+#. module: mohammed_hr
 msgid "أيام التأخير"
 msgstr "أيام التأخير"
 
+#. module: mohammed_hr
 msgid "مجموع دقائق التأخير"
 msgstr "مجموع دقائق التأخير"
 
+#. module: mohammed_hr
 msgid "الإجازات بدون أجر والحضور"
 msgstr "الإجازات بدون أجر والحضور"
 
+#. module: mohammed_hr
 msgid "مجموع أيام الإجازات المعتمدة بدون أجر المتداخلة مع فترة الكشف، بعد تنسيب الإجازات المتداخلة جزئياً."
 msgstr "مجموع أيام الإجازات المعتمدة بدون أجر المتداخلة مع فترة الكشف، بعد تنسيب الإجازات المتداخلة جزئياً."
 
+#. module: mohammed_hr
 msgid "الراتب الشهري / 30 × أيام الإجازة بدون أجر. يُخصم من صافي الراتب."
 msgstr "الراتب الشهري / 30 × أيام الإجازة بدون أجر. يُخصم من صافي الراتب."
 
+#. module: mohammed_hr
 msgid "عند تفعيله يُحتسب خصم الإجازة بدون أجر في هذا الكشف (الراتب الشهري / 30 × الأيام) للإجازات من الأنواع المفعّل فيها «تخصم من الراتب». عند إيقافه لا يُطبَّق أي خصم في هذا الكشف."
 msgstr "عند تفعيله يُحتسب خصم الإجازة بدون أجر في هذا الكشف (الراتب الشهري / 30 × الأيام) للإجازات من الأنواع المفعّل فيها «تخصم من الراتب». عند إيقافه لا يُطبَّق أي خصم في هذا الكشف."
 
+#. module: mohammed_hr
 msgid "ملاحظة: لم يُطبَّق خصم الإجازة بدون أجر في هذا الكشف باختيار المستخدم."
 msgstr "ملاحظة: لم يُطبَّق خصم الإجازة بدون أجر في هذا الكشف باختيار المستخدم."
 
+#. module: mohammed_hr
 msgid "الإجازات المعتمدة بدون أجر التي احتُسب خصمها في هذا الكشف."
 msgstr "الإجازات المعتمدة بدون أجر التي احتُسب خصمها في هذا الكشف."
 
+#. module: mohammed_hr
 msgid "عدد الأيام المميزة التي سجّل فيها الموظف دخولاً خلال فترة الكشف."
 msgstr "عدد الأيام المميزة التي سجّل فيها الموظف دخولاً خلال فترة الكشف."
 
+#. module: mohammed_hr
 msgid "أيام العمل المتوقعة حسب تقويم الموظف خلال الفترة ناقص أيام الحضور. صفر عند غياب التقويم."
 msgstr "أيام العمل المتوقعة حسب تقويم الموظف خلال الفترة ناقص أيام الحضور. صفر عند غياب التقويم."
 
+#. module: mohammed_hr
 msgid "عدد أيام الحضور التي تجاوز فيها وقت الدخول بداية الدوام (mhr_late_minutes أكبر من صفر)."
 msgstr "عدد أيام الحضور التي تجاوز فيها وقت الدخول بداية الدوام (mhr_late_minutes أكبر من صفر)."
 
+#. module: mohammed_hr
 msgid "مجموع mhr_late_minutes لكل تسجيلات الحضور خلال فترة الكشف."
 msgstr "مجموع mhr_late_minutes لكل تسجيلات الحضور خلال فترة الكشف."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "<strong>الفترة:</strong>"
 msgstr "<strong>الفترة:</strong>"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "<strong>الموظف:</strong>"
 msgstr "<strong>الموظف:</strong>"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "<strong>رقم الكشف:</strong>"
 msgstr "<strong>رقم الكشف:</strong>"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "Employee Advance / Loan"
 msgstr "سلفة / قرض موظف"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "Employee Payslip"
 msgstr "كشف راتب موظف"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "Employee Penalty or Reward"
 msgstr "جزاء أو مكافأة موظف"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "Loan Installment"
 msgstr "قسط سلفة"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "Mohammed HR"
 msgstr "Mohammed HR"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "Payroll Batch"
 msgstr "مسير رواتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "أدخل عدد الأيام أو الساعات."
 msgstr "أدخل عدد الأيام أو الساعات."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "أدخل مبلغاً وعدداً صحيحاً للأقساط."
 msgstr "أدخل مبلغاً وعدداً صحيحاً للأقساط."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "أقساط السلف"
 msgstr "أقساط السلف"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "أكمل إعداد حساب مصروف الرواتب، الرواتب المستحقة، السلف، ودفتر اليومية في إعدادات الشركة."
 msgstr "أكمل إعداد حساب مصروف الرواتب، الرواتب المستحقة، السلف، ودفتر اليومية في إعدادات الشركة."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "أنشئ كشوف الرواتب أولاً."
 msgstr "أنشئ كشوف الرواتب أولاً."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "أيام التأخير / مجموع دقائق التأخير"
 msgstr "أيام التأخير / مجموع دقائق التأخير"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "أيام)"
 msgstr "أيام)"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "إجمالي المستحق"
 msgstr "إجمالي المستحق"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "إجمالي صافي كشوف الرواتب"
 msgstr "إجمالي صافي كشوف الرواتب"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "إغلاق"
 msgstr "إغلاق"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "إنشاء كشوف الموظفين"
 msgstr "إنشاء كشوف الموظفين"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "اعتماد المسير"
 msgstr "اعتماد المسير"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "اعتماد وإنشاء الأقساط"
 msgstr "اعتماد وإنشاء الأقساط"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "اعتماد وإنشاء القيد"
 msgstr "اعتماد وإنشاء القيد"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "البدلات"
 msgstr "البدلات"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "البيان"
 msgstr "البيان"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "التسليم والقيود"
 msgstr "التسليم والقيود"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "التفاصيل"
 msgstr "التفاصيل"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "الجزاءات المالية"
 msgstr "الجزاءات المالية"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "الجزاءات والخصومات"
 msgstr "الجزاءات والخصومات"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "الجزاءات والمكافآت"
 msgstr "الجزاءات والمكافآت"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "الراتب الأساسي"
 msgstr "الراتب الأساسي"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "الرواتب حسب الشهر"
 msgstr "الرواتب حسب الشهر"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "القسط الشهري"
 msgstr "القسط الشهري"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "المبلغ"
 msgstr "المبلغ"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "المكافآت"
 msgstr "المكافآت"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "الموظفون النشطون"
 msgstr "الموظفون النشطون"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "الوصول السريع"
 msgstr "الوصول السريع"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "بانتظار التسليم"
 msgstr "بانتظار التسليم"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "بتاريخ"
 msgstr "بتاريخ"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "تأكيد تسليم الراتب"
 msgstr "تأكيد تسليم الراتب"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "تحديث البيانات"
 msgstr "تحديث البيانات"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "تحليل الرواتب"
 msgstr "تحليل الرواتب"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "تحليل السلف"
 msgstr "تحليل السلف"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "تحليل المكافآت والجزاءات"
 msgstr "تحليل المكافآت والجزاءات"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "تسليم الرواتب"
 msgstr "تسليم الرواتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "تسليم راتب: %s"
 msgstr "تسليم راتب: %s"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "تم التسليم"
 msgstr "تم التسليم"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "تم التسليم بواسطة:"
 msgstr "تم التسليم بواسطة:"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "تم تسجيل تسليم الراتب بواسطة %s بتاريخ %s"
 msgstr "تم تسجيل تسليم الراتب بواسطة %s بتاريخ %s"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "جاري تحميل المؤشرات..."
 msgstr "جاري تحميل المؤشرات..."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "جدول الأقساط"
 msgstr "جدول الأقساط"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "حالة التسليم:"
 msgstr "حالة التسليم:"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "حالة الرواتب"
 msgstr "حالة الرواتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "حدد الحساب الافتراضي لدفتر اليومية المستخدم في تسليم الرواتب."
 msgstr "حدد الحساب الافتراضي لدفتر اليومية المستخدم في تسليم الرواتب."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "حدد الحساب الافتراضي لدفتر اليومية."
 msgstr "حدد الحساب الافتراضي لدفتر اليومية."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "حدد حساب الجزاءات في إعدادات Mohammed HR قبل اعتماد هذا الكشف."
 msgstr "حدد حساب الجزاءات في إعدادات Mohammed HR قبل اعتماد هذا الكشف."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "حركات بانتظار الاعتماد"
 msgstr "حركات بانتظار الاعتماد"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "حساب إيراد/تسوية الجزاءات"
 msgstr "حساب إيراد/تسوية الجزاءات"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "حساب رواتب مستحقة"
 msgstr "حساب رواتب مستحقة"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "حساب سلف الموظفين"
 msgstr "حساب سلف الموظفين"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "حساب مصروف الرواتب"
 msgstr "حساب مصروف الرواتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "حساب مصروف المكافآت"
 msgstr "حساب مصروف المكافآت"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "حسابات الرواتب"
 msgstr "حسابات الرواتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "خصم إجازة بدون أجر ("
 msgstr "خصم إجازة بدون أجر ("
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "دفتر يومية الرواتب"
 msgstr "دفتر يومية الرواتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "دقيقة"
 msgstr "دقيقة"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "رصيد السلف القائمة"
 msgstr "رصيد السلف القائمة"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "رقم السلفة"
 msgstr "رقم السلفة"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "رواتب بانتظار التسليم"
 msgstr "رواتب بانتظار التسليم"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "سلفة مصروفة"
 msgstr "سلفة مصروفة"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "صافي الراتب"
 msgstr "صافي الراتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "صرف السلفة"
 msgstr "صرف السلفة"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "عدد الأشهر"
 msgstr "عدد الأشهر"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "عدد الأيام/الساعات"
 msgstr "عدد الأيام/الساعات"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "في السلفة المرنة، أدخل الأقساط يدوياً ويجب أن يساوي مجموعها مبلغ السلفة."
 msgstr "في السلفة المرنة، أدخل الأقساط يدوياً ويجب أن يساوي مجموعها مبلغ السلفة."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "قيد استحقاق الراتب"
 msgstr "قيد استحقاق الراتب"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "قيد تسليم الراتب"
 msgstr "قيد تسليم الراتب"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "قيد صرف السلفة"
 msgstr "قيد صرف السلفة"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "قيمة الخصم لا يمكن أن تكون سالبة."
 msgstr "قيمة الخصم لا يمكن أن تكون سالبة."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "قيمة خصم الغياب/التأخير"
 msgstr "قيمة خصم الغياب/التأخير"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "كشف راتب الموظف"
 msgstr "كشف راتب الموظف"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "لا يمكن إغلاق السلفة قبل تسوية الرصيد المتبقي."
 msgstr "لا يمكن إغلاق السلفة قبل تسوية الرصيد المتبقي."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "لا يمكن إلغاء سلفة لها قيد مرحل؛ اعكس القيد أولاً."
 msgstr "لا يمكن إلغاء سلفة لها قيد مرحل؛ اعكس القيد أولاً."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "لا يمكن إلغاء كشف مرتبط بقيود محاسبية؛ اعكس القيود أولاً."
 msgstr "لا يمكن إلغاء كشف مرتبط بقيود محاسبية؛ اعكس القيود أولاً."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "لا يوجد موظفون لإنشاء المسير."
 msgstr "لا يوجد موظفون لإنشاء المسير."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "لوحة تحكم الموارد البشرية"
 msgstr "لوحة تحكم الموارد البشرية"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "متابعة الموظفين والرواتب والسلف والمستحقات"
 msgstr "متابعة الموظفين والرواتب والسلف والمستحقات"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "مدير شؤون الموظفين"
 msgstr "مدير شؤون الموظفين"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "مرجع التسليم"
 msgstr "مرجع التسليم"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "مسؤول شؤون الموظفين"
 msgstr "مسؤول شؤون الموظفين"
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "مسودات"
 msgstr "مسودات"
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "يجب إدخال مبلغ أكبر من صفر."
 msgstr "يجب إدخال مبلغ أكبر من صفر."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "يجب اعتماد كشف الراتب قبل تسجيل التسليم."
 msgstr "يجب اعتماد كشف الراتب قبل تسجيل التسليم."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "يرجى إعداد حساب السلف ودفتر اليومية من إعدادات الشركة."
 msgstr "يرجى إعداد حساب السلف ودفتر اليومية من إعدادات الشركة."
 
 #. module: mohammed_hr
+#. module: mohammed_hr
 msgid "يوجد كشوف منشأة لهذا المسير بالفعل."
 msgstr "يوجد كشوف منشأة لهذا المسير بالفعل."
 
+#. module: mohammed_hr
 #. module: mohammed_hr
 msgid "يوم /"
 msgstr "يوم /"
