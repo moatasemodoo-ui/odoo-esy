@@ -10,7 +10,7 @@
     <field name="name">Financial Reports</field>
     <field name="res_model">flousflow.account.report</field>
     <field name="view_mode">form</field>
-    <field name="view_id" ref="flousflow_account_report_view_form" />
+    
     <field name="target">current</field>
   </record>
   <!-- Dedicated partner statement experience. It intentionally uses the
