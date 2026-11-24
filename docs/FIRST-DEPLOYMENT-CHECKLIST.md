@@ -107,6 +107,11 @@ docker compose exec db pg_isready -U "${POSTGRES_USER:-odoo}"
 docker compose run --rm web odoo -c /etc/odoo/odoo.conf \
   -d <db-name> -i odoo_esy_brand,odoo_auto_direction,flousflow_accounting,flousflow_whatsapp,flousflow_whatsapp_meta,flousflow_zatca,mohammed_hr,esy_sale_contract,warehouse_physical_count,sale_return_manager --stop-after-init
 
+> **⚠️ Git Bash على ويندوز:** ابدأ هذا الأمر بالبادئة `MSYS_NO_PATHCONV=1`
+> (وكل أمر يحوي `/etc/odoo/odoo.conf`)، وإلا حوّلت Git Bash المسار إلى
+> `C:/Program Files/Git/etc/odoo/odoo.conf` وفشل Odoo برسالة «the config file
+> ... doesn't exist». اكتُشف في أول إقلاع حي 2026-11-24.
+
 # 4. شغّل كل الخدمات (مع بناء صورة الموصّل من المصدر)
 docker compose up -d --build
 docker compose ps
