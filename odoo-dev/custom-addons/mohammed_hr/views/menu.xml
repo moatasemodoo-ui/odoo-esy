@@ -1,6 +1,12 @@
 <odoo>
  <record id="action_mhr_dashboard" model="ir.actions.client"><field name="name">لوحة التحكم</field><field name="tag">mohammed_hr.dashboard</field></record>
- <menuitem id="menu_mhr_root" name="Mohammed HR" sequence="35" groups="mohammed_hr.group_mhr_user" web_icon="mohammed_hr,static/description/icon.png"/>
+ <menuitem id="menu_mhr_root" name="Mohammed HR" sequence="35" action="action_mhr_dashboard" groups="mohammed_hr.group_mhr_user" web_icon="mohammed_hr,static/description/icon.png"/>
+ <!-- Round 7: root menu now carries its home action (the dashboard). Odoo 19
+      drops action-less root menus from the app grid AND from Ctrl+K
+      (computeAppsAndMenuItems skips menus without actionID), and any
+      navigation that fails to resolve an action falls back to the first
+      app (Discuss/OdooBot) — the same defect fixed for WhatsApp in
+      flousflow_whatsapp (commit 7c6db36d). Requires -u mohammed_hr. -->
  <menuitem id="menu_mhr_dashboard" name="لوحة التحكم" parent="menu_mhr_root" action="action_mhr_dashboard" sequence="1" groups="mohammed_hr.group_mhr_user"/>
  <menuitem id="menu_mhr_employees" name="الموظفون" parent="menu_mhr_root" action="action_mhr_employees" sequence="5" groups="mohammed_hr.group_mhr_user"/>
  <menuitem id="menu_mhr_payroll" name="الرواتب" parent="menu_mhr_root" sequence="10" groups="mohammed_hr.group_mhr_user"/>

@@ -42,7 +42,20 @@ function applyDirection() {
 }
 
 registry.category("services").add("odoo_auto_direction", {
-    start() {
+    start(env) {
         applyDirection();
+        // Safety net (Round 7, live-verified symptom: Arabic text rendered
+        // inside an LTR layout — navbar, form labels, tabs and chatter all
+        // on LTR sides — even though user.lang is Arabic, so a single
+        // application at service start is not enough: anything that
+        // touches document.dir after this service starts (e.g. core
+        // localization finishing) silently breaks RTL. Re-apply once the
+        // web client is mounted; by then the session and core services
+        // have settled. user.lang is read fresh on every call (it is a
+        // getter over the synchronously embedded session info), so a
+        // later re-application can only confirm the same direction.
+        // Diagnose live in the browser console: this service logs
+        // "Odoo Auto Direction: <lang> <direction>" on every run.
+        env.bus.addEventListener("WEB_CLIENT_READY", applyDirection);
     },
 });

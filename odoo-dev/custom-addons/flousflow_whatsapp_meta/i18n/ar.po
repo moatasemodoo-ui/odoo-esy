@@ -197,7 +197,7 @@ msgstr "معرّف محفظة أعمال Meta"
 
 #. module: flousflow_whatsapp_meta
 msgid "Meta Cloud API"
-msgstr "Meta Cloud API"
+msgstr "ميتا كلاود API"
 
 #. module: flousflow_whatsapp_meta
 msgid "Meta Cloud API does not accept this WebM audio format."

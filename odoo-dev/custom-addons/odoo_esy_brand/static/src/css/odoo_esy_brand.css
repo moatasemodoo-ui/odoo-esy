@@ -115,4 +115,34 @@
         font-weight: 700;
         letter-spacing: -0.01em;
     }
+
+    /* Round 7 — navy top bar (light mode only; dark mode keeps
+       Minimalism's own dark navbar from dark_components.scss, and the
+       transparent navbar over the open app grid is untouched because
+       direction.scss hides it with !important, which still wins).
+       Navy + white text matches the app-grid gradient, so the product
+       reads as one identity from the top bar down. */
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar {
+        background: #0f2a43;
+        color: #ffffff;
+        border-bottom: 2px solid #e9a426;
+    }
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_brand,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_nav_entry,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections a,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray .btn,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray a {
+        color: #ffffff;
+    }
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_nav_entry:hover,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections a:hover {
+        color: #2fbf8f;
+    }
+    /* Active section in gold (best effort: the selector matches Odoo 19's
+       navbar entries; if a future Odoo change renames the class the rule
+       simply does not match and nothing breaks). */
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_nav_entry.active,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections .active {
+        color: #e9a426;
+    }
 }

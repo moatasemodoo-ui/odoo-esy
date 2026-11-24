@@ -5,8 +5,15 @@
     <field name="model">flousflow.whatsapp.number</field>
     <field name="inherit_id" ref="flousflow_whatsapp.view_whatsapp_number_form"/>
     <field name="arch" type="xml">
+      <!-- Round 7: the Connector page is hidden ONLY for Meta numbers
+           (meta_phone_number_id set). It used to be invisible="True" for
+           every number, so a Baileys number had no UI path to set
+           connector_session_key — the field the external connector uses
+           to find the number — and the QR image was unreachable too.
+           meta_phone_number_id is a Char on the same form (Meta page),
+           so the domain evaluates from the loaded record. -->
       <xpath expr="//page[.//field[@name='connector_session_key']]" position="attributes">
-        <attribute name="invisible">True</attribute>
+        <attribute name="invisible">[('meta_phone_number_id', '!=', False)]</attribute>
       </xpath>
       <xpath expr="//notebook" position="inside">
         <page string="Meta Cloud API" groups="flousflow_whatsapp.group_whatsapp_admin">

@@ -1054,7 +1054,7 @@ msgstr "رسالة واتساب Flous Flow"
 #. module: flousflow_whatsapp
 #: model:ir.model,name:flousflow_whatsapp.model_flousflow_whatsapp_number
 msgid "Flous Flow WhatsApp Number"
-msgstr "رقم واتساب Flous Flow"
+msgstr "رقم واتساب"
 
 #. module: flousflow_whatsapp
 #: model:ir.model,name:flousflow_whatsapp.model_flousflow_whatsapp_number_member
@@ -1323,7 +1323,7 @@ msgstr "مهلة حجز المحادثة"
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_number__assignment_mode__least_open_round_robin
 msgid "Least Open, then Round Robin"
-msgstr "الأقل في المحادثات المفتوحة ثم التوزيع بالتناوب"
+msgstr "الأقل محادثات مفتوحة ثم التناوب"
 
 #. module: flousflow_whatsapp
 #. odoo-javascript
