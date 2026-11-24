@@ -97,6 +97,7 @@ class FlousflowWhatsappConversation(models.Model):
                 {
                     "assigned_user_id": self.env.user.id,
                     "assigned_at": fields.Datetime.now(),
+                    "outside_working_hours": False,
                     "state": "open",
                 }
             )

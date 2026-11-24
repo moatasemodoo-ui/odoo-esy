@@ -1,5 +1,6 @@
 import json
 import mimetypes
+import re
 import secrets
 import urllib.error
 import urllib.parse
@@ -99,6 +100,11 @@ class FlousflowWhatsappMetaAPI(models.AbstractModel):
         return result["id"]
 
     def send_message(self, message):
+        # Template messages go through the Meta template endpoint, which
+        # has no 24-hour customer-service window. Free-form messages
+        # still need an open window (checked below).
+        if message.message_type == "template" and message.template_id:
+            return self.send_template_message(message)
         number = message.number_id
         if not number.meta_phone_number_id or not number.meta_access_token:
             raise MetaAPIError(_("This WhatsApp number has no Meta Cloud API credentials."), "number_not_configured")
@@ -111,11 +117,12 @@ class FlousflowWhatsappMetaAPI(models.AbstractModel):
             "to": recipient,
         }
         # WhatsApp free-form messages are only allowed during the 24-hour
-        # customer-service window. This addon does not send approved templates yet.
+        # customer-service window. Outside it the agent must send an
+        # approved template (see send_template_message).
         last_inbound = message.conversation_id.waiting_since
         if not last_inbound or (fields.Datetime.now() - last_inbound).total_seconds() > 24 * 60 * 60:
             raise MetaAPIError(
-                _("The 24-hour customer-service window is closed. An approved Meta template is required; template sending is not included in this connector build."),
+                _("The 24-hour customer-service window is closed. Send an approved Meta template instead of a free-form message."),
                 "outside_customer_service_window",
             )
         attachment = message.attachment_id
@@ -148,37 +155,165 @@ class FlousflowWhatsappMetaAPI(models.AbstractModel):
             raise MetaAPIError(_("Meta did not confirm the message ID."), "missing_message_id")
         return messages[0]["id"]
 
-
-class FlousflowWhatsappMetaOutbox(models.Model):
-    _inherit = "flousflow.whatsapp.message"
+    # --- Approved template sending (Meta Cloud API) ---------------------
+    # A template message is sent as type "template" with the template
+    # name, language and one text parameter per {{n}} variable, so it
+    # works outside the 24-hour customer-service window. The values
+    # are read from the message's meta_template_values (JSON list,
+    # written by queue_template_message); messages queued by the
+    # internal template engine carry only the rendered body, so their
+    # values are reconstructed from that body when possible (see
+    # _template_values_for_message). If neither source yields values,
+    # sending fails with a clear error instead of sending a wrong
+    # template to the customer.
 
     @api.model
-    def cron_process_meta_outbox(self):
-        Number = self.env["flousflow.whatsapp.number"].sudo()
-        numbers = Number.search([
-            ("active", "=", True),
-            ("allow_outbound", "=", True),
-            ("meta_connection_state", "=", "connected"),
-            ("meta_phone_number_id", "!=", False),
-            ("meta_access_token", "!=", False),
-        ])
-        api_service = self.env["flousflow.whatsapp.meta.api"]
-        processed = 0
-        for number in numbers:
-            messages = self.sudo().claim_outbox(number, limit=20)
-            for message in messages:
-                try:
-                    external_id = api_service.send_message(message)
-                    message.mark_sent(external_id)
-                except Exception as exc:
-                    code = getattr(exc, "code", "meta_send_error")
-                    # Retry only transient/network errors automatically. The base
-                    # FlousFlow claim_outbox treats a failed row with no next_attempt_at
-                    # as immediately retryable, so terminal failures receive a distant
-                    # retry time and can be retried manually by an agent/admin.
-                    from datetime import timedelta
-                    delay = timedelta(minutes=5) if getattr(exc, "transient", False) else timedelta(days=3650)
-                    retry_at = fields.Datetime.now() + delay
-                    message.mark_failed(str(code), str(exc), retry_at=retry_at)
-                processed += 1
-        return processed
+    def queue_template_message(self, conversation, template, values=None, attachment=False):
+        """Queue an approved template for Meta delivery.
+
+        Renders the body locally (so the inbox shows what was sent),
+        stores the raw {{n}} values on the message as JSON, and leaves
+        the actual Meta call to the outbox cron, which calls
+        send_message -> send_template_message. Returns the queued
+        flousflow.whatsapp.message.
+        """
+        values = ["" if value is None else str(value) for value in (values or [])]
+        message = template.send_to_conversation(conversation, values=values, attachment=attachment)
+        message.sudo().write({"meta_template_values": json.dumps(values, ensure_ascii=False)})
+        return message
+
+    def _template_values_for_message(self, message):
+        template = message.template_id
+        stored = (message.meta_template_values or "").strip()
+        if stored:
+            try:
+                values = json.loads(stored)
+            except (TypeError, ValueError) as exc:
+                raise MetaAPIError(
+                    _("The stored template values for this message are not valid JSON."),
+                    "template_values_invalid",
+                ) from exc
+            if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                raise MetaAPIError(
+                    _("The stored template values for this message must be a list of text values."),
+                    "template_values_invalid",
+                )
+            return values
+        return self._reconstruct_template_values(template, message.body or "")
+
+    def _reconstruct_template_values(self, template, rendered_body):
+        """Best-effort recovery of {{n}} values from a rendered body.
+
+        The internal template engine stores only the rendered text
+        (e.g. "Hello Ahmed, your order SO001 is ready."), so for
+        messages it queued, the values are recovered by matching the
+        rendered body against the template's literal segments. This
+        fails cleanly (template_values_missing) when a value itself
+        contains one of the literal segments, or when the body does
+        not match the template at all — in that case the message must
+        be re-queued through queue_template_message, which stores the
+        values explicitly.
+        """
+        numbers = template._variable_numbers()
+        if not numbers:
+            return []
+        parts = re.split(r"\{\{\s*\d+\s*\}\}", template.body_text or "")
+        pattern = "".join(
+            re.escape(parts[i]) + (r"(.*?)" if i < len(numbers) else "")
+            for i in range(len(parts))
+        )
+        match = re.fullmatch(pattern, rendered_body or "", flags=re.DOTALL)
+        if not match:
+            raise MetaAPIError(
+                _(
+                    "This template message has no stored template values, "
+                    "and its values could not be recovered from the message "
+                    "text. Re-send it as a template so the values are stored."
+                ),
+                "template_values_missing",
+            )
+        values = [group or "" for group in match.groups()]
+        if len(values) != len(numbers):
+            raise MetaAPIError(
+                _(
+                    "This template message has no stored template values, "
+                    "and its values could not be recovered from the message "
+                    "text. Re-send it as a template so the values are stored."
+                ),
+                "template_values_missing",
+            )
+        return values
+
+    def send_template_message(self, message, components=None):
+        """Send one queued template message through Meta Cloud API.
+
+        ``components`` (optional) is a list of extra Meta template
+        components, e.g. a header image/document or button parameters,
+        passed through unchanged after the body component is built.
+        Returns the Meta message id (``wamid.…``). Raises MetaAPIError
+        with a clear code for: number not configured, invalid
+        recipient, template not approved, missing values, or a Meta /
+        network failure (see _graph_request).
+        """
+        number = message.number_id
+        template = message.template_id
+        if not number.meta_phone_number_id or not number.meta_access_token:
+            raise MetaAPIError(_("This WhatsApp number has no Meta Cloud API credentials."), "number_not_configured")
+        if not template:
+            raise MetaAPIError(_("This message has no WhatsApp template."), "template_missing")
+        if template.status != "APPROVED":
+            raise MetaAPIError(_("Only an approved WhatsApp template can be sent."), "template_not_approved")
+        recipient = "".join(ch for ch in (message.conversation_id.customer_phone_normalized or "") if ch.isdigit())
+        if not (7 <= len(recipient) <= 15):
+            raise MetaAPIError(_("Customer phone number is invalid."), "invalid_recipient")
+        values = self._template_values_for_message(message)
+        numbers = template._variable_numbers()
+        if len(values) != len(numbers):
+            raise MetaAPIError(
+                _("This template needs %s value(s), got %s.", len(numbers), len(values)),
+                "template_values_missing",
+            )
+        template_payload = {
+            "name": template.name,
+            "language": {"code": template.language or "en_US"},
+        }
+        all_components = []
+        if values:
+            all_components.append({
+                "type": "body",
+                "parameters": [{"type": "text", "text": value} for value in values],
+            })
+        attachment = message.attachment_id
+        if attachment:
+            # DOCUMENT-header template: upload the PDF once and pass
+            # the Meta media id as the header parameter. Meta also
+            # accepts a public link; the media id keeps the file
+            # private to this WhatsApp account.
+            media_id = self._upload_media(number, attachment)
+            all_components.append({
+                "type": "header",
+                "parameters": [{
+                    "type": "document",
+                    "document": {"id": media_id, "filename": attachment.name or "document"},
+                }],
+            })
+        if components:
+            if not isinstance(components, list):
+                raise MetaAPIError(_("Template components must be a list."), "template_components_invalid")
+            all_components.extend(components)
+        if all_components:
+            template_payload["components"] = all_components
+        payload = {
+            "messaging_product": "whatsapp",
+            "recipient_type": "individual",
+            "to": recipient,
+            "type": "template",
+            "template": template_payload,
+        }
+        result = self._graph_request(
+            number, "POST", "%s/messages" % number.meta_phone_number_id, payload=payload
+        )
+        messages = result.get("messages") or []
+        if not messages or not messages[0].get("id"):
+            raise MetaAPIError(_("Meta did not confirm the message ID."), "missing_message_id")
+        return messages[0]["id"]

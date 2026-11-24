@@ -22,6 +22,7 @@
               <field name="meta_access_token" password="True"/>
               <field name="meta_connection_state" widget="badge"/>
               <field name="meta_last_error" readonly="1"/>
+              <button name="action_open_embedded_signup" type="object" string="Connect via Meta Embedded Signup" class="oe_highlight" groups="base.group_system"/>
               <button name="action_test_meta_connection" type="object" string="Test Meta Connection" class="oe_highlight"/>
               <button name="action_clear_meta_credentials" type="object" string="Clear Meta Credentials" confirm="Clear the Meta credentials for this number?"/>
             </group>

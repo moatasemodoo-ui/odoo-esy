@@ -5,6 +5,12 @@ from odoo import fields, http
 from odoo.exceptions import ValidationError
 from odoo.http import request
 
+try:
+    # Odoo 19 on psycopg2.
+    from psycopg2 import IntegrityError
+except ImportError:  # Odoo 19 on psycopg (v3).
+    from psycopg import IntegrityError
+
 from .signing import ConnectorRequestError, verify_signed_request
 
 
@@ -51,6 +57,26 @@ class FlousflowWhatsappConnectorController(http.Controller):
             return callback()
         except ConnectorRequestError as exc:
             return self._response({"error": exc.code, "message": exc.message}, status=exc.status)
+        except IntegrityError:
+            # Phase 5: a duplicate insert (replayed event, second open
+            # conversation, duplicate idempotency key racing the check)
+            # used to escape as a 500 with a raw Postgres message. The
+            # transaction is aborted after an IntegrityError, so roll it
+            # back before answering; the connector can then retry with a
+            # new idempotency key. The dispatcher rolls back anyway, so
+            # a failing rollback (e.g. no request cursor in a direct
+            # unit call) is swallowed.
+            try:
+                request.env.cr.rollback()
+            except Exception:
+                pass
+            return self._response(
+                {
+                    "error": "conflict",
+                    "message": "The request conflicts with existing data. Retry with a new idempotency key.",
+                },
+                status=409,
+            )
         except ValidationError as exc:
             return self._response({"error": "validation_error", "message": str(exc)}, status=422)
 
@@ -87,6 +113,7 @@ class FlousflowWhatsappConnectorController(http.Controller):
                 "client_idempotency_key": message.client_idempotency_key,
                 "customer_phone": message.conversation_id.customer_phone_normalized,
                 "message_type": message.message_type,
+                "template_name": message.template_id.name or None,
                 "body": message.body or "",
                 "attachment_id": message.attachment_id.id or None,
             } for message in messages]})

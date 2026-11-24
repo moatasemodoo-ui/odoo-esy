@@ -1,10 +1,10 @@
 {
     "name": "Sales Returns Manager",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.2.0",
     "category": "Sales/Sales",
-    "summary": "Process good, damaged, and exchange returns from sales orders",
+    "summary": "Process good, damaged, and exchange returns from sales orders and POS orders",
     "license": "LGPL-3",
-    "depends": ["sale_stock", "account"],
+    "depends": ["sale_stock", "account", "point_of_sale"],
     "data": [
         "data/sequence.xml",
         "security/ir.model.access.csv",

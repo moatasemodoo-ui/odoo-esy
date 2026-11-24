@@ -1,7 +1,7 @@
 import re
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 
 class FlousflowWhatsappNumber(models.Model):
@@ -41,6 +41,27 @@ class FlousflowWhatsappNumber(models.Model):
         string="Last Meta Error", readonly=True, copy=False,
         groups="flousflow_whatsapp.group_whatsapp_admin",
     )
+
+    def action_open_embedded_signup(self):
+        """Open the Meta Embedded Signup client action.
+
+        Admin-only: get_embedded_signup_settings enforces the same
+        check server-side, so a non-admin who calls the action
+        directly still cannot read the Meta App ID / Configuration ID.
+        The JavaScript action loads the Meta SDK, runs FB.login with
+        the configured Embedded Signup Configuration ID, and calls
+        complete_embedded_signup with the authorization code plus the
+        WABA / Phone Number IDs reported by Meta's sessionInfoListener.
+        """
+        self.ensure_one()
+        if not self.env.user.has_group("base.group_system"):
+            raise AccessError(_("Only an Odoo administrator can connect a WhatsApp account."))
+        return {
+            "type": "ir.actions.client",
+            "tag": "flousflow_whatsapp_meta.embedded_signup",
+            "name": _("Connect WhatsApp via Meta"),
+            "params": {"number_id": self.id},
+        }
 
     def action_test_meta_connection(self):
         for number in self:

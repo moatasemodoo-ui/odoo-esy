@@ -13,6 +13,9 @@
                         <button t-att-class="'btn ' + (state.filter === 'unassigned' ? 'btn-primary' : 'btn-outline-secondary')" t-on-click="() => state.filter = 'unassigned'">Unassigned</button>
                         <button t-att-class="'btn ' + (state.filter === 'breached' ? 'btn-primary' : 'btn-outline-secondary')" t-on-click="() => state.filter = 'breached'">SLA</button>
                     </div>
+                    <div class="mt-2">
+                        <input type="search" class="form-control form-control-sm" placeholder="Search name, phone or message…" t-att-value="state.searchQuery" t-on-input="onSearchInput"/>
+                    </div>
                 </div>
                 <div class="o_ff_wa_conversation_list flex-grow-1 overflow-auto">
                     <div t-if="state.loading" class="p-4 text-center text-muted"><i class="fa fa-spinner fa-spin me-2"/>Loading conversations</div>
@@ -23,6 +26,9 @@
                         <div class="d-flex justify-content-between mt-2"><small class="text-muted text-truncate" t-esc="conversation.assigned_user_id?.[1] || 'Unassigned'"/><span t-if="conversation.sla_state === 'breached'" class="badge text-bg-danger">SLA</span></div>
                     </button>
                     <div t-if="!state.loading and !filteredConversations.length" class="p-4 text-center text-muted">No conversations in this view.</div>
+                    <div t-if="state.conversationsHasMore" class="p-2 text-center">
+                        <button class="btn btn-outline-secondary btn-sm w-100" t-on-click="loadMoreConversations" t-att-disabled="state.loadingMoreConversations">Load more conversations</button>
+                    </div>
                 </div>
             </aside>
 
@@ -42,11 +48,25 @@
                                 </button>
                             </div>
                         </div>
-                        <button class="btn btn-outline-primary btn-sm" t-on-click="openLead"
-                                t-att-disabled="!state.selected.lead_id and !state.lock.owned_by_me"
-                                t-att-title="!state.selected.lead_id and !state.lock.owned_by_me ? 'Assign the conversation to yourself first' : ''">
-                            <i class="fa fa-filter me-1"/>
-                            <t t-esc="state.selected.lead_id ? 'Open Lead' : 'Create Lead'"/>
+                        <!-- Round 4 (2026-11-24): hidden entirely for users without
+                             Lead write permission (e.g. Executive Viewer, read-only).
+                             state.canWriteLead comes from the server
+                             (inbox_lead_access), not from a JS guess.
+                             Round 5 (2026-11-24): a read-only user now sees a
+                             "View Lead" button, but ONLY when the selected
+                             conversation already has a linked lead
+                             (showLeadButton / canViewLead in inbox.js); with no
+                             linked lead there is no button at all, never a
+                             create path. The label comes from
+                             leadButtonLabel() so it is translatable; the
+                             server enforces read-only in
+                             action_open_lead_wizard. -->
+                        <button t-if="showLeadButton" class="btn btn-outline-primary btn-sm" t-on-click="openLead"
+                                t-att-disabled="isLeadButtonDisabled"
+                                t-att-title="leadButtonTitle()">
+                            <i t-if="canViewLead" class="fa fa-eye me-1"/>
+                            <i t-else="" class="fa fa-filter me-1"/>
+                            <t t-esc="leadButtonLabel()"/>
                         </button>
                         <span t-att-class="'badge ' + (state.selected.sla_state === 'breached' ? 'text-bg-danger' : 'text-bg-light')" t-esc="state.selected.sla_state"/>
                     </div>
@@ -70,6 +90,9 @@
                     <i class="fa fa-user me-2"/>Assigned to <strong t-esc="state.selected.assigned_user_id?.[1] || state.lock.assigned_user_name"/>. You have read-only access.
                 </div>
                 <div class="o_ff_wa_messages flex-grow-1 overflow-auto p-4">
+                    <div t-if="state.messagesHasMore" class="text-center mb-3">
+                        <button class="btn btn-outline-secondary btn-sm" t-on-click="loadOlderMessages" t-att-disabled="state.loadingOlderMessages">Load older messages</button>
+                    </div>
                     <div t-foreach="state.messages" t-as="message" t-key="message.id" t-att-class="'d-flex mb-3 ' + (message.direction === 'outbound' ? 'justify-content-end' : 'justify-content-start')">
                         <div t-att-class="'o_ff_wa_bubble p-2 px-3 ' + (message.direction === 'outbound' ? 'outbound' : 'inbound')">
                             <div t-if="message.message_type !== 'text'" class="small fw-semibold text-uppercase mb-1" t-esc="message.message_type"/>

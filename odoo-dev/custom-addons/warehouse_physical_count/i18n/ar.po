@@ -1,0 +1,291 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#   * warehouse_physical_count
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: warehouse_physical_count 19.0.1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: warehouse_physical_count
+msgid "Warehouse Physical Count"
+msgstr "الجرد المخزني الفعلي"
+
+#. module: warehouse_physical_count
+msgid "Warehouse Physical Count Line"
+msgstr "بند الجرد المخزني الفعلي"
+
+#. module: warehouse_physical_count
+msgid "Warehouse Physical Count Team"
+msgstr "فريق الجرد المخزني الفعلي"
+
+#. module: warehouse_physical_count
+msgid "أضف المنتجات قبل إنهاء الجرد."
+msgstr "أضف المنتجات قبل إنهاء الجرد."
+
+#. module: warehouse_physical_count
+msgid "أعضاء الفريق"
+msgstr "أعضاء الفريق"
+
+#. module: warehouse_physical_count
+msgid "أعضاء فريق الجرد"
+msgstr "أعضاء فريق الجرد"
+
+#. module: warehouse_physical_count
+msgid "إعادة إلى مسودة"
+msgstr "إعادة إلى مسودة"
+
+#. module: warehouse_physical_count
+msgid "إلغاء"
+msgstr "إلغاء"
+
+#. module: warehouse_physical_count
+msgid "إنهاء إدخال الكميات"
+msgstr "إنهاء إدخال الكميات"
+
+#. module: warehouse_physical_count
+msgid "اختر الوضع التلقائي لتحميل الأصناف، أو أضف الأصناف يدوياً من جدول البنود."
+msgstr "اختر الوضع التلقائي لتحميل الأصناف، أو أضف الأصناف يدوياً من جدول البنود."
+
+#. module: warehouse_physical_count
+msgid "اسم الفريق"
+msgstr "اسم الفريق"
+
+#. module: warehouse_physical_count
+msgid "اسم المنتج"
+msgstr "اسم المنتج"
+
+#. module: warehouse_physical_count
+msgid "اعتماد الجرد متاح لمدير المخزون فقط."
+msgstr "اعتماد الجرد متاح لمدير المخزون فقط."
+
+#. module: warehouse_physical_count
+msgid "اعتماد وتحديث المخزون"
+msgstr "اعتماد وتحديث المخزون"
+
+#. module: warehouse_physical_count
+msgid "اعتمد بواسطة"
+msgstr "اعتمد بواسطة"
+
+#. module: warehouse_physical_count
+msgid "البيان"
+msgstr "البيان"
+
+#. module: warehouse_physical_count
+msgid "البيانات الأساسية"
+msgstr "البيانات الأساسية"
+
+#. module: warehouse_physical_count
+msgid "التاريخ"
+msgstr "التاريخ"
+
+#. module: warehouse_physical_count
+msgid "الجرد المخزني"
+msgstr "الجرد المخزني"
+
+#. module: warehouse_physical_count
+msgid "الحالة"
+msgstr "الحالة"
+
+#. module: warehouse_physical_count
+msgid "الشركة"
+msgstr "الشركة"
+
+#. module: warehouse_physical_count
+msgid "الفرق"
+msgstr "الفرق"
+
+#. module: warehouse_physical_count
+msgid "الكمية الدفترية"
+msgstr "الكمية الدفترية"
+
+#. module: warehouse_physical_count
+msgid "الكمية الفعلية"
+msgstr "الكمية الفعلية"
+
+#. module: warehouse_physical_count
+msgid "الكمية المعتمدة"
+msgstr "الكمية المعتمدة"
+
+#. module: warehouse_physical_count
+msgid "الكمية في النظام"
+msgstr "الكمية في النظام"
+
+#. module: warehouse_physical_count
+msgid "المستودع"
+msgstr "المستودع"
+
+#. module: warehouse_physical_count
+msgid "المنتج"
+msgstr "المنتج"
+
+#. module: warehouse_physical_count
+msgid "الوحدة"
+msgstr "الوحدة"
+
+#. module: warehouse_physical_count
+msgid "بنود الجرد"
+msgstr "بنود الجرد"
+
+#. module: warehouse_physical_count
+msgid "بيانات الاعتماد"
+msgstr "بيانات الاعتماد"
+
+#. module: warehouse_physical_count
+msgid "تاريخ الاعتماد"
+msgstr "تاريخ الاعتماد"
+
+#. module: warehouse_physical_count
+msgid "تاريخ الجرد"
+msgstr "تاريخ الجرد"
+
+#. module: warehouse_physical_count
+msgid "تحميل المنتجات"
+msgstr "تحميل المنتجات"
+
+#. module: warehouse_physical_count
+msgid "تعذر معالجة العجز للصنف %s بسبب عدم كفاية أرصدة المواقع الداخلية."
+msgstr "تعذر معالجة العجز للصنف %s بسبب عدم كفاية أرصدة المواقع الداخلية."
+
+#. module: warehouse_physical_count
+msgid "تقرير جرد المخزون"
+msgstr "تقرير جرد المخزون"
+
+#. module: warehouse_physical_count
+msgid "تم إنشاء التقرير من شاشة الجرد المخزني."
+msgstr "تم إنشاء التقرير من شاشة الجرد المخزني."
+
+#. module: warehouse_physical_count
+msgid "تم اعتماد الجرد"
+msgstr "تم اعتماد الجرد"
+
+#. module: warehouse_physical_count
+msgid "تم تطبيق الكميات الفعلية على مخزون المستودع من خلال تسوية المخزون في Odoo."
+msgstr "تم تطبيق الكميات الفعلية على مخزون المستودع من خلال تسوية المخزون في Odoo."
+
+#. module: warehouse_physical_count
+msgid "توجد منتجات مضافة بالفعل. احذف البنود الحالية قبل إعادة التحميل."
+msgstr "توجد منتجات مضافة بالفعل. احذف البنود الحالية قبل إعادة التحميل."
+
+#. module: warehouse_physical_count
+msgid "رئيس الفريق"
+msgstr "رئيس الفريق"
+
+#. module: warehouse_physical_count
+msgid "رقم الجرد"
+msgstr "رقم الجرد"
+
+#. module: warehouse_physical_count
+msgid "طباعة تقرير الجرد"
+msgstr "طباعة تقرير الجرد"
+
+#. module: warehouse_physical_count
+msgid "طريقة إضافة المنتجات"
+msgstr "طريقة إضافة المنتجات"
+
+#. module: warehouse_physical_count
+msgid "طريقة الإضافة"
+msgstr "طريقة الإضافة"
+
+#. module: warehouse_physical_count
+msgid "عدد المنتجات"
+msgstr "عدد المنتجات"
+
+#. module: warehouse_physical_count
+msgid "فرق الجرد"
+msgstr "فرق الجرد"
+
+#. module: warehouse_physical_count
+msgid "فريق الجرد"
+msgstr "فريق الجرد"
+
+#. module: warehouse_physical_count
+msgid "في الوضع التلقائي، يتم تحميل الأصناف التي لها رصيد غير صفري داخل المواقع الداخلية للمستودع، وتُعبَّأ الكمية الفعلية مبدئياً بالكمية الدفترية فيصحَّح الفرق فقط. عند الاعتماد، تُطبّق الكميات الفعلية كتسوية مخزنية في Odoo. الأصناف ذات العجز تُسوّى من مواقعها الحالية، والزيادة تُضاف إلى الموقع الرئيسي للمستودع."
+msgstr "في الوضع التلقائي، يتم تحميل الأصناف التي لها رصيد غير صفري داخل المواقع الداخلية للمستودع، وتُعبَّأ الكمية الفعلية مبدئياً بالكمية الدفترية فيصحَّح الفرق فقط. عند الاعتماد، تُطبّق الكميات الفعلية كتسوية مخزنية في Odoo. الأصناف ذات العجز تُسوّى من مواقعها الحالية، والزيادة تُضاف إلى الموقع الرئيسي للمستودع."
+
+#. module: warehouse_physical_count
+msgid "لا توجد أصناف لها رصيد في المواقع الداخلية لهذا المستودع."
+msgstr "لا توجد أصناف لها رصيد في المواقع الداخلية لهذا المستودع."
+
+#. module: warehouse_physical_count
+msgid "لا توجد بنود لاعتمادها."
+msgstr "لا توجد بنود لاعتمادها."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن أن تكون الكمية الفعلية سالبة."
+msgstr "لا يمكن أن تكون الكمية الفعلية سالبة."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن إدخال كمية فعلية سالبة."
+msgstr "لا يمكن إدخال كمية فعلية سالبة."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن إضافة منتجات بعد إنهاء إدخال الكميات."
+msgstr "لا يمكن إضافة منتجات بعد إنهاء إدخال الكميات."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن إعادة كشف معتمد إلى المسودة. أنشئ كشف جرد جديداً عند الحاجة."
+msgstr "لا يمكن إعادة كشف معتمد إلى المسودة. أنشئ كشف جرد جديداً عند الحاجة."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن إلغاء كشف جرد معتمد."
+msgstr "لا يمكن إلغاء كشف جرد معتمد."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن تعديل بنود الجرد بعد إنهاء إدخال الكميات."
+msgstr "لا يمكن تعديل بنود الجرد بعد إنهاء إدخال الكميات."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن تعديل كشف جرد معتمد أو ملغي."
+msgstr "لا يمكن تعديل كشف جرد معتمد أو ملغي."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن تكرار المنتج في كشف الجرد نفسه."
+msgstr "لا يمكن تكرار المنتج في كشف الجرد نفسه."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن حذف بنود الجرد بعد إنهاء إدخال الكميات."
+msgstr "لا يمكن حذف بنود الجرد بعد إنهاء إدخال الكميات."
+
+#. module: warehouse_physical_count
+msgid "لا يمكن حذف كشف جرد معتمد."
+msgstr "لا يمكن حذف كشف جرد معتمد."
+
+#. module: warehouse_physical_count
+msgid "لم يتم إعداد موقع المخزون الرئيسي لهذا المستودع."
+msgstr "لم يتم إعداد موقع المخزون الرئيسي لهذا المستودع."
+
+#. module: warehouse_physical_count
+msgid "ملاحظة"
+msgstr "ملاحظة"
+
+#. module: warehouse_physical_count
+msgid "هذا الكشف ليس في حالة المسودة."
+msgstr "هذا الكشف ليس في حالة المسودة."
+
+#. module: warehouse_physical_count
+msgid "وحدة القياس"
+msgstr "وحدة القياس"
+
+#. module: warehouse_physical_count
+msgid "يجب إنهاء إدخال الكميات أولاً."
+msgstr "يجب إنهاء إدخال الكميات أولاً."
+
+#. module: warehouse_physical_count
+msgid "يرجى اختيار المستودع أولاً."
+msgstr "يرجى اختيار المستودع أولاً."
+
+#. module: warehouse_physical_count
+msgid "يرجى اختيار المستودع."
+msgstr "يرجى اختيار المستودع."
+
+#. module: warehouse_physical_count
+msgid "يمكن تحميل المنتجات في حالة المسودة فقط."
+msgstr "يمكن تحميل المنتجات في حالة المسودة فقط."
+
+#. module: warehouse_physical_count
+msgid "يوجد صنف مكرر في كشف الجرد."
+msgstr "يوجد صنف مكرر في كشف الجرد."

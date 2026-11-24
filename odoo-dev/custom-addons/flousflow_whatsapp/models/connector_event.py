@@ -113,16 +113,33 @@ class FlousflowWhatsappConnectorEvent(models.Model):
             attachment.write({"res_id": message.id})
         if direction == "inbound":
             first = not conversation.first_customer_message_at
-            values = {"last_message_at": now, "waiting_since": now, "state": "open" if conversation.assigned_user_id else "unassigned"}
+            values = {
+                "last_message_at": now,
+                "last_inbound_at": now,
+                "waiting_since": now,
+                "state": "open" if conversation.assigned_user_id else "unassigned",
+            }
             if first:
                 values.update({"first_customer_message_at": now,
                                "response_due_at": now + timedelta(minutes=number.first_response_minutes),
                                "sla_state": "ok"})
             elif conversation.first_response_at:
+                # Follow-up reply SLA (Phase 5): re-arm the deadline with
+                # the number's reply_response_minutes. The SLA cron now
+                # also evaluates these rows, so a late follow-up reply is
+                # marked breached instead of being silently ignored. When
+                # the customer writes again before any first reply, the
+                # original first-response deadline is kept.
                 values["response_due_at"] = now + timedelta(minutes=number.reply_response_minutes)
                 values["sla_state"] = "ok"
             conversation.write(values)
             conversation.assign_available_agent()
+            # Phase 5: create_lead_automatically (number setting) now has
+            # an effect. The lead is the SAME shared CRM record that
+            # Sales quotations and Accounting statements link to — the
+            # inbox is not a separate program.
+            if number.create_lead_automatically:
+                conversation._auto_create_lead_from_inbound()
         else:
             conversation._register_outbound_response(message)
             conversation._release_lock_for_external_reply(message)

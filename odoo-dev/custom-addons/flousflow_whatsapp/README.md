@@ -41,9 +41,16 @@ odoo-bin -i flousflow_whatsapp -d <database> --stop-after-init
 
 ## External Connector Service
 
-This module does **not** talk to WhatsApp directly. It exposes a signed HTTP
-API that a companion QR-based connector service (`connector_url`, default
-`http://127.0.0.1:3100`) calls.
+This module does **not** talk to WhatsApp directly, and it never calls the
+connector. The direction is the opposite: the companion QR-based connector
+service calls **Odoo** — this module's signed HTTP API at
+`/flousflow/whatsapp/v1/*` (events, outbox claim/ack, session status).
+There is no connector URL setting in Odoo and no port 3100 listener to
+call: the connector's own address (default `http://127.0.0.1:3100` in its
+own configuration) is configured on the connector side, together with
+the Odoo address it must call (from Odoo's base URL). A previous
+`connector_url` setting was removed in 19.0.1.3.0 because no code ever
+read it.
 
 The ready-to-run connector lives in its own repository:
 
@@ -86,7 +93,21 @@ this Odoo module. To avoid number bans and service interruptions the connector
 - **Warm up new numbers** — avoid immediately sending bulk content from a
   freshly paired number.
 
-## Security
+## Message Templates (internal engine)
+
+`flousflow.whatsapp.template` / `flousflow.whatsapp.template.rule` are the
+module's own template engine (adapted from `whatsapp_connector`, LGPL-3;
+the originals stay there as reference). A rule binds any business model
+(`sale.order`, `account.move`, ...) to an approved template and,
+optionally, to a PDF report, so the inbox sends the same quotation /
+statement / invoice record Sales and Accounting use.
+
+WhatsApp only allows free-form replies inside the 24-hour
+customer-service window opened by the customer's last inbound message.
+Outside that window only an approved template may be queued
+(`queue_outbound` rejects free-form messages; templates are queued via
+the template's `send_to_conversation`). The Meta Cloud API path
+(`flousflow_whatsapp_meta`) does not send templates yet.
 
 - `auth="public"` API routes are protected by HMAC signatures, a 5-minute
   timestamp window, and one-time nonces stored in the database.
@@ -110,7 +131,8 @@ is intended to be run with the server up (`--http-port` without
 ## Configuration
 
 - `WhatsApp > Configuration > Numbers/Teams`
-- `Settings > WhatsApp CRM`: connector URL, global attachment cap (MB)
+- `Settings > WhatsApp CRM`: global attachment cap (MB)
+- `WhatsApp > Configuration > Message Templates / Template Rules`: approved templates and per-model rules (optional PDF report per rule)
 
 ## Manual Test Checklist
 

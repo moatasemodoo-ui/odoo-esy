@@ -24,3 +24,4 @@ from . import payment_transfer
 from . import ir_ui_menu
 
 from . import report
+from . import ir_module

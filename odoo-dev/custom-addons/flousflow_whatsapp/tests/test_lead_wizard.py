@@ -1,3 +1,4 @@
+from odoo import Command
 from odoo.exceptions import AccessError, ValidationError
 
 from .common import WhatsAppCommon
@@ -22,6 +23,23 @@ class TestWhatsappLeadWizard(WhatsAppCommon):
         })
         cls.conversation.partner_id = cls.partner
 
+    def _make_executive(self):
+        executive_group = self.env.ref("flousflow_whatsapp.group_whatsapp_executive")
+        return self.env["res.users"].create({
+            "name": "Executive Viewer",
+            "login": "whatsapp-executive-lead-access-test",
+            "company_id": self.company.id,
+            "company_ids": [Command.set([self.company.id])],
+            "group_ids": [Command.set([executive_group.id])],
+        })
+
+    def _make_lead(self, company, name="Standalone Lead"):
+        return self.env["crm.lead"].create({
+            "name": name,
+            "type": "lead",
+            "company_id": company.id,
+        })
+
     def _wizard(self, **values):
         defaults = {
             "conversation_id": self.conversation.id,
@@ -38,6 +56,84 @@ class TestWhatsappLeadWizard(WhatsAppCommon):
         view = self.env.ref("flousflow_whatsapp.view_whatsapp_lead_wizard_form")
         self.assertEqual(action["view_id"], view.id)
         self.assertEqual(action["views"], [(view.id, "form")])
+
+    # Round 4 (2026-11-24): the inbox Lead button is driven by the
+    # server-side inbox_lead_access() — an agent may write leads, an
+    # Executive Viewer (read-only, no CRM write group) may not.
+    def test_inbox_lead_access_agent_can_write_lead(self):
+        access = self.Conversation.with_user(self.agent).inbox_lead_access()
+        self.assertTrue(access["can_write_lead"])
+        self.assertTrue(access["can_read_lead"])
+        self.assertFalse(access["is_executive_viewer"])
+
+    def test_inbox_lead_access_executive_viewer_cannot_write_lead(self):
+        # Round 5 (2026-11-24): the executive still cannot write leads,
+        # but now CAN read them (read-only ACL + linked-conversation
+        # record rule), which is what shows the "View Lead" button.
+        executive = self._make_executive()
+        access = self.Conversation.with_user(executive).inbox_lead_access()
+        self.assertFalse(access["can_write_lead"])
+        self.assertTrue(access["can_read_lead"])
+        self.assertTrue(access["is_executive_viewer"])
+
+    # Round 5 (2026-11-24): Executive Viewer opens an EXISTING linked
+    # lead read-only from the conversation — never from the CRM list,
+    # never a create path.
+    def test_executive_viewer_opens_linked_lead_readonly(self):
+        self._wizard().action_create_lead()
+        lead = self.conversation.lead_id
+        self.assertTrue(lead)
+        executive = self._make_executive()
+        action = self.conversation.with_user(executive).action_open_lead_wizard()
+        self.assertEqual(action["res_model"], "crm.lead")
+        self.assertEqual(action["res_id"], lead.id)
+        self.assertEqual(action["view_mode"], "form")
+        self.assertEqual(action.get("flags"), {"mode": "readonly"})
+
+    def test_agent_opens_linked_lead_without_readonly_flag(self):
+        self._wizard().action_create_lead()
+        lead = self.conversation.lead_id
+        action = self.conversation.with_user(self.agent).action_open_lead_wizard()
+        self.assertEqual(action["res_model"], "crm.lead")
+        self.assertEqual(action["res_id"], lead.id)
+        self.assertNotIn("flags", action)
+
+    def test_executive_viewer_cannot_open_conversation_without_lead(self):
+        conversation = self._new_conversation(state="open")
+        executive = self._make_executive()
+        with self.assertRaises(AccessError):
+            conversation.with_user(executive).action_open_lead_wizard()
+
+    def test_executive_lead_rule_only_linked_leads_visible(self):
+        self._wizard().action_create_lead()
+        linked_lead = self.conversation.lead_id
+        unlinked_lead = self._make_lead(self.company, name="Unlinked Lead")
+        other_lead = self._make_lead(self.other_company, name="Other Company Lead")
+        other_conversation = self.Conversation.create({
+            "company_id": self.other_company.id,
+            "number_id": self.other_number.id,
+            "team_id": self.other_team.id,
+            "customer_phone_normalized": "+201199999999",
+            "state": "open",
+        })
+        other_conversation.sudo().lead_id = other_lead
+        executive = self._make_executive()
+        visible_ids = self.env["crm.lead"].with_user(executive).search([
+            ("id", "in", [linked_lead.id, unlinked_lead.id, other_lead.id]),
+        ]).ids
+        self.assertIn(linked_lead.id, visible_ids)
+        self.assertNotIn(unlinked_lead.id, visible_ids)
+        self.assertNotIn(other_lead.id, visible_ids)
+
+    def test_executive_viewer_cannot_open_unlinked_lead_via_rpc(self):
+        # Direct RPC with a lead that is NOT linked to any visible
+        # conversation must fail at the record rule, even though the
+        # caller holds the model-level read right.
+        unlinked_lead = self._make_lead(self.company, name="Unlinked Lead")
+        self.conversation.sudo().lead_id = unlinked_lead
+        executive = self._make_executive()
+        with self.assertRaises(AccessError):
+            self.conversation.with_user(executive).action_open_lead_wizard()
 
     def test_unassigned_agent_cannot_open_create_lead_wizard(self):
         conversation = self._new_conversation()
@@ -162,6 +258,12 @@ class TestWhatsappLeadWizard(WhatsAppCommon):
 
     def test_same_company_and_phone_reuses_existing_whatsapp_lead(self):
         first_action = self._wizard().action_create_lead()
+        # Phase 5: only one non-terminal conversation per (company,
+        # number, phone) may exist, so the first conversation must be
+        # closed before a second one for the same customer can be
+        # created. The lead created from the first conversation is then
+        # re-linked to the second one.
+        self.conversation.state = "closed"
         other = self.Conversation.create({
             "company_id": self.company.id,
             "number_id": self.number.id,

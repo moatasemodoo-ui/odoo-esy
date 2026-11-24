@@ -34,8 +34,18 @@ class FlousflowWhatsappMessage(models.Model):
         [
             ("text", "Text"), ("image", "Image"), ("document", "Document"),
             ("audio", "Audio"), ("video_metadata", "Video Metadata"),
-            ("system", "System"),
+            ("system", "System"), ("template", "Template"),
         ], required=True, default="text", index=True,
+    )
+    # Approved template used for this outbound message (Phase 5 internal
+    # template engine). Only template messages may be sent outside the
+    # 24-hour customer-service window.
+    template_id = fields.Many2one(
+        "flousflow.whatsapp.template",
+        string="WhatsApp Template",
+        ondelete="set null",
+        index=True,
+        copy=False,
     )
     body = fields.Text()
     attachment_id = fields.Many2one("ir.attachment", ondelete="restrict")
@@ -92,6 +102,28 @@ class FlousflowWhatsappMessage(models.Model):
         )
         if not active_lock or active_lock.owner_user_id != self.env.user:
             raise AccessError(_("Open the composer and acquire the conversation lock before sending."))
+        # Phase 5: 24-hour customer-service window. A free-form message
+        # may only be queued while the window opened by the customer's
+        # last inbound message is still open; outside it the agent must
+        # send an approved template (template_id in the payload, or the
+        # template engine's send_to_conversation). When the conversation
+        # never received an inbound message, no window exists to check
+        # and the message is allowed: an agent-initiated first contact
+        # cannot be verified from Odoo alone. That gap is documented in
+        # logs/phase5.md as a Phase 6 follow-up.
+        template = False
+        template_id = payload.get("template_id")
+        if template_id:
+            template = self.env["flousflow.whatsapp.template"].browse(template_id).exists()
+            if not template or template.status != "APPROVED":
+                raise ValidationError(_("Only an approved WhatsApp template can be sent."))
+        elif conversation.last_inbound_at and not conversation.is_within_service_window():
+            raise ValidationError(
+                _(
+                    "The 24-hour customer-service window is closed. "
+                    "Send an approved WhatsApp template instead of a free-form message."
+                )
+            )
         key = payload.get("client_idempotency_key")
         if not key:
             raise ValidationError(_("An outbound idempotency key is required."))
@@ -123,9 +155,10 @@ class FlousflowWhatsappMessage(models.Model):
                 "conversation_id": conversation.id,
                 "direction": "outbound",
                 "source": "odoo",
-                "message_type": payload.get("message_type", "text"),
+                "message_type": "template" if template else payload.get("message_type", "text"),
                 "body": payload.get("body"),
                 "attachment_id": attachment.id if attachment else False,
+                "template_id": template.id if template else False,
                 "client_idempotency_key": key,
                 "author_user_id": self.env.user.id,
                 "state": "queued",
@@ -136,6 +169,70 @@ class FlousflowWhatsappMessage(models.Model):
             attachment.write({"res_id": message.id})
         conversation._notify_realtime("message", message)
         return message
+
+    @api.model
+    def inbox_load_messages(self, conversation_id, offset=0, limit=50):
+        """One page of a conversation's messages, newest page first.
+
+        Replaces the old client-side ``searchRead(..., limit=200)``:
+        the caller passes ``offset`` (messages already shown) and
+        gets the next older page, in chronological order within the
+        page, so the inbox can grow backwards with "load older
+        messages" instead of capping the thread at 200 rows. ``limit``
+        is clamped to 1..100 (default 50). The caller must have read
+        access on the conversation's number (agents via number
+        membership, Executive Viewers company-wide); record rules
+        apply on top.
+        Returns ``{"messages": [...], "total": N, "offset": O,
+        "limit": L, "has_more": bool}``.
+        """
+        conversation = (
+            self.env["flousflow.whatsapp.conversation"].browse(conversation_id).exists()
+        )
+        if not conversation:
+            raise ValidationError(_("The WhatsApp conversation no longer exists."))
+        # Read check, not the send gate: agents need number membership,
+        # Executive Viewers read company-wide (see ``user_can_view``).
+        if not conversation.number_id.user_can_view(self.env.user):
+            raise AccessError(_("You are not allowed to use this WhatsApp number."))
+        try:
+            limit = int(limit or 50)
+        except (TypeError, ValueError):
+            limit = 50
+        limit = max(1, min(limit, 100))
+        try:
+            offset = max(0, int(offset or 0))
+        except (TypeError, ValueError):
+            offset = 0
+        domain = [("conversation_id", "=", conversation.id)]
+        total = self.search_count(domain)
+        rows = self.search(
+            domain, offset=offset, limit=limit, order="create_date desc, id desc"
+        ).read(
+            [
+                "direction",
+                "source",
+                "message_type",
+                "body",
+                "attachment_id",
+                "author_user_id",
+                "state",
+                "create_date",
+                "attachment_name",
+                "attachment_mimetype",
+                "attachment_size",
+            ]
+        )
+        # Newest-first fetch returns the LATEST page; reverse so the
+        # page displays chronologically, as the inbox did before.
+        rows.reverse()
+        return {
+            "messages": rows,
+            "total": total,
+            "offset": offset,
+            "limit": limit,
+            "has_more": offset + len(rows) < total,
+        }
 
     @api.model
     def claim_outbox(self, number, limit=20):

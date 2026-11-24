@@ -1,0 +1,41 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mohammed_home_launcher
+#
+# Phase 7: created with this file. The launcher's user-visible strings
+# were hardcoded Arabic in static/src/xml/home_launcher.xml and in
+# views/home_launcher_menu.xml; they are now English source strings so
+# Odoo can translate them, and this file carries the Arabic rendering.
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-11-24 05:20+0000\nPO-Revision-Date: 2026-11-24 05:20+0000\nLast-Translator: \nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: \nPlural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: mohammed_home_launcher
+#: code:addons/mohammed_home_launcher/static/src/xml/home_launcher.xml:0
+#: model_terms:ir.ui.view,arch_db:mohammed_home_launcher.action_mohammed_home_launcher
+#: model_terms:ir.ui.menu,name:mohammed_home_launcher.menu_mohammed_home_launcher
+msgid "App Centre"
+msgstr "مركز التطبيقات"
+
+#. module: mohammed_home_launcher
+#: code:addons/mohammed_home_launcher/static/src/xml/home_launcher.xml:0
+msgid "Search for an app..."
+msgstr "ابحث عن تطبيق..."
+
+#. module: mohammed_home_launcher
+#: code:addons/mohammed_home_launcher/static/src/xml/home_launcher.xml:0
+msgid "All apps"
+msgstr "جميع التطبيقات"
+
+#. module: mohammed_home_launcher
+#: code:addons/mohammed_home_launcher/static/src/xml/home_launcher.xml:0
+msgid "Loading apps..."
+msgstr "جارٍ تحميل التطبيقات..."
+
+#. module: mohammed_home_launcher
+#: code:addons/mohammed_home_launcher/static/src/xml/home_launcher.xml:0
+msgid "No apps match your search."
+msgstr "لا توجد تطبيقات مطابقة للبحث."
+
+#. module: mohammed_home_launcher
+msgid "Odoo.Esy"
+msgstr "Odoo.Esy"

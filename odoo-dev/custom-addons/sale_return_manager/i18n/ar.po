@@ -1,0 +1,291 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_return_manager
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-11-24 11:00+0000\nPO-Revision-Date: 2026-11-24 11:00+0000\nLast-Translator: \nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: \nPlural-Forms: \n"
+
+#. module: sale_return_manager
+#: model:ir.model.fields,field_description:sale_return_manager.field_sale_return__refund_pos_order_id
+msgid "POS Refund Order"
+msgstr "أمر استرداد نقطة البيع"
+
+#. module: sale_return_manager
+#: model:ir.model.fields,field_description:sale_return_manager.field_sale_return__pos_order_id
+#: model:ir.model.fields,field_description:sale_return_manager.field_sale_return_line__pos_order_name
+msgid "POS Order"
+msgstr "طلب نقطة البيع"
+
+#. module: sale_return_manager
+#: model:ir.model.fields,field_description:sale_return_manager.field_sale_return_line__pos_order_line_id
+msgid "POS Order Line"
+msgstr "سطر طلب نقطة البيع"
+
+#. module: sale_return_manager
+#: model:ir.model.fields,field_description:sale_return_manager.field_sale_return__source_type
+msgid "Source"
+msgstr "المصدر"
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "A POS refund order can only be linked when the original POS order is set."
+msgstr "لا يمكن ربط أمر استرداد نقطة بيع إلا عند تحديد طلب نقطة البيع الأصلي."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "The POS refund order must be different from the original POS order."
+msgstr "يجب أن يكون أمر استرداد نقطة البيع مختلفاً عن طلب نقطة البيع الأصلي."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "The POS refund order customer must match the return customer."
+msgstr "يجب أن يطابق عميل أمر استرداد نقطة البيع عميل المرتجع."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "The selected order is not a POS refund order: refund orders contain negative quantities."
+msgstr "الطلب المحدد ليس أمر استرداد نقطة بيع: أوامر الاسترداد تحتوي على كميات سالبة."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "The POS refund order refunds a different POS order."
+msgstr "أمر استرداد نقطة البيع يسترد طلب نقطة بيع آخر."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "The linked POS refund order must be paid or posted before the return is processed."
+msgstr "يجب أن يكون أمر استرداد نقطة البيع المرتبط مدفوعاً أو مرحّلاً قبل معالجة المرتجع."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "Select a related POS order line for every product."
+msgstr "حدد سطر طلب نقطة بيع مرتبط لكل منتج."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "All return lines must belong to the selected POS order."
+msgstr "يجب أن تنتمي جميع سطور المرتجع إلى طلب نقطة البيع المحدد."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "The selected POS order customer must match the return customer."
+msgstr "يجب أن يطابق عميل طلب نقطة البيع المحدد عميل المرتجع."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "Only paid or posted POS orders can be returned."
+msgstr "لا يمكن إرجاع إلا طلبات نقاط البيع المدفوعة أو المرحّلة."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "POS return lines do not create stock transfers."
+msgstr "سطور مرتجع نقاط البيع لا تنشئ تحويلات مخزون."
+
+#. module: sale_return_manager
+#. odoo-python
+#: code:addons/sale_return_manager/models/sale_return.py:0
+msgid "Each return line must refer to exactly one source: a sales order line or a POS order line."
+msgstr "يجب أن يشير كل سطر مرتجع إلى مصدر واحد فقط: سطر طلب بيع أو سطر طلب نقطة بيع."
+
+#. module: sale_return_manager
+msgid "Add at least one return line."
+msgstr "أضف بند مرتجع واحداً على الأقل."
+
+#. module: sale_return_manager
+msgid "Could not find the invoiced line for %s."
+msgstr "تعذّر العثور على البند المفوتر لـ %s."
+
+#. module: sale_return_manager
+msgid "Credit Notes"
+msgstr "الإشعارات الدائنة"
+
+#. module: sale_return_manager
+msgid "Credit Notes / الإشعارات الدائنة:"
+msgstr "Credit Notes / الإشعارات الدائنة:"
+
+#. module: sale_return_manager
+msgid "Customer"
+msgstr "العميل"
+
+#. module: sale_return_manager
+msgid "Customer / العميل:"
+msgstr "Customer / العميل:"
+
+#. module: sale_return_manager
+msgid "Date / التاريخ:"
+msgstr "Date / التاريخ:"
+
+#. module: sale_return_manager
+msgid "Invoiced / مفوتر"
+msgstr "Invoiced / مفوتر"
+
+#. module: sale_return_manager
+msgid "Invoiced Quantity"
+msgstr "الكمية المفوترة"
+
+#. module: sale_return_manager
+msgid "No posted customer invoice was found for this order."
+msgstr "لم يتم العثور على فاتورة عميل مرحّلة لهذا الطلب."
+
+#. module: sale_return_manager
+msgid "No scrap location is configured for this company."
+msgstr "لم يتم ضبط موقع توالف لهذه الشركة."
+
+#. module: sale_return_manager
+msgid "Only confirmed sales orders can be returned."
+msgstr "لا يمكن إرجاع إلا أوامر البيع المؤكدة."
+
+#. module: sale_return_manager
+msgid "Order / أمر البيع"
+msgstr "Order / أمر البيع"
+
+#. module: sale_return_manager
+msgid "POS refund order that actually pays the customer back and returns the goods to stock. The original POS order is kept in POS Order; this field links the back-office return record to the refund order. Full path: original POS order -> POS refund order -> this tracking-only return record."
+msgstr "أمر استرداد نقطة البيع الذي يردّ المال فعلاً للعميل ويعيد البضاعة إلى المخزون. يبقى طلب نقطة البيع الأصلي في حقل طلب نقطة البيع؛ ويربط هذا الحقل سجل المرتجع في المكتب الخلفي بأمر الاسترداد. المسار الكامل: طلب نقطة البيع الأصلي ← أمر استرداد نقطة البيع ← سجل المرتجع هذا (للتتبع فقط)."
+
+#. module: sale_return_manager
+msgid "Print Return"
+msgstr "طباعة المرتجع"
+
+#. module: sale_return_manager
+msgid "Process Return"
+msgstr "معالجة المرتجع"
+
+#. module: sale_return_manager
+msgid "Product"
+msgstr "المنتج"
+
+#. module: sale_return_manager
+msgid "Product / المنتج"
+msgstr "Product / المنتج"
+
+#. module: sale_return_manager
+msgid "Reference / المرجع:"
+msgstr "Reference / المرجع:"
+
+#. module: sale_return_manager
+msgid "Related Operations / العمليات المرتبطة"
+msgstr "Related Operations / العمليات المرتبطة"
+
+#. module: sale_return_manager
+msgid "Related Sales Order"
+msgstr "أمر البيع المرتبط"
+
+#. module: sale_return_manager
+msgid "Return %s"
+msgstr "مرتجع %s"
+
+#. module: sale_return_manager
+msgid "Return Lines"
+msgstr "بنود المرتجع"
+
+#. module: sale_return_manager
+msgid "Return Quantity"
+msgstr "كمية المرتجع"
+
+#. module: sale_return_manager
+msgid "Return Transfers"
+msgstr "تحويلات المرتجع"
+
+#. module: sale_return_manager
+msgid "Return Type"
+msgstr "نوع المرتجع"
+
+#. module: sale_return_manager
+msgid "Return quantities must be greater than zero."
+msgstr "يجب أن تكون كميات المرتجع أكبر من صفر."
+
+#. module: sale_return_manager
+msgid "Return quantity cannot exceed the remaining returnable quantity."
+msgstr "لا يمكن أن تتجاوز كمية المرتجع الكمية المتبقية القابلة للإرجاع."
+
+#. module: sale_return_manager
+msgid "Returnable / قابل للإرجاع"
+msgstr "Returnable / قابل للإرجاع"
+
+#. module: sale_return_manager
+msgid "Returnable Quantity"
+msgstr "الكمية القابلة للإرجاع"
+
+#. module: sale_return_manager
+msgid "Returned / مرتجع"
+msgstr "Returned / مرتجع"
+
+#. module: sale_return_manager
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: sale_return_manager
+msgid "Sales Order / أمر البيع:"
+msgstr "Sales Order / أمر البيع:"
+
+#. module: sale_return_manager
+msgid "Sales Return"
+msgstr "مرتجع مبيعات"
+
+#. module: sale_return_manager
+msgid "Sales Return / مرتجع مبيعات"
+msgstr "Sales Return / مرتجع مبيعات"
+
+#. module: sale_return_manager
+msgid "Sales Return Line"
+msgstr "بند مرتجع مبيعات"
+
+#. module: sale_return_manager
+msgid "Sales Returns"
+msgstr "مرتجعات المبيعات"
+
+#. module: sale_return_manager
+msgid "Salesperson"
+msgstr "المندوب"
+
+#. module: sale_return_manager
+msgid "Salesperson / المندوب:"
+msgstr "Salesperson / المندوب:"
+
+#. module: sale_return_manager
+msgid "Scrap Location"
+msgstr "موقع التوالف"
+
+#. module: sale_return_manager
+msgid "Scrap Location / موقع التوالف"
+msgstr "Scrap Location / موقع التوالف"
+
+#. module: sale_return_manager
+msgid "Select a related confirmed sales order for every product. All lines must belong to the same order."
+msgstr "اختر أمر بيع مؤكداً مرتبطاً لكل منتج. يجب أن تنتمي كل البنود إلى الأمر نفسه."
+
+#. module: sale_return_manager
+msgid "Stock Operations"
+msgstr "عمليات المخزون"
+
+#. module: sale_return_manager
+msgid "Stock Transfers"
+msgstr "التحويلات المخزنية"
+
+#. module: sale_return_manager
+msgid "Stock Transfers / الحركات المخزنية:"
+msgstr "Stock Transfers / الحركات المخزنية:"
+
+#. module: sale_return_manager
+msgid "The selected sales order customer must match the return customer."
+msgstr "يجب أن يطابق عميل أمر البيع المحدد عميل المرتجع."
+
+#. module: sale_return_manager
+msgid "This return has already been processed."
+msgstr "تمت معالجة هذا المرتجع من قبل."
+
+#. module: sale_return_manager
+msgid "Type / النوع"
+msgstr "Type / النوع"

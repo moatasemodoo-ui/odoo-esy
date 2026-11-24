@@ -1,0 +1,271 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esy_sale_contract
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: esy_sale_contract
+#. odoo-python
+#: code:addons/esy_sale_contract/models/esy_sale_contract.py:0
+msgid "General Sales Contract"
+msgstr "عقد مبيعات عام"
+
+#. module: esy_sale_contract
+#. odoo-python
+#: code:addons/esy_sale_contract/models/esy_sale_contract.py:0
+msgid "General Sales Contract Line"
+msgstr "بند عقد مبيعات عام"
+
+#. module: esy_sale_contract
+#: model:ir.actions.act_window,name:esy_sale_contract.action_esy_sale_contract
+#: model:ir.ui.menu,name:esy_sale_contract.menu_esy_sale_contract
+msgid "Sales Contracts"
+msgstr "عقود المبيعات"
+
+#. module: esy_sale_contract
+msgid "Sales Contract"
+msgstr "عقد مبيعات"
+
+#. module: esy_sale_contract
+msgid "Contract Number"
+msgstr "رقم العقد"
+
+#. module: esy_sale_contract
+msgid "Customer"
+msgstr "العميل"
+
+#. module: esy_sale_contract
+msgid "Company"
+msgstr "الشركة"
+
+#. module: esy_sale_contract
+msgid "Currency"
+msgstr "العملة"
+
+#. module: esy_sale_contract
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: esy_sale_contract
+msgid "Contract Type"
+msgstr "نوع العقد"
+
+#. module: esy_sale_contract
+msgid "Sales"
+msgstr "مبيعات"
+
+#. module: esy_sale_contract
+msgid "Service"
+msgstr "خدمة"
+
+#. module: esy_sale_contract
+msgid "Supply / Framework"
+msgstr "توريد / إطاري"
+
+#. module: esy_sale_contract
+msgid "Maintenance"
+msgstr "صيانة"
+
+#. module: esy_sale_contract
+msgid "Start Date"
+msgstr "تاريخ البداية"
+
+#. module: esy_sale_contract
+msgid "End Date"
+msgstr "تاريخ النهاية"
+
+#. module: esy_sale_contract
+msgid "Leave empty for an open-ended contract."
+msgstr "اتركه فارغاً لعقد مفتوح المدة."
+
+#. module: esy_sale_contract
+msgid "Status"
+msgstr "الحالة"
+
+#. module: esy_sale_contract
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: esy_sale_contract
+msgid "Active"
+msgstr "نشط"
+
+#. module: esy_sale_contract
+msgid "Expired"
+msgstr "منتهي"
+
+#. module: esy_sale_contract
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: esy_sale_contract
+msgid "Contract Lines"
+msgstr "بنود العقد"
+
+#. module: esy_sale_contract
+msgid "Sales Orders / Quotations"
+msgstr "أوامر البيع / عروض الأسعار"
+
+#. module: esy_sale_contract
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: esy_sale_contract
+msgid "Contract Value"
+msgstr "قيمة العقد"
+
+#. module: esy_sale_contract
+msgid "Invoiced Amount"
+msgstr "المبلغ المفوتر"
+
+#. module: esy_sale_contract
+msgid "Remaining Amount"
+msgstr "المبلغ المتبقي"
+
+#. module: esy_sale_contract
+msgid "Order Count"
+msgstr "عدد الأوامر"
+
+#. module: esy_sale_contract
+msgid "Invoice Count"
+msgstr "عدد الفواتير"
+
+#. module: esy_sale_contract
+msgid "Terms and Conditions"
+msgstr "الشروط والأحكام"
+
+#. module: esy_sale_contract
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: esy_sale_contract
+msgid "Write the contract terms here..."
+msgstr "اكتب شروط العقد هنا..."
+
+#. module: esy_sale_contract
+msgid "Linked Documents"
+msgstr "المستندات المرتبطة"
+
+#. module: esy_sale_contract
+msgid "Orders / Quotations"
+msgstr "الأوامر / عروض الأسعار"
+
+#. module: esy_sale_contract
+msgid "Product"
+msgstr "المنتج"
+
+#. module: esy_sale_contract
+msgid "Description"
+msgstr "الوصف"
+
+#. module: esy_sale_contract
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: esy_sale_contract
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: esy_sale_contract
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#. module: esy_sale_contract
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: esy_sale_contract
+msgid "Contract"
+msgstr "العقد"
+
+#. module: esy_sale_contract
+msgid "Activate"
+msgstr "تفعيل"
+
+#. module: esy_sale_contract
+msgid "Create Quotation"
+msgstr "إنشاء عرض سعر"
+
+#. module: esy_sale_contract
+msgid "Mark Expired"
+msgstr "تعليم كمنتهي"
+
+#. module: esy_sale_contract
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: esy_sale_contract
+msgid "Reset to Draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: esy_sale_contract
+msgid "Quotation"
+msgstr "عرض سعر"
+
+#. module: esy_sale_contract
+msgid "Contract end date must be after the start date."
+msgstr "يجب أن يكون تاريخ نهاية العقد بعد تاريخ البداية."
+
+#. module: esy_sale_contract
+msgid "Contract value cannot be negative."
+msgstr "لا يمكن أن تكون قيمة العقد سالبة."
+
+#. module: esy_sale_contract
+msgid "Only a draft contract can be activated."
+msgstr "لا يمكن تفعيل إلا عقد في حالة مسودة."
+
+#. module: esy_sale_contract
+msgid "Add at least one contract line before activating."
+msgstr "أضف بنداً واحداً على الأقل قبل التفعيل."
+
+#. module: esy_sale_contract
+msgid "Contract value must be positive before activating."
+msgstr "يجب أن تكون قيمة العقد موجبة قبل التفعيل."
+
+#. module: esy_sale_contract
+msgid "Only an active contract can be marked as expired."
+msgstr "لا يمكن تعليم عقد كمنتهي إلا إذا كان نشطاً."
+
+#. module: esy_sale_contract
+msgid "Only a draft or active contract can be cancelled."
+msgstr "لا يمكن إلغاء إلا عقد في حالة مسودة أو نشط."
+
+#. module: esy_sale_contract
+msgid "Only a cancelled contract can be reset to draft."
+msgstr "لا يمكن إعادة إلى مسودة إلا عقد ملغى."
+
+#. module: esy_sale_contract
+msgid "Create quotations only from an active contract."
+msgstr "أنشئ عروض الأسعار من عقد نشط فقط."
+
+#. module: esy_sale_contract
+msgid "Contract line quantity must be positive."
+msgstr "يجب أن تكون كمية بند العقد موجبة."
+
+#. module: esy_sale_contract
+msgid "Contract line unit price cannot be negative."
+msgstr "لا يمكن أن يكون سعر وحدة بند العقد سالباً."
+
+#. module: esy_sale_contract
+msgid "General sales contract this quotation / order belongs to."
+msgstr "عقد المبيعات العام الذي ينتمي إليه عرض السعر / أمر البيع هذا."
+
+#. module: esy_sale_contract
+msgid "Contract Count"
+msgstr "عدد العقود"
+
+#. module: esy_sale_contract
+msgid "Sales Contracts: mark expired contracts"
+msgstr "عقود المبيعات: تمييز العقود المنتهية"
+
+#. module: esy_sale_contract
+msgid "Search Sales Contracts"
+msgstr "بحث في عقود المبيعات"

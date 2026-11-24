@@ -1,4 +1,6 @@
-from odoo import fields, models
+from datetime import timezone
+
+from odoo import api, fields, models
 
 
 class FlousflowWhatsappTeam(models.Model):
@@ -38,6 +40,13 @@ class FlousflowWhatsappTeam(models.Model):
         string="Working Hours",
         check_company=True,
         domain="[('company_id', 'in', [company_id, False])]",
+        # Working-hours routing (see is_working_now and
+        # conversation.assign_available_agent): while the calendar says
+        # the team is off duty, new conversations are NOT assigned to
+        # an agent — they wait in the queue (state "unassigned",
+        # outside_working_hours set) and the retry cron assigns them
+        # when working hours resume. No calendar means "always on".
+        help="Working hours for this team. Outside these hours new conversations wait in the queue instead of being assigned. Empty means the team is always on duty.",
     )
     active = fields.Boolean(default=True)
 
@@ -45,3 +54,48 @@ class FlousflowWhatsappTeam(models.Model):
         "UNIQUE(company_id, name)",
         "The WhatsApp team name must be unique per company.",
     )
+
+    @api.model
+    def _calendar_is_working(self, calendar, now=None):
+        """True when ``calendar`` says the team is on duty at ``now``.
+
+        ``now`` is a naive UTC datetime (fields.Datetime.now()).
+        No calendar means always working. The check reads the
+        calendar's attendance lines in the calendar's own timezone
+        and honours calendar-wide leaves (resource.calendar.leaves
+        with no resource). It deliberately does NOT call any
+        resource.calendar working-hours helper: those helpers vary
+        between Odoo versions and some need a resource, while the
+        attendance lines are the stable data underneath them.
+        """
+        if not calendar:
+            return True
+        now = now or fields.Datetime.now()
+        for leave in calendar.leave_ids.filtered(lambda item: not item.resource_id):
+            if leave.date_from <= now <= leave.date_to:
+                return False
+        try:
+            import pytz
+
+            tz = pytz.timezone(calendar.tz or "UTC")
+        except Exception:
+            tz = None
+        local = now.replace(tzinfo=timezone.utc).astimezone(tz) if tz else now
+        weekday = str(local.weekday())
+        hour = local.hour + local.minute / 60.0
+        today = local.date()
+        for attendance in calendar.attendance_ids:
+            if attendance.dayofweek != weekday:
+                continue
+            if attendance.date_from and attendance.date_from > today:
+                continue
+            if attendance.date_to and attendance.date_to < today:
+                continue
+            if attendance.hour_from <= hour < attendance.hour_to:
+                return True
+        return False
+
+    def is_working_now(self, now=None):
+        """True when this team's working-hours calendar is on duty."""
+        self.ensure_one()
+        return self._calendar_is_working(self.work_calendar_id, now=now)

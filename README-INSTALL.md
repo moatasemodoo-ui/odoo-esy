@@ -1,0 +1,198 @@
+# Odoo.Esy — دليل التثبيت / Installation Guide
+
+> **ما هو Odoo.Esy؟** نظام إدارة أعمال موحّد عربي أولاً للشركات الصغيرة والمتوسطة.
+> الأقسام مترابطة وليست برامج منفصلة: المبيعات والمحاسبة والمخزون والواتساب
+> والموارد البشرية تشارك نفس البيانات ونفس العملاء (`res.partner` واحد، وشركة
+> واحدة أو عدة شركات في قاعدة واحدة). واجهة عربية وإنجليزية كاملة RTL/LTR،
+> يعمل سحابياً باشتراك أو على خادم العميل، ومتعدد الشركات، وقابل للتوسع
+> بإضافة وحدات (modules) دون إعادة بناء النظام أو تعديل نواة Odoo.
+>
+> **What is Odoo.Esy?** One unified, Arabic-first business system for SMEs.
+> Departments are interconnected, not separate programs: Sales, Accounting,
+> Inventory, WhatsApp and HR share the same data and the same customers.
+> Full Arabic/English with RTL/LTR, cloud subscription or on-premise,
+> multi-company, and extensible by adding modules — no Odoo core changes.
+
+---
+
+## 1. نموذجا التشغيل — Deployment models
+
+نفس الحزمة ونفس الملفات (`docker-compose.yml` + `odoo.conf` + `.env`) تعمل
+في النموذجين. الفرق في من يملك الخادم والنطاق والنسخ الاحتياطي، وليس في البرنامج.
+
+| | (أ) سحابي باشتراك — Cloud / subscription | (ب) محلي — On-premise |
+|---|---|---|
+| الخادم | خادم تديره FlousFlow / المزوّد | خادم العميل (فعلي أو افتراضي) |
+| النشر | حاوية مستقلة لكل عميل: نسخة من هذا المستودع + `COMPOSE_PROJECT_NAME=<client-slug>` + `.env` خاص + مجلدات volumes خاصة | نفس الملفات على خادم العميل |
+| قاعدة البيانات | قاعدة مستقلة لكل عميل (لا مشاركة إطلاقاً) | قاعدة مستقلة على خادم العميل |
+| النطاق وTLS | نطاق لكل عميل + شهادة TLS عبر reverse proxy (انظر §6) | نطاق/عنوان داخلي للعميل + TLS إن وُجد |
+| النسخ الاحتياطي | مسؤولية المزوّد (انظر §7)، مع نسخة قابلة للتسليم للعميل | مسؤولية العميل بمساعدة الدليل (§7) |
+| التحديث | دفعات حسب `docs/UPDATE-PROCEDURE.md` | نفس الإجراء، ينفذه العميل أو فريق الدعم |
+| الواتساب | خدمة `connector` داخل نفس الحزمة | نفس الخدمة على خادم العميل |
+
+**قاعدة حديدية:** عميل = مشروع Compose مستقل + قاعدة مستقلة + أسرار مستقلة.
+لا تُشغَّل قاعدتا عميلين في نفس المشروع، ولا يُعاد استخدام `.env` بين عميلين.
+
+## 2. المتطلبات — Requirements
+
+- خادم Linux (Ubuntu 22.04/24.04 أو ما يعادلها)، 4GB RAM كحد أدنى (8GB موصى به).
+- Docker Engine + Docker Compose v2.
+- اسم نطاق (سحابي) أو عنوان IP/اسم مضيف (محلي) + شهادة TLS عبر reverse proxy.
+- منفذ محلي واحد حر: Odoo (افتراضي 8069)، مربوط على `127.0.0.1` فقط —
+  لا يُكشف مباشرة للإنترنت أبداً. (الموصّل لا ينشر أي منفذ: لا خادم HTTP
+  فيه إطلاقاً، فلا منفذ 3100 ولا مسار `/health` — انظر ملاحظة الموصل في §3.)
+
+## 3. التثبيت من نسخة نظيفة — Fresh install
+
+```bash
+# 1. انسخ الحزمة (سحابي: نسخة لكل عميل؛ محلي: على خادم العميل)
+git clone <ODOO_ESY_REPO_URL> odoo-esy-<client-slug>
+cd odoo-esy-<client-slug>
+
+# 2. أنشئ ملف الأسرار (لا يُرسَل إلى Git أبداً)
+cp .env.example .env
+# حرّر .env واملأ كل قيمة CHANGE_ME — أنشئ كل سر بـ: openssl rand -hex 32
+#    POSTGRES_PASSWORD ، ODOO_ADMIN_PASSWD ، FLOUSFLOW_WHATSAPP_CONNECTOR_SECRET
+# سحابي: أضف COMPOSE_PROJECT_NAME=odoo-esy-<client-slug> (أو استخدم -p)
+
+# 3. شغّل قاعدة البيانات أولاً وانتظر جاهزيتها
+docker compose up -d db
+docker compose exec db pg_isready -U "${POSTGRES_USER:-odoo}"
+
+# 4. أنشئ قاعدة العميل وثبّت الوحدات الأساسية (أول مرة فقط)
+#    <db-name> مثال: esy_client_slug — قاعدة واحدة مستقلة لكل عميل.
+docker compose run --rm web odoo -c /etc/odoo/odoo.conf \
+  -d <db-name> -i flousflow_whatsapp --stop-after-init
+
+# 5. شغّل كل الخدمات
+docker compose up -d
+docker compose ps            # يجب أن تكون web وdb بحالة healthy، وconnector بحالة running
+curl -s http://127.0.0.1:8069/web/version
+```
+
+> **ملاحظة عن الموصل (WhatsApp connector) — محقَّقة 2026-11-24 من مستودع
+> `FlousFlow/flousflow_whatsapp_connector` (الفرع `main`):**
+>
+> 1. **الصورة الافتراضية غير موجودة:** لا يوجد في مستودع الموصّل أي إجراء نشر
+>    إلى GHCR ولا أي إشارة إلى `ghcr.io` ولا أي وسم إصدار — فلا تعتمد على سحب
+>    صورة جاهزة.
+> 2. **الطريقة الوحيدة الموثقة هي البناء من المصدر:** استنسخ مستودع الموصّل
+>    إلى `./connector` قبل أول `up` (كتلة `build:` في `docker-compose.yml`
+>    مفعّلة افتراضياً)، ثم `docker compose up -d --build`.
+> 3. **لا يوجد مسار `/health` ولا خادم HTTP في الموصّل إطلاقاً:** الموصّل عميل
+>    صادر فقط إلى Odoo (يستدعي `/flousflow/whatsapp/v1/...`) ولا يستمع على أي
+>    منفذ. لذلك لا فحص صحة HTTP له، والحالة المتوقعة بعد الإقلاع السليم هي
+>    `running` فقط — وليس `healthy`.
+> 4. **كيف تتحقق أن الموصّل يعمل (بدل `/health`):** `docker compose ps`
+>    (الحالة `running` وعدم إعادة التشغيل المتكررة)، ثم
+>    `docker compose logs connector` (رسالة بدء تشغيل وقراءة جلسات دون خطأ
+>    «No WhatsApp sessions configured» أو «Connector secret missing»)، ثم
+>    داخل Odoo: حالة الرقم تتحول إلى **Connected** بعد مسح QR.
+>    بدون موصّل يعمل، تتوقف رسائل واتساب الواردة والصادرة (تبقى في قائمة
+>    الانتظار) — باقي النظام يعمل.
+
+## 4. الإعداد الأولي داخل Odoo — First setup
+
+1. افتح `http://<host>:8069` وسجّل الدخول بحساب المسؤول (admin).
+2. **اللغة والاتجاه:** فعّل العربية والإنجليزية من الإعدادات > الترجمات، واجعل
+   العربية اللغة الافتراضية للمستخدمين العرب. **معيار قبول:** كل شاشة أساسية
+   (مبيعات، محاسبة، مخزون، واتساب، جهات اتصال) يجب أن تعرض سليمة بالعربية
+   RTL وبالإنجليزية LTR — أي نص مقطوع أو اتجاه معكوس = خلل مرفوض قبل التسليم.
+3. **الشركات والفروع (Multi-Company):**
+   - أنشئ الشركة الرئيسية من الإعدادات > الشركات، ثم أضف كل فرع كشركة تابعة
+     (Child Company) تحتها — الفروع شركات تابعة، لا قواعد بيانات منفصلة.
+   - فعّل "Multi-Company" لكل مستخدم وحدّد الشركات المسموح له بها
+     (`Allowed Companies`) وشركته الافتراضية.
+   - **العزل مضمون تقنياً** بقواعد سجلات عامة `[('company_id', 'in', company_ids)]`
+     على كل نماذج واتساب (`flousflow.whatsapp.*` في
+     `odoo-dev/custom-addons/flousflow_whatsapp/security/security.xml`)،
+     إضافة إلى قواعد خاصة بكل دور — راجع تقرير المرحلة 8.
+   - تحقق: سجّل دخولك كمستخدم فرع (أ) وتأكد أنك لا ترى محادثات أو فواتير فرع (ب).
+4. **واتساب:** من إعدادات FlousFlow WhatsApp: أدخل **السر المشترك نفسه**
+   الموجود في `.env` (`FLOUSFLOW_WHATSAPP_CONNECTOR_SECRET`) فقط — **لا يوجد
+   حقل رابط موصّل في الإعدادات** (حُذف لأنه كان إعداداً ميتاً لا يقرأه أي كود:
+   الموصّل هو من يتصل بـ Odoo عبر `ODOO_BASE_URL`، وليس العكس). ثم اربط
+   رقماً وفعّل الاستقبال.
+5. **الضرائب والفوترة (ZATCA):** أكّد إعدادات الفوترة الإلكترونية قبل إصدار
+   أول فاتورة فعلية (الوحدة `flousflow_zatca`).
+
+## 5. إضافة تطبيق/وظيفة جديدة دون إعادة بناء — Extensibility
+
+النظام معياري: أي وظيفة جديدة = وحدة Odoo جديدة في `odoo-dev/custom-addons/`
+تورث النماذج والواجهات القائمة — **لا تعديل على نواة Odoo** دون مبرر موثّق.
+
+```bash
+# 1. ضع الوحدة الجديدة في odoo-dev/custom-addons/<new_module>/
+#    (مع __manifest__.py يصرّح بـ depends على الوحدات التي يبني عليها)
+# 2. لا حاجة لإعادة بناء الصورة: المجلد مربوط مباشرة (bind mount :ro)
+# 3. حدّث قائمة التطبيقات وثبّت الوحدة:
+docker compose exec web odoo -c /etc/odoo/odoo.conf -d <db-name> -u base --stop-after-init
+# ثم من الواجهة: التطبيقات > تحديث قائمة التطبيقات > ثبّت الوحدة الجديدة.
+# لتحديث وحدة قائمة بعد تعديل كودها:
+docker compose exec web odoo -c /etc/odoo/odoo.conf -d <db-name> -u <module_name> --stop-after-init
+docker compose restart web
+```
+
+## 6. الوصول الآمن — Reverse proxy (TLS)
+
+لا تعرض المنفذ 8069 مباشرة. مثال Nginx (على نفس الخادم أو خادم أمامي):
+
+```nginx
+server {
+    listen 443 ssl; server_name esy-client.example.com;
+    ssl_certificate /etc/letsencrypt/live/esy-client.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/esy-client.example.com/privkey.pem;
+    location / {
+        proxy_pass http://127.0.0.1:8069;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    location /websocket { proxy_pass http://127.0.0.1:8069; proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade; proxy_set_header Connection "upgrade"; }
+}
+```
+
+`proxy_mode = True` في `odoo.conf` يجعل Odoo يحترم هذه الترويسات.
+صفحة `/web/database/manager` مقيّدة بهذا المستوى (أو تُغلق بـ `list_db = False`
+بعد التثبيت إن لم تعد مطلوبة).
+
+## 7. النسخ الاحتياطي والاستعادة — Backup & restore (per client)
+
+```bash
+# نسخة احتياطية كاملة (قاعدة + ملفات): نفّذها قبل أي تحديث (انظر docs/UPDATE-PROCEDURE.md)
+docker compose exec -T db pg_dump -U "${POSTGRES_USER:-odoo}" -d <db-name> -Fc > backup-<db-name>-$(date +%F).dump
+docker compose exec -T web tar czf - /var/lib/odoo > filestore-<db-name>-$(date +%F).tgz
+# احتفظ بالنسختين خارج الخادم (سحابي: تخزين الكائنات؛ محلي: قرص خارجي).
+
+# استعادة:
+docker compose stop web
+docker compose exec -T db dropdb -U "${POSTGRES_USER:-odoo}" --if-exists <db-name>
+docker compose exec -T db createdb -U "${POSTGRES_USER:-odoo}" -O "${POSTGRES_USER:-odoo}" <db-name>
+docker compose exec -T db pg_restore -U "${POSTGRES_USER:-odoo}" -d <db-name> < backup-<db-name>-<date>.dump
+docker compose start web
+```
+
+## 8. التحديث والتراجع — Update & rollback
+
+الإجراء الكامل في `docs/UPDATE-PROCEDURE.md` (نسخة احتياطية → عميل تجريبي
+أولاً → دفعات → تراجع موثّق). المختصر:
+
+```bash
+docker compose pull && docker compose up -d            # تحديث الصور
+docker compose exec web odoo -c /etc/odoo/odoo.conf -d <db-name> -u flousflow_whatsapp --stop-after-init
+docker compose restart web
+# تراجع: أعد نشر الوسم/الالتزام السابق + استعد نسخة ما قبل التحديث (§7).
+```
+
+## 9. ما لم يُتحقق بعد — Not yet verified
+
+- هذه الملفات **لم تُشغَّل فعلياً**: لا Docker ولا Odoo في بيئة الإعداد،
+  فلم يُختبر الإقلاع ولا التثبيت ولا التحديث. أول نشر تجريبي يجب أن ينفّذ
+  كل خطوة أعلاه ويسجّل نتيجتها قبل أي عميل حقيقي.
+- صورة الموصّل الافتراضية غير مؤكدة الوجود (انظر §3).
+- قواعد السجلات الجديدة في المرحلة 8 (مشرف الرسائل / وكيل التحويل) لم تُختبر
+  داخل Odoo بعد — الاختبار اليدوي مطلوب (تقرير المرحلة 8).
+- أي أسرار ظاهرة في المستودع العام يجب تدويرها قبل أي نشر (إجراء منفصل،
+  ولم يُنفَّذ هنا).

@@ -1,5 +1,15 @@
+import itertools
+
 from odoo import Command
 from odoo.tests.common import TransactionCase
+
+# Phase 5: every helper conversation gets its own customer phone.
+# The unique-open-conversation rule allows only one non-terminal
+# conversation per (company, number, phone), and several existing
+# tests create more than one conversation in a single test method.
+# A shared fixed phone would now fail; the counter keeps each helper
+# conversation distinct while staying a valid normalized number.
+_PHONE_SEQUENCE = itertools.count(1)
 
 
 class WhatsAppCommon(TransactionCase):
@@ -119,7 +129,7 @@ class WhatsAppCommon(TransactionCase):
                 "company_id": self.company.id,
                 "number_id": self.number.id,
                 "team_id": self.team.id,
-                "customer_phone_normalized": "+201111111111",
+                "customer_phone_normalized": "+201177%07d" % next(_PHONE_SEQUENCE),
                 "assigned_user_id": assigned_user.id if assigned_user else False,
                 "state": state,
             }

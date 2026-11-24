@@ -14,9 +14,11 @@ from . import lead_wizard
 from . import document_provider
 from . import transfer
 from . import canned_reply
+from . import whatsapp_template
 from . import hr_employee
 from . import connector_nonce
 from . import res_partner
 from . import crm_lead
 from . import sale_order
+from . import pos_order
 from . import statement

@@ -4,7 +4,12 @@
     padding: 40px;
     background: #f5f6fa;
     color: #252a36;
-    direction: rtl;
+    /* Phase 7 fix: direction used to be hardcoded to rtl here, so the
+       launcher was RTL even for English users. The direction now
+       follows the user's language (see the scoped rules below):
+       odoo_auto_direction sets html[dir] from user.lang, and the
+       template root already carries dir="auto". */
+    direction: inherit;
     font-family: inherit;
 
     .mh_header {
@@ -147,4 +152,21 @@
             gap: 12px;
         }
     }
+}
+
+/* Direction follows the user's language, not a hardcoded value.
+ * html[dir] is set by odoo_auto_direction from user.lang; :lang()
+ * is the fallback when the dir attribute is absent. Flex layouts
+ * inside (.mh_header, .mh_search, .mh_section_title) mirror
+ * automatically with direction, so no per-side margins are needed. */
+html[dir="rtl"] .mh_launcher,
+.mh_launcher:lang(ar) {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="ltr"] .mh_launcher,
+.mh_launcher:lang(en) {
+    direction: ltr;
+    text-align: left;
 }

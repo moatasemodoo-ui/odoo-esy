@@ -6,3 +6,15 @@ access_mhr_adjustment_user,mhr.adjustment user,model_mhr_adjustment,group_mhr_us
 access_mhr_adjustment_manager,mhr.adjustment manager,model_mhr_adjustment,group_mhr_manager,1,1,1,1
 access_mhr_batch_user,mhr.batch user,model_mhr_payroll_batch,group_mhr_user,1,1,1,0
 access_mhr_payslip_user,mhr.payslip user,model_mhr_payslip,group_mhr_user,1,1,1,0
+access_mhr_evaluation_user,mohammed.hr.evaluation user,model_mohammed_hr_evaluation,group_mhr_user,1,1,1,0
+access_mhr_evaluation_manager,mohammed.hr.evaluation manager,model_mohammed_hr_evaluation,group_mhr_manager,1,1,1,1
+access_mhr_evaluation_line_user,mohammed.hr.evaluation.line user,model_mohammed_hr_evaluation_line,group_mhr_user,1,1,1,0
+access_mhr_evaluation_line_manager,mohammed.hr.evaluation.line manager,model_mohammed_hr_evaluation_line,group_mhr_manager,1,1,1,1
+access_hr_attendance_mhr_user,hr.attendance mhr user,model_hr_attendance,group_mhr_user,1,1,1,0
+access_hr_attendance_mhr_manager,hr.attendance mhr manager,model_hr_attendance,group_mhr_manager,1,1,1,1
+access_hr_leave_mhr_user,hr.leave mhr user,model_hr_leave,group_mhr_user,1,1,1,0
+access_hr_leave_mhr_manager,hr.leave mhr manager,model_hr_leave,group_mhr_manager,1,1,1,1
+access_hr_leave_type_mhr_user,hr.leave.type mhr user,model_hr_leave_type,group_mhr_user,1,0,0,0
+access_hr_leave_type_mhr_manager,hr.leave.type mhr manager,model_hr_leave_type,group_mhr_manager,1,1,1,1
+access_hr_leave_allocation_mhr_user,hr.leave.allocation mhr user,model_hr_leave_allocation,group_mhr_user,1,1,1,0
+access_hr_leave_allocation_mhr_manager,hr.leave.allocation mhr manager,model_hr_leave_allocation,group_mhr_manager,1,1,1,1

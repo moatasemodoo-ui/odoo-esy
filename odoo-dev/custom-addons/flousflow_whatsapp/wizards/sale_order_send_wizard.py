@@ -65,6 +65,22 @@ class FlousflowWhatsappSaleOrderSendWizard(models.TransientModel):
             ("state", "not in", ["closed", "spam", "blocked"]),
         ], order="last_message_at desc, id desc", limit=1)
         if not conversation:
+            # Round 5 sudo audit (2026-11-24): the sudo() below is
+            # intentional and safe. The wizard itself is agent+ only
+            # (ir.model.access.csv), action_send() checks sale-order
+            # read access and that the number is in
+            # _whatsapp_available_numbers(), and _check_send_scope
+            # restricts the number/phone to this customer's own
+            # numbers. Every value created is server-derived (company,
+            # number, team, partner from the order; assignee is the
+            # caller; state "open"); conversation.create() still
+            # enforces the no-second-open-conversation guard. The
+            # result is downgraded with with_user(self.env.user), so
+            # the lock and queue steps below run as the caller, not
+            # as superuser. The non-sudo search first means a
+            # conversation hidden from the caller by record rules is
+            # never reused or leaked -- create() then raises a
+            # ValidationError instead of duplicating it.
             conversation = conversation_model.sudo().create({
                 "company_id": self.company_id.id,
                 "number_id": self.number_id.id,

@@ -1,0 +1,27 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoo_esy_brand
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-11-24 05:20+0000\nPO-Revision-Date: 2026-11-24 05:20+0000\nLast-Translator: \nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: \nPlural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: odoo_esy_brand
+# NOTE: Odoo matches these module-metadata strings by msgid on
+# install/upgrade; the #: references below are intentionally omitted
+# because no exported .po in this repo contains a module-name entry
+# to copy the reference format from — verify with the module
+# installed (Apps -> Odoo.Esy Brand, language Arabic).
+msgid "Odoo.Esy Brand"
+msgstr "هوية Odoo.Esy"
+
+#. module: odoo_esy_brand
+msgid "Odoo.Esy product identity: emerald/navy palette and Arabic-first typography over Minimalism"
+msgstr "هوية منتج Odoo.Esy: لوحة زمردي/كحلي وخطوط عربية أولاً فوق Minimalism"
+
+#. module: odoo_esy_brand
+msgid "Arabic-first business management for small and medium companies"
+msgstr "إدارة أعمال عربية أولاً للشركات الصغيرة والمتوسطة"
+
+#. module: odoo_esy_brand
+msgid "Odoo.Esy"
+msgstr "Odoo.Esy"

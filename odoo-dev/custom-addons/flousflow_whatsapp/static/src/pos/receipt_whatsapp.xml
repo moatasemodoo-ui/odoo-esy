@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    FlousFlow WhatsApp — WhatsApp button on the POS receipt screen.
+
+    !!! LIVE TESTING REQUIRED !!!
+    This template extension was written by STATIC inspection only: the Odoo
+    core `point_of_sale` source is NOT present in this working copy, so the
+    anchor below could not be verified. It targets the buttons container of
+    the standard Odoo 19 ReceiptScreen template (`point_of_sale.
+    ReceiptScreen`) with `//div[hasclass('buttons')]`.
+
+    Before deploying, open the installed Odoo 19 file
+    `point_of_sale/static/src/app/screens/receipt_screen/
+    receipt_screen.xml` and confirm that container exists with that class.
+    If it is named differently (Odoo renames these containers between
+    versions), change ONLY the xpath `expr` to the real container — the
+    button itself stays unchanged. If the xpath matches nothing, Odoo
+    refuses to load the POS with a template-inheritance error, which is
+    loud and safe, but it DOES block the till until fixed — so verify it
+    on a test database first, never on a live till.
+
+    The button is shown only when the order has a partner
+    (`canSendReceiptWhatsapp` in receipt_whatsapp.js) and is disabled while
+    a send is in progress. The label reuses the backend button string
+    "Send Receipt via WhatsApp" (already translated in i18n/ar.po).
+-->
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('buttons')]" position="inside">
+            <button t-if="this.canSendReceiptWhatsapp"
+                    class="button btn btn-lg btn-primary"
+                    t-att-disabled="this.whatsappState.sending"
+                    t-on-click="() => this.sendReceiptWhatsapp()">
+                <i class="fa fa-whatsapp" />
+                <t t-esc="this.whatsappButtonLabel" />
+            </button>
+        </xpath>
+    </t>
+</templates>

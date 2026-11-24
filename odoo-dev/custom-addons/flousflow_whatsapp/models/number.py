@@ -122,6 +122,25 @@ class FlousflowWhatsappNumber(models.Model):
     reply_response_minutes = fields.Integer(required=True, default=10)
     escalation_minutes = fields.Integer(required=True, default=15)
     attachment_limit_mb = fields.Integer(required=True, default=10)
+    # Working hours for this number. When set it overrides the primary
+    # team's calendar; when empty the primary team's calendar is used
+    # (see effective_work_calendar_id). Routing reads the effective
+    # calendar: outside working hours new conversations wait in the
+    # queue instead of being assigned to an agent.
+    work_calendar_id = fields.Many2one(
+        "resource.calendar",
+        string="Working Hours",
+        check_company=True,
+        domain="[('company_id', 'in', [company_id, False])]",
+        help="Working hours for this number. Empty means the primary team's working hours are used. No calendar anywhere means routing is always active.",
+    )
+    effective_work_calendar_id = fields.Many2one(
+        "resource.calendar",
+        compute="_compute_effective_work_calendar",
+        string="Effective Working Hours",
+        readonly=True,
+        help="The calendar routing actually uses: this number's own working hours, or the primary team's when the number has none.",
+    )
     create_lead_automatically = fields.Boolean(default=False)
     last_assigned_user_id = fields.Many2one(
         "res.users",
@@ -159,7 +178,16 @@ class FlousflowWhatsappNumber(models.Model):
             denied_ids = active_lines.filtered(
                 lambda line: line.access_mode == "deny"
             ).user_id.ids
-            number.sudo().write(
+            # Round 5 sudo audit (2026-11-24): no sudo() here. The only
+            # callers are the member-line create/write/unlink below,
+            # whose write access is administrator-only (see
+            # security/ir.model.access.csv), and administrators already
+            # hold full write on the number. The values are derived
+            # only from this number's own member lines, so dropping
+            # sudo() changes nothing for admins and fails closed for
+            # any future non-admin caller instead of silently writing
+            # the number record.
+            number.write(
                 {
                     "allowed_user_ids": [Command.set(allowed_ids)],
                     "denied_user_ids": [Command.set(denied_ids)],
@@ -239,6 +267,45 @@ class FlousflowWhatsappNumber(models.Model):
             return True
         teams = self.primary_team_id | self.allowed_team_ids
         return user in teams.member_ids or user in teams.supervisor_ids
+
+    def user_can_view(self, user=None):
+        """Read access to this number's conversations and messages.
+
+        Agents keep the strict membership check in
+        :meth:`user_can_access` (which is also the send gate). An
+        Executive Viewer reads every number of the companies they are
+        allowed in -- the same company-wide read scope their record
+        rules already grant -- unless explicitly denied on the number.
+        Sending is unaffected: ``queue_outbound`` still requires the
+        assigned agent and the conversation write lock.
+        """
+        self.ensure_one()
+        user = user or self.env.user
+        if self.user_can_access(user):
+            return True
+        if not user.has_group("flousflow_whatsapp.group_whatsapp_executive"):
+            return False
+        if self.company_id not in user.company_ids or user in self.denied_user_ids:
+            return False
+        return True
+
+    @api.depends("work_calendar_id", "primary_team_id.work_calendar_id")
+    def _compute_effective_work_calendar(self):
+        for number in self:
+            number.effective_work_calendar_id = (
+                number.work_calendar_id or number.primary_team_id.work_calendar_id
+            )
+
+    def is_working_now(self, now=None):
+        """True when the number's effective working-hours calendar is on duty.
+
+        No calendar on the number or on its primary team means always
+        working: existing numbers without a calendar keep routing
+        exactly as before.
+        """
+        self.ensure_one()
+        calendar = self.work_calendar_id or self.primary_team_id.work_calendar_id
+        return self.env["flousflow.whatsapp.team"]._calendar_is_working(calendar, now=now)
 
 
 class FlousflowWhatsappNumberMember(models.Model):

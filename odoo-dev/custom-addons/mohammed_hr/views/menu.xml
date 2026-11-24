@@ -4,6 +4,12 @@
  <menuitem id="menu_mhr_dashboard" name="لوحة التحكم" parent="menu_mhr_root" action="action_mhr_dashboard" sequence="1" groups="mohammed_hr.group_mhr_user"/>
  <menuitem id="menu_mhr_employees" name="الموظفون" parent="menu_mhr_root" action="action_mhr_employees" sequence="5" groups="mohammed_hr.group_mhr_user"/>
  <menuitem id="menu_mhr_payroll" name="الرواتب" parent="menu_mhr_root" sequence="10" groups="mohammed_hr.group_mhr_user"/>
+ <menuitem id="menu_mhr_attendance" name="الحضور" parent="menu_mhr_root" action="action_mhr_attendances" sequence="12" groups="mohammed_hr.group_mhr_user"/>
+ <menuitem id="menu_mhr_leaves" name="الإجازات" parent="menu_mhr_root" sequence="14" groups="mohammed_hr.group_mhr_user"/>
+ <menuitem id="menu_mhr_leave_requests" name="طلبات الإجازة" parent="menu_mhr_leaves" action="action_mhr_leaves" sequence="10"/>
+ <menuitem id="menu_mhr_leave_allocations" name="أرصدة الإجازات" parent="menu_mhr_leaves" action="action_mhr_leave_allocations" sequence="20"/>
+ <menuitem id="menu_mhr_leave_types" name="أنواع الإجازات" parent="menu_mhr_leaves" action="action_mhr_leave_types" sequence="30"/>
+ <menuitem id="menu_mhr_evaluations" name="التقييمات" parent="menu_mhr_root" action="action_mhr_evaluations" sequence="16" groups="mohammed_hr.group_mhr_user"/>
  <menuitem id="menu_mhr_batches" name="مسيرات الرواتب" parent="menu_mhr_payroll" action="action_mhr_batches" sequence="10"/>
  <menuitem id="menu_mhr_payslips" name="كشوف الرواتب" parent="menu_mhr_payroll" action="action_mhr_payslips" sequence="20"/>
  <menuitem id="menu_mhr_advances" name="السلف" parent="menu_mhr_root" action="action_mhr_loans" sequence="20" groups="mohammed_hr.group_mhr_user"/>

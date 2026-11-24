@@ -78,7 +78,7 @@ msgstr "<strong>الرصيد الافتتاحي</strong>"
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
 msgid "<strong>Payable</strong>: opening"
-msgstr "<strong>دائن</strong>: افتتاح"
+msgstr "<strong>مستحق عليه</strong>: افتتاح"
 
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
@@ -88,7 +88,7 @@ msgstr "<strong>الفترة</strong>:"
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
 msgid "<strong>Receivable</strong>: opening"
-msgstr "<strong>مدين</strong>: افتتاح"
+msgstr "<strong>مستحق له</strong>: افتتاح"
 
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
@@ -165,7 +165,7 @@ msgstr "الحسابات"
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_conversation_lock__acquired_at
 msgid "Acquired At"
-msgstr "وقت الاستحواذ"
+msgstr "وقت التولّي"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_conversation__message_needaction
@@ -306,6 +306,12 @@ msgstr "المستخدم المسموح به"
 #: code:addons/flousflow_whatsapp/models/message.py:0
 msgid "An outbound idempotency key is required."
 msgstr "مفتاح منع تكرار الإرسال مطلوب."
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Assign the conversation to yourself first"
+msgstr "عيّن هذه المحادثة لنفسك أولاً"
 
 #. module: flousflow_whatsapp
 #. odoo-python
@@ -624,6 +630,12 @@ msgid "Could not open this WhatsApp conversation."
 msgstr "تعذر فتح محادثة واتساب هذه."
 
 #. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/pos/receipt_whatsapp.js:0
+msgid "Could not send the receipt by WhatsApp."
+msgstr "تعذّر إرسال الإيصال عبر واتساب."
+
+#. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_lead_wizard_form
 msgid "Create & Open"
 msgstr "إنشاء وفتح"
@@ -639,6 +651,12 @@ msgstr "إنشاء عميل محتمل"
 #: model:ir.model,name:flousflow_whatsapp.model_flousflow_whatsapp_lead_wizard
 msgid "Create CRM Lead from WhatsApp"
 msgstr "إنشاء عميل محتمل من واتساب"
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Create Lead"
+msgstr "إنشاء عميل محتمل"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_number__create_lead_automatically
@@ -1391,6 +1409,12 @@ msgid "More than one shared contact uses the same %s. Merge or correct the conta
 msgstr "تستخدم أكثر من جهة اتصال مشتركة نفس %s. ادمج جهات الاتصال أو صححها أولًا."
 
 #. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Multiple WhatsApp numbers or customer numbers are available. Send the receipt from the POS order form instead."
+msgstr "توجد عدة أرقام واتساب أو عدة أرقام للعميل. أرسل الإيصال من نموذج طلب نقطة البيع بدلًا من ذلك."
+
+#. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_conversation__my_activity_date_deadline
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_number__my_activity_date_deadline
 msgid "My Activity Deadline"
@@ -1502,7 +1526,7 @@ msgstr "الملاحظات"
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_sale_order_send_wizard__number_id
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_conversation_search
 msgid "Number"
-msgstr "عدد"
+msgstr "رقم"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_number__manager_user_id
@@ -1591,7 +1615,7 @@ msgstr "يمكن لمشرف واتساب فقط تسليم محادثات الم
 #. odoo-python
 #: code:addons/flousflow_whatsapp/wizards/takeover.py:0
 msgid "Only a WhatsApp supervisor can take over a conversation."
-msgstr "يمكن لمشرف واتساب فقط الاستحواذ على محادثة."
+msgstr "يمكن لمشرف واتساب فقط تولّي محادثة."
 
 #. module: flousflow_whatsapp
 #. odoo-python
@@ -1653,10 +1677,22 @@ msgid "Open"
 msgstr "فتح"
 
 #. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Open Lead"
+msgstr "فتح العميل المحتمل"
+
+#. module: flousflow_whatsapp
 #. odoo-python
 #: code:addons/flousflow_whatsapp/models/message.py:0
 msgid "Open the composer and acquire the conversation lock before sending."
 msgstr "افتح محرر الرسالة واحجز المحادثة قبل الإرسال."
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Open the linked CRM lead (read-only)"
+msgstr "فتح العميل المحتمل المرتبط (للقراءة فقط)"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_partner_statement_wizard__opening_balance
@@ -1967,7 +2003,7 @@ msgstr "ملخص طلب العميل والمحادثة مطلوب..."
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_takeover_wizard_form
 msgid "Required takeover reason..."
-msgstr "سبب الاستحواذ مطلوب..."
+msgstr "سبب التولّي مطلوب..."
 
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_transfer_wizard_form
@@ -2199,7 +2235,7 @@ msgstr "مشرف"
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_conversation_lock__release_reason__takeover
 msgid "Supervisor Takeover"
-msgstr "استحواذ المشرف"
+msgstr "تولّي المشرف"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_team__supervisor_ids
@@ -2216,27 +2252,27 @@ msgstr "النظام"
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_conversation_form
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_takeover_wizard_form
 msgid "Take Over"
-msgstr "استحواذ"
+msgstr "تولّي المحادثة"
 
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_takeover_wizard_form
 msgid "Take Over Conversation"
-msgstr "الاستحواذ على المحادثة"
+msgstr "تولّي المحادثة"
 
 #. module: flousflow_whatsapp
 #: model:ir.model,name:flousflow_whatsapp.model_flousflow_whatsapp_takeover_wizard
 msgid "Take Over WhatsApp Conversation"
-msgstr "الاستحواذ على محادثة واتساب"
+msgstr "تولّي محادثة واتساب"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_conversation_lock__takeover_by_id
 msgid "Takeover By"
-msgstr "تم الاستحواذ بواسطة"
+msgstr "تم التولّي بواسطة"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_conversation_lock__takeover_reason
 msgid "Takeover Reason"
-msgstr "سبب الاستحواذ"
+msgstr "سبب التولّي"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_statement_document_wizard__target_move
@@ -2433,6 +2469,12 @@ msgstr "تعذر تعيين هذه المحادثة لك."
 
 #. module: flousflow_whatsapp
 #. odoo-python
+#: code:addons/flousflow_whatsapp/models/conversation.py:0
+msgid "This conversation has no linked CRM lead to view."
+msgstr "لا يوجد عميل محتمل مرتبط بهذه المحادثة لعرضه."
+
+#. module: flousflow_whatsapp
+#. odoo-python
 #: code:addons/flousflow_whatsapp/models/conversation_lock.py:0
 msgid "This conversation is no longer available for replies."
 msgstr "هذه المحادثة لم تعد متاحة للرد."
@@ -2559,6 +2601,12 @@ msgid "Video or unsupported files cannot be sent."
 msgstr "لا يمكن إرسال ملفات الفيديو أو الملفات غير المدعومة."
 
 #. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "View Lead"
+msgstr "عرض العميل المحتمل"
+
+#. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_conversation__waiting_since
 msgid "Waiting Since"
 msgstr "في الانتظار منذ"
@@ -2632,14 +2680,14 @@ msgid "WhatsApp CRM"
 msgstr "واتساب وإدارة العملاء"
 
 #. module: flousflow_whatsapp
-#: model:ir.model.fields,field_description:flousflow_whatsapp.field_res_config_settings__whatsapp_connector_url
-msgid "WhatsApp Connector URL"
-msgstr "رابط موصل واتساب"
-
-#. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_conversation_form
 msgid "WhatsApp Conversation"
 msgstr "محادثة واتساب"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields,field_description:flousflow_whatsapp.field_crm_lead__whatsapp_conversation_ids
+msgid "WhatsApp Conversations"
+msgstr "محادثات واتساب"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__source__whatsapp_device
@@ -2830,7 +2878,7 @@ msgstr "بواسطة Flous Flow واتساب."
 #. odoo-python
 #: code:addons/flousflow_whatsapp/models/res_partner.py:0
 msgid "email address"
-msgstr "غنوان البريد الإلكتروني"
+msgstr "عنوان البريد الإلكتروني"
 
 #. module: flousflow_whatsapp
 #. odoo-javascript
@@ -2859,3 +2907,332 @@ msgstr "إلى"
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
 msgid "— closing"
 msgstr "— الختامي"
+
+#. module: flousflow_whatsapp
+#. Phase 5: new fields and template engine.
+#: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_conversation__last_inbound_at
+msgid "Last Inbound Message"
+msgstr "آخر رسالة واردة"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_message__template_id
+msgid "WhatsApp Template"
+msgstr "قالب واتساب"
+
+#. module: flousflow_whatsapp
+#: model:ir.model,name:flousflow_whatsapp.model_flousflow_whatsapp_template
+msgid "FlousFlow WhatsApp Message Template"
+msgstr "قالب رسالة واتساب"
+
+#. module: flousflow_whatsapp
+#: model:ir.model,name:flousflow_whatsapp.model_flousflow_whatsapp_template_rule
+msgid "FlousFlow WhatsApp Template Rule"
+msgstr "قاعدة قالب واتساب"
+
+#. module: flousflow_whatsapp
+#: model:ir.model,name:flousflow_whatsapp.model_flousflow_whatsapp_template_rule_line
+msgid "FlousFlow WhatsApp Template Variable Mapping"
+msgstr "ربط متغيرات قالب واتساب"
+
+#. module: flousflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_template_form
+msgid "Only approved templates can be sent, including outside the 24-hour customer-service window. Editing a template resets it to Draft."
+msgstr "لا يمكن إرسال إلا القوالب المعتمدة، بما في ذلك خارج نافذة خدمة العملاء 24 ساعة. تعديل القالب يعيده إلى مسودة."
+
+#. module: flousflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_template_rule_form
+msgid "Map each approved template variable to an Odoo field path. Examples: name, partner_id.name, amount_total, amount_residual. If your PDF report belongs to a related model, set its record path, such as invoice_ids on a sales order. The rule sends the same record Sales and Accounting use — quotation PDF, statement PDF, invoice PDF — not a copy."
+msgstr "اربط كل متغير في القالب المعتمد بمسار حقل في Odoo. أمثلة: name وpartner_id.name وamount_total وamount_residual. إذا كان تقرير PDF ينتمي لنموذج مرتبط، حدد مسار السجل مثل invoice_ids على أمر البيع. القاعدة ترسل نفس السجل الذي تستخدمه المبيعات والمحاسبة — عرض السعر أو كشف الحساب أو الفاتورة — وليس نسخة منه."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/conversation.py:0
+msgid "There is already an open conversation for this customer on this WhatsApp number."
+msgstr "توجد محادثة مفتوحة بالفعل لهذا العميل على رقم واتساب هذا."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/message.py:0
+msgid "The 24-hour customer-service window is closed. Send an approved WhatsApp template instead of a free-form message."
+msgstr "نافذة خدمة العملاء 24 ساعة مغلقة. أرسل قالب واتساب معتمداً بدل رسالة حرة."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/conversation.py:0
+msgid "CRM lead %s was created automatically from this conversation."
+msgstr "تم إنشاء فرصة CRM ‏%s‏ تلقائياً من هذه المحادثة."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/conversation.py:0
+msgid "This conversation arrived outside the team's working hours and is waiting in the queue. It will be assigned automatically when working hours resume."
+msgstr "وصلت هذه المحادثة خارج ساعات عمل الفريق وهي بانتظار الإسناد في قائمة الانتظار. ستُسند تلقائياً عند بدء ساعات العمل."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/team.py:0
+msgid "Working hours for this team. Outside these hours new conversations wait in the queue instead of being assigned. Empty means the team is always on duty."
+msgstr "ساعات عمل هذا الفريق. خارج هذه الساعات تبقى المحادثات الجديدة في قائمة الانتظار بدل إسنادها. فارغاً يعني أن الفريق يعمل دائماً."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/number.py:0
+msgid "Working hours for this number. Empty means the primary team's working hours are used. No calendar anywhere means routing is always active."
+msgstr "ساعات عمل هذا الرقم. فارغاً يعني استخدام ساعات عمل الفريق الرئيسي. بلا تقويم في أي مكان يعني أن التوجيه يعمل دائماً."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/number.py:0
+msgid "The calendar routing actually uses: this number's own working hours, or the primary team's when the number has none."
+msgstr "التقويم الذي يستخدمه التوجيه فعلياً: ساعات عمل هذا الرقم، أو ساعات عمل الفريق الرئيسي عند غيابها."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/conversation.py:0
+msgid "This conversation arrived outside the team's working hours and is waiting in the queue."
+msgstr "وصلت هذه المحادثة خارج ساعات عمل الفريق وهي بانتظار الإسناد في قائمة الانتظار."
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Could not load more conversations."
+msgstr "تعذّر تحميل المزيد من المحادثات."
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Could not load older messages."
+msgstr "تعذّر تحميل الرسائل الأقدم."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Only authorized WhatsApp agents can send receipts."
+msgstr "يمكن لوكلاء واتساب المصرّح لهم فقط إرسال الإيصالات."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Only paid or posted POS orders can be sent by WhatsApp."
+msgstr "لا يمكن إرسال إلا طلبات نقاط البيع المدفوعة أو المرحّلة عبر واتساب."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/wizards/pos_order_send_wizard.py:0
+msgid "Please find your receipt attached."
+msgstr "تجد إيصالك مرفقاً."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/wizards/pos_order_send_wizard.py:0
+msgid "Receipt queued for delivery to %(phone)s."
+msgstr "تمت جدولة إرسال الإيصال إلى %(phone)s."
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Send Receipt by WhatsApp"
+msgstr "إرسال الإيصال عبر واتساب"
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Send Receipt via WhatsApp"
+msgstr "إرسال الإيصال عبر واتساب"
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Receipt %(ref)s"
+msgstr "الإيصال %(ref)s"
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Date: %(date)s"
+msgstr "التاريخ: %(date)s"
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "%(product)s x %(qty)s — %(amount)s %(currency)s"
+msgstr "%(product)s × %(qty)s — %(amount)s %(currency)s"
+
+#. module: flousflow_whatsapp
+#. odoo-python
+#: code:addons/flousflow_whatsapp/models/pos_order.py:0
+msgid "Total: %(amount)s %(currency)s"
+msgstr "الإجمالي: %(amount)s %(currency)s"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_pos_order_send_wizard__pos_order_id
+msgid "POS Order"
+msgstr "طلب نقطة البيع"
+
+#. module: flousflow_whatsapp
+msgid "Add one sample value for every numbered variable."
+msgstr "أضف قيمة عيّنة واحدة لكل متغير مرقّم."
+
+#. module: flousflow_whatsapp
+msgid "Approved WhatsApp Template"
+msgstr "قالب واتساب معتمد"
+
+#. module: flousflow_whatsapp
+msgid "Attach a PDF file to this document-header template."
+msgstr "أرفق ملف PDF مع قالب ترويسة المستند هذا."
+
+#. module: flousflow_whatsapp
+msgid "Automatic Values"
+msgstr "القيم التلقائية"
+
+#. module: flousflow_whatsapp
+msgid "Business Model"
+msgstr "نموذج الأعمال"
+
+#. module: flousflow_whatsapp
+msgid "Choose a WhatsApp template with a PDF document header when a PDF report is configured."
+msgstr "اختر قالب واتساب بترويسة مستند PDF عند ضبط تقرير PDF."
+
+#. module: flousflow_whatsapp
+msgid "Document Header"
+msgstr "ترويسة المستند"
+
+#. module: flousflow_whatsapp
+msgid "Effective Working Hours"
+msgstr "ساعات العمل الفعلية"
+
+#. module: flousflow_whatsapp
+msgid "For example: name, partner_id.name, amount_total, or amount_residual."
+msgstr "مثال: name, partner_id.name, amount_total, أو amount_residual."
+
+#. module: flousflow_whatsapp
+msgid "Load more conversations"
+msgstr "تحميل المزيد من المحادثات"
+
+#. module: flousflow_whatsapp
+msgid "Load older messages"
+msgstr "تحميل الرسائل الأقدم"
+
+#. module: flousflow_whatsapp
+msgid "Map every template variable in the WhatsApp Template Rules setup."
+msgstr "اربط كل متغير في القالب من إعداد قواعد قوالب واتساب."
+
+#. module: flousflow_whatsapp
+msgid "Message Templates"
+msgstr "قوالب الرسائل"
+
+#. module: flousflow_whatsapp
+msgid "Odoo Field Path"
+msgstr "مسار حقل Odoo"
+
+#. module: flousflow_whatsapp
+msgid "One sample value per line for each numbered variable, in order."
+msgstr "قيمة عيّنة واحدة في كل سطر لكل متغير مرقّم، بالترتيب."
+
+#. module: flousflow_whatsapp
+msgid "Only an approved WhatsApp template can be sent."
+msgstr "لا يمكن إرسال إلا قالب واتساب معتمد."
+
+#. module: flousflow_whatsapp
+msgid "Only valid PDF files can be attached to a template."
+msgstr "لا يمكن إرفاق إلا ملفات PDF صالحة بالقالب."
+
+#. module: flousflow_whatsapp
+msgid "Optional relation path when the report uses another model. Example on a sales order: invoice_ids."
+msgstr "مسار علاقة اختياري عندما يستخدم التقرير نموذجاً آخر. مثال على أمر بيع: invoice_ids."
+
+#. module: flousflow_whatsapp
+msgid "Outside Working Hours"
+msgstr "خارج ساعات العمل"
+
+#. module: flousflow_whatsapp
+msgid "PDF Attachment"
+msgstr "مرفق PDF"
+
+#. module: flousflow_whatsapp
+msgid "PDF Filename"
+msgstr "اسم ملف PDF"
+
+#. module: flousflow_whatsapp
+msgid "PDF Report"
+msgstr "تقرير PDF"
+
+#. module: flousflow_whatsapp
+msgid "Report Record Path"
+msgstr "مسار سجل التقرير"
+
+#. module: flousflow_whatsapp
+msgid "Send POS Receipt by WhatsApp"
+msgstr "إرسال إيصال نقطة البيع عبر واتساب"
+
+#. module: flousflow_whatsapp
+msgid "Set a report record path when the PDF report uses a different model."
+msgstr "حدد مسار سجل التقرير عندما يستخدم تقرير PDF نموذجاً مختلفاً."
+
+#. module: flousflow_whatsapp
+msgid "Template Body"
+msgstr "نص القالب"
+
+#. module: flousflow_whatsapp
+msgid "Template Rules"
+msgstr "قواعد القوالب"
+
+#. module: flousflow_whatsapp
+msgid "Template Variable"
+msgstr "متغير القالب"
+
+#. module: flousflow_whatsapp
+msgid "Template variables must be numbered consecutively from {{1}}."
+msgstr "يجب ترقيم متغيرات القالب ترقيماً متتابعاً بدءاً من {{1}}."
+
+#. module: flousflow_whatsapp
+msgid "The PDF file cannot exceed 100 MB."
+msgstr "لا يمكن أن يتجاوز ملف PDF حجم 100 ميجابايت."
+
+#. module: flousflow_whatsapp
+msgid "The PDF report record could not be resolved."
+msgstr "تعذّر تحديد سجل تقرير PDF."
+
+#. module: flousflow_whatsapp
+msgid "The attached PDF file could not be read."
+msgstr "تعذّرت قراءة ملف PDF المرفق."
+
+#. module: flousflow_whatsapp
+msgid "The external connector calls Odoo; Odoo never calls the connector. Configure the Odoo address on the connector side (from Odoo's base URL)."
+msgstr "الموصّل الخارجي هو من يتصل بـ Odoo، وOdoo لا يتصل بالموصّل أبداً. اضبط عنوان Odoo من جهة الموصّل (من عنوان Odoo الأساسي)."
+
+#. module: flousflow_whatsapp
+msgid "The mapped field path is invalid: %s"
+msgstr "مسار الحقل المرتبط غير صالح: %s"
+
+#. module: flousflow_whatsapp
+msgid "This PDF is sent with the template when no business PDF report is selected in a Template Rule."
+msgstr "يُرسل ملف PDF هذا مع القالب عند عدم اختيار تقرير PDF للأعمال في قاعدة قالب."
+
+#. module: flousflow_whatsapp
+msgid "This WhatsApp conversation is closed."
+msgstr "محادثة واتساب هذه مغلقة."
+
+#. module: flousflow_whatsapp
+msgid "This WhatsApp rule is configured for a different business model."
+msgstr "قاعدة واتساب هذه مضبوطة لنموذج أعمال مختلف."
+
+#. module: flousflow_whatsapp
+msgid "This template needs %s value(s), got %s."
+msgstr "يحتاج هذا القالب إلى %s قيمة، وتم تمرير %s."
+
+#. module: flousflow_whatsapp
+msgid "WhatsApp Document Rule"
+msgstr "قاعدة مستند واتساب"
+
+#. module: flousflow_whatsapp
+msgid "WhatsApp Document Rules"
+msgstr "قواعد مستندات واتساب"
+
+#. module: flousflow_whatsapp
+msgid "WhatsApp Templates"
+msgstr "قوالب واتساب"
+
+#. module: flousflow_whatsapp
+msgid "WhatsApp: Assign Queued Conversations"
+msgstr "واتساب: إسناد المحادثات المنتظرة"

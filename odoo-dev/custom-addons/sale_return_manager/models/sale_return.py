@@ -7,8 +7,35 @@ class SaleReturn(models.Model):
     _description = "Sales Return"
     _order = "id desc"
 
+    # Full POS refund path (tracking only — no credit note, no picking):
+    #   1. Original POS order (pos_order_id): the sale the customer paid
+    #      for in the POS session.
+    #   2. POS refund order (refund_pos_order_id): the cashier creates
+    #      this in the POS session (negative quantities). It is what
+    #      actually pays the customer back and returns the goods to
+    #      stock, through the native POS flow.
+    #   3. This sale.return record: the single back-office record of
+    #      the return, linked to the refund order via
+    #      refund_pos_order_id. _process_pos_return() only validates
+    #      and closes it; it never creates an account.move or a
+    #      stock.picking, because that would refund / restock twice.
+
     name = fields.Char(required=True, default="New", copy=False)
     sale_order_id = fields.Many2one("sale.order", string="Sales Order", compute="_compute_sale_order", store=True, readonly=True)
+    # POS returns: a POS order has no sale.order.line, so it is tracked
+    # here by reference instead of going through the sale-order credit
+    # note / picking flow (see _process_pos_return).
+    pos_order_id = fields.Many2one("pos.order", string="POS Order")
+    refund_pos_order_id = fields.Many2one(
+        "pos.order", string="POS Refund Order", copy=False,
+        help="POS refund order that actually pays the customer back and "
+        "returns the goods to stock. The original POS order is kept in "
+        "POS Order; this field links the back-office return record to "
+        "the refund order. Full path: original POS order -> POS refund "
+        "order -> this tracking-only return record.")
+    source_type = fields.Selection(
+        [("sale", "Sale Order"), ("pos", "POS Order")],
+        string="Source", compute="_compute_source_type", store=True, readonly=True)
     partner_id = fields.Many2one("res.partner", string="Customer", required=True)
     user_id = fields.Many2one(related="sale_order_id.user_id", store=True, readonly=True, string="Salesperson")
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
@@ -44,16 +71,67 @@ class SaleReturn(models.Model):
     def action_print_return(self):
         return self.env.ref("sale_return_manager.action_report_sale_return").report_action(self)
 
+    @api.depends("pos_order_id")
+    def _compute_source_type(self):
+        for rec in self:
+            rec.source_type = "pos" if rec.pos_order_id else "sale"
+
     @api.depends("line_ids.sale_line_id.order_id")
     def _compute_sale_order(self):
         for rec in self:
             orders = rec.line_ids.mapped("sale_line_id.order_id")
             rec.sale_order_id = orders[0] if orders and len(orders) == 1 else False
 
+    @api.onchange("pos_order_id")
+    def _onchange_pos_order_id(self):
+        for rec in self:
+            # A refund order belongs to one original order; changing the
+            # original invalidates any previously linked refund order.
+            rec.refund_pos_order_id = False
+            if not rec.pos_order_id:
+                continue
+            if rec.pos_order_id.partner_id:
+                rec.partner_id = rec.pos_order_id.partner_id
+            rec.line_ids = [(5, 0, 0)] + [
+                (0, 0, {
+                    "product_id": line.product_id.id,
+                    "pos_order_line_id": line.id,
+                    "return_qty": line.qty,
+                    "return_type": "good",
+                })
+                for line in rec.pos_order_id.lines
+                if line.qty > 0
+            ]
+
     @api.onchange("partner_id")
     def _onchange_partner_id(self):
         for rec in self:
             rec.line_ids = [(5, 0, 0)]
+
+    @api.constrains("pos_order_id", "refund_pos_order_id")
+    def _check_refund_pos_order(self):
+        for rec in self:
+            refund = rec.refund_pos_order_id
+            if not refund:
+                continue
+            if not rec.pos_order_id:
+                raise ValidationError(_("A POS refund order can only be linked when the original POS order is set."))
+            if refund == rec.pos_order_id:
+                raise ValidationError(_("The POS refund order must be different from the original POS order."))
+            if refund.partner_id and refund.partner_id != rec.partner_id:
+                raise ValidationError(_("The POS refund order customer must match the return customer."))
+            # A native POS refund order carries the refunded goods as
+            # negative lines; a normal (positive) order is not a refund.
+            if not any(line.qty < 0 for line in refund.lines):
+                raise ValidationError(_("The selected order is not a POS refund order: refund orders contain negative quantities."))
+            # When the POS core records which order a refund refunds
+            # (refunded_order_id), a refund of another order must not be
+            # linked here. If the core field is absent or unset (e.g. a
+            # manually created refund), only the checks above apply.
+            if "refunded_order_id" in self.env["pos.order"]._fields:
+                refunded = refund.refunded_order_id
+                if refunded and refunded != rec.pos_order_id:
+                    raise ValidationError(_("The POS refund order refunds a different POS order."))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -68,6 +146,9 @@ class SaleReturn(models.Model):
                 raise UserError(_("This return has already been processed."))
             if not rec.line_ids:
                 raise UserError(_("Add at least one return line."))
+            if rec.pos_order_id:
+                rec._process_pos_return()
+                continue
             orders = rec.line_ids.mapped("sale_line_id.order_id")
             if any(not line.sale_line_id for line in rec.line_ids) or len(orders) != 1:
                 raise UserError(_("Select a related confirmed sales order for every product. All lines must belong to the same order."))
@@ -87,6 +168,42 @@ class SaleReturn(models.Model):
                 pickings |= rec._create_and_validate_picking(line, source, destination)
             rec.write({"state": "done", "credit_note_ids": [(6, 0, credits.ids)], "picking_ids": [(6, 0, pickings.ids)]})
         return True
+
+    def _process_pos_return(self):
+        """Validate and close a POS-sourced return (tracking only).
+
+        Full refund path:
+            original POS order (pos_order_id)
+              -> POS refund order (refund_pos_order_id), created by the
+                 cashier in the POS session
+              -> this sale.return record, linked to the refund order.
+
+        A POS return's money and stock already move through the native
+        POS refund: the cashier creates a refund ``pos.order`` in the
+        POS session, which is what pays the customer back and returns
+        the goods to stock. Creating a credit note here would refund
+        the customer twice, and creating a second stock picking would
+        return the same goods twice. This method therefore only
+        validates the return against the POS order and marks it done,
+        keeping ``sale.return`` as the single back-office record of
+        the return. No ``account.move`` and no ``stock.picking`` are
+        created for POS returns.
+        """
+        self.ensure_one()
+        pos_order = self.pos_order_id
+        if any(not line.pos_order_line_id for line in self.line_ids):
+            raise UserError(_("Select a related POS order line for every product."))
+        if any(line.pos_order_line_id.order_id != pos_order for line in self.line_ids):
+            raise UserError(_("All return lines must belong to the selected POS order."))
+        if pos_order.partner_id and pos_order.partner_id != self.partner_id:
+            raise UserError(_("The selected POS order customer must match the return customer."))
+        if pos_order.state not in ("paid", "done", "invoiced"):
+            raise UserError(_("Only paid or posted POS orders can be returned."))
+        if self.refund_pos_order_id and self.refund_pos_order_id.state not in ("paid", "done", "invoiced"):
+            raise UserError(_("The linked POS refund order must be paid or posted before the return is processed."))
+        if any(line.return_qty <= 0 for line in self.line_ids):
+            raise ValidationError(_("Return quantities must be greater than zero."))
+        self.write({"state": "done"})
 
     def _create_and_post_credit_note(self, lines):
         self.ensure_one()
@@ -156,8 +273,10 @@ class SaleReturnLine(models.Model):
 
     return_id = fields.Many2one("sale.return", required=True, ondelete="cascade")
     product_id = fields.Many2one("product.product", string="Product", required=True, domain=[("sale_ok", "=", True)])
-    sale_line_id = fields.Many2one("sale.order.line", string="Related Sales Order", required=True)
+    sale_line_id = fields.Many2one("sale.order.line", string="Related Sales Order")
+    pos_order_line_id = fields.Many2one("pos.order.line", string="POS Order Line")
     sale_order_name = fields.Char(related="sale_line_id.order_id.name", string="Sales Order", readonly=True)
+    pos_order_name = fields.Char(related="pos_order_line_id.order_id.name", string="POS Order", readonly=True)
     invoiced_qty = fields.Float(related="sale_line_id.qty_invoiced", string="Invoiced Quantity", readonly=True, digits="Product Unit")
     returnable_qty = fields.Float(compute="_compute_returnable_qty", string="Returnable Quantity", digits="Product Unit")
     return_qty = fields.Float(string="Return Quantity", required=True, digits="Product Unit")
@@ -172,6 +291,7 @@ class SaleReturnLine(models.Model):
     @api.onchange("product_id")
     def _onchange_product_id(self):
         self.sale_line_id = False
+        self.pos_order_line_id = False
         self.return_qty = 0.0
 
     @api.onchange("sale_line_id")
@@ -179,19 +299,42 @@ class SaleReturnLine(models.Model):
         if self.sale_line_id:
             self.product_id = self.sale_line_id.product_id
 
-    @api.depends("sale_line_id.qty_invoiced", "sale_line_id.qty_delivered")
+    @api.onchange("pos_order_line_id")
+    def _onchange_pos_order_line_id(self):
+        if self.pos_order_line_id:
+            self.product_id = self.pos_order_line_id.product_id
+
+    @api.depends("sale_line_id.qty_invoiced", "sale_line_id.qty_delivered", "pos_order_line_id.qty")
     def _compute_returnable_qty(self):
         for line in self:
-            prior = self.search([
-                ("sale_line_id", "=", line.sale_line_id.id),
-                ("return_id.state", "=", "done"),
-            ]) if line.sale_line_id else self.browse()
-            # Credit-noted returns already reduce qty_invoiced. Only stock-only exchanges
-            # need a separate subtraction to prevent returning the same units twice.
-            returned = sum(prior.filtered(lambda r: r.return_type == "exchange").mapped("return_qty"))
-            line.returnable_qty = max(line.sale_line_id.qty_invoiced - returned, 0.0) if line.sale_line_id else 0.0
+            if line.pos_order_line_id:
+                prior = self.search([
+                    ("pos_order_line_id", "=", line.pos_order_line_id.id),
+                    ("return_id.state", "=", "done"),
+                ]) if line.pos_order_line_id else self.browse()
+                returned = sum(prior.mapped("return_qty"))
+                line.returnable_qty = max(line.pos_order_line_id.qty - returned, 0.0)
+            elif line.sale_line_id:
+                prior = self.search([
+                    ("sale_line_id", "=", line.sale_line_id.id),
+                    ("return_id.state", "=", "done"),
+                ]) if line.sale_line_id else self.browse()
+                # Credit-noted returns already reduce qty_invoiced. Only stock-only exchanges
+                # need a separate subtraction to prevent returning the same units twice.
+                returned = sum(prior.filtered(lambda r: r.return_type == "exchange").mapped("return_qty"))
+                line.returnable_qty = max(line.sale_line_id.qty_invoiced - returned, 0.0)
+            else:
+                line.returnable_qty = 0.0
 
-    @api.constrains("return_qty", "sale_line_id")
+    @api.constrains("sale_line_id", "pos_order_line_id")
+    def _check_one_source_line(self):
+        for line in self:
+            if bool(line.sale_line_id) == bool(line.pos_order_line_id):
+                raise ValidationError(
+                    _("Each return line must refer to exactly one source: "
+                      "a sales order line or a POS order line."))
+
+    @api.constrains("return_qty", "sale_line_id", "pos_order_line_id")
     def _check_returnable(self):
         for line in self:
             if line.return_qty < 0 or line.return_qty > line.returnable_qty:
@@ -199,6 +342,11 @@ class SaleReturnLine(models.Model):
 
     def _locations(self):
         self.ensure_one()
+        if self.pos_order_line_id:
+            # POS returns never create pickings here (see
+            # SaleReturn._process_pos_return); stock moves belong to the
+            # native POS refund.
+            raise UserError(_("POS return lines do not create stock transfers."))
         warehouse = self.return_id.sale_order_id.warehouse_id
         if self.return_type == "exchange":
             scrap = self.env["stock.location"].search([

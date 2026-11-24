@@ -6,3 +6,11 @@ __pycache__/
 **/whatsapp-session/
 **/session-odoo19/
 node_modules/
+*.key
+*.dump
+*.sql
+.wwebjs_cache/
+*.zip
+backup/
+*.bak
+*.orig

@@ -5782,9 +5782,9 @@ msgstr ""
 #: code:addons/flousflow_accounting/models/asset.py:0
 #: code:addons/flousflow_accounting/models/revaluation.py:0
 msgid "id"
-msgstr ""
+msgstr "المعرف"
 
 #. module: flousflow_accounting
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
 msgid "to"
-msgstr ""
+msgstr "إلى"

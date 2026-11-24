@@ -52,16 +52,24 @@ class FlousflowWhatsappLeadWizard(models.TransientModel):
             raise ValidationError(_("A conversation summary is required."))
         if not self.contact_name or not self.contact_name.strip():
             raise ValidationError(_("A contact name is required."))
-        conversation._lock_whatsapp_lead_creation()
-        conversation.invalidate_recordset(["lead_id"])
-        conversation._link_existing_whatsapp_lead()
-        if conversation.lead_id:
-            lead = conversation.lead_id
-        else:
+        # Permission check FIRST (Phase 5 fix): the old code took the
+        # advisory lock and re-linked an existing lead with sudo() before
+        # checking that the caller is the assigned agent. An unassigned
+        # agent must fail here, before any privileged read or write.
+        # A lead that is already linked stays readable through the normal
+        # return path below (the user can already see it on the
+        # conversation); only linking/creating requires assignment.
+        if not conversation.lead_id:
             if conversation.assigned_user_id != self.env.user:
                 raise AccessError(
                     _("Only the assigned agent can create a lead from this conversation.")
                 )
+            conversation._lock_whatsapp_lead_creation()
+            conversation.invalidate_recordset(["lead_id"])
+            conversation._link_existing_whatsapp_lead()
+        if conversation.lead_id:
+            lead = conversation.lead_id
+        else:
             if conversation.company_id not in self.env.user.company_ids:
                 raise AccessError(_("You cannot create a lead in this company."))
             matched_partner, normalized_email = self.env[

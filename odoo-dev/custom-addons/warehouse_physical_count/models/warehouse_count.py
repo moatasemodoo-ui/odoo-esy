@@ -3,6 +3,21 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare
 
 
+class WarehousePhysicalCountTeam(models.Model):
+    """Reusable count team — transferred from stock_inventory_count_pro
+    (models/inventory_count.py: StockInventoryTeam). Same fields, renamed
+    model to the warehouse.physical.count.* namespace."""
+    _name = 'warehouse.physical.count.team'
+    _description = 'Warehouse Physical Count Team'
+    _order = 'name'
+
+    name = fields.Char(string='اسم الفريق', required=True)
+    leader_id = fields.Many2one('res.users', string='رئيس الفريق', default=lambda self: self.env.user)
+    member_ids = fields.Many2many('res.users', string='أعضاء الفريق')
+    active = fields.Boolean(default=True)
+    company_id = fields.Many2one('res.company', default=lambda self: self.env.company, required=True)
+
+
 class WarehousePhysicalCount(models.Model):
     _name = 'warehouse.physical.count'
     _description = 'Warehouse Physical Count'
@@ -10,6 +25,17 @@ class WarehousePhysicalCount(models.Model):
 
     name = fields.Char(string='رقم الجرد', required=True, copy=False, default='جديد', readonly=True)
     warehouse_id = fields.Many2one('stock.warehouse', string='المستودع', required=True)
+    # Explicit company (transferred from stock_inventory_count_pro:
+    # company_id, required, default env.company). WPC previously derived
+    # the company only from warehouse_id.company_id; the explicit field
+    # makes multi-company filtering/record rules possible and is kept in
+    # sync with the warehouse by _onchange_warehouse_id below.
+    company_id = fields.Many2one('res.company', string='الشركة', required=True,
+                                 default=lambda self: self.env.company)
+    team_id = fields.Many2one(
+        'warehouse.physical.count.team', string='فريق الجرد',
+        domain="[('company_id', '=', company_id)]",
+    )
     team_user_ids = fields.Many2many(
         'res.users', 'warehouse_count_user_rel', 'count_id', 'user_id',
         string='أعضاء فريق الجرد'
@@ -21,11 +47,33 @@ class WarehousePhysicalCount(models.Model):
     )
     line_ids = fields.One2many('warehouse.physical.count.line', 'count_id', string='بنود الجرد')
     state = fields.Selection(
-        [('draft', 'مسودة'), ('counted', 'جاهز للاعتماد'), ('approved', 'معتمد')],
+        [('draft', 'مسودة'), ('counted', 'جاهز للاعتماد'), ('approved', 'معتمد'),
+         ('cancel', 'ملغي')],
         string='الحالة', default='draft', required=True, copy=False
     )
     approved_by = fields.Many2one('res.users', string='اعتمد بواسطة', readonly=True, copy=False)
     approved_at = fields.Datetime(string='تاريخ الاعتماد', readonly=True, copy=False)
+    # Transferred from stock_inventory_count_pro: free-text note + computed
+    # line count shown on the form/list.
+    note = fields.Text(string='البيان')
+    line_count = fields.Integer(compute='_compute_line_count', string='عدد المنتجات')
+
+    @api.depends('line_ids')
+    def _compute_line_count(self):
+        for record in self:
+            record.line_count = len(record.line_ids)
+
+    @api.onchange('warehouse_id')
+    def _onchange_warehouse_id(self):
+        if self.warehouse_id and self.warehouse_id.company_id:
+            self.company_id = self.warehouse_id.company_id
+
+    @api.onchange('team_id')
+    def _onchange_team_id(self):
+        # Reusable team (SICP) fills the ad-hoc member list (WPC); the
+        # ad-hoc list stays editable so existing counts keep working.
+        if self.team_id:
+            self.team_user_ids = [(6, 0, self.team_id.member_ids.ids)]
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -36,8 +84,8 @@ class WarehousePhysicalCount(models.Model):
 
     def write(self, vals):
         for rec in self:
-            if rec.state == 'approved' and any(k in vals for k in ('warehouse_id', 'team_user_ids', 'count_date', 'product_load_mode', 'line_ids')):
-                raise UserError(_('لا يمكن تعديل كشف جرد معتمد.'))
+            if rec.state in ('approved', 'cancel') and any(k in vals for k in ('warehouse_id', 'company_id', 'team_id', 'team_user_ids', 'count_date', 'product_load_mode', 'line_ids')):
+                raise UserError(_('لا يمكن تعديل كشف جرد معتمد أو ملغي.'))
         return super().write(vals)
 
     def unlink(self):
@@ -75,7 +123,18 @@ class WarehousePhysicalCount(models.Model):
             products = quants.mapped('product_id').filtered(lambda p: p.active).sorted('display_name')
             if not products:
                 raise UserError(_('لا توجد أصناف لها رصيد في المواقع الداخلية لهذا المستودع.'))
-            rec.line_ids = [(0, 0, {'product_id': product.id}) for product in products]
+            # Theoretical qty per product (transferred from
+            # stock_inventory_count_pro._fill_automatic_lines): sum of the
+            # warehouse quants, shown next to the counted qty so the
+            # difference is visible before approval.
+            theoretical = {}
+            for quant in quants:
+                theoretical[quant.product_id.id] = theoretical.get(quant.product_id.id, 0.0) + quant.quantity
+            rec.line_ids = [(0, 0, {
+                'product_id': product.id,
+                'theoretical_qty': theoretical.get(product.id, 0.0),
+                'actual_qty': theoretical.get(product.id, 0.0),
+            }) for product in products]
         return True
 
     def action_mark_counted(self):
@@ -137,6 +196,13 @@ class WarehousePhysicalCount(models.Model):
                 target_quant = Quant.with_context(**inventory_context).create({
                     'product_id': product.id,
                     'location_id': main_location.id,
+                    # company_id (transferred from the archived
+                    # warehouse_physical_count_backup fix): a new surplus
+                    # quant must belong to the warehouse's company, not to
+                    # whichever company the current user/env is on — the
+                    # search above already filters by this company, and the
+                    # create must match it (multi-company safety).
+                    'company_id': self.warehouse_id.company_id.id,
                     'inventory_quantity': difference,
                 })
             to_apply |= target_quant
@@ -144,6 +210,10 @@ class WarehousePhysicalCount(models.Model):
 
     def action_approve(self):
         for rec in self:
+            # Manager-only approval (transferred from
+            # stock_inventory_count_pro.action_apply).
+            if not self.env.user.has_group('stock.group_stock_manager'):
+                raise UserError(_('اعتماد الجرد متاح لمدير المخزون فقط.'))
             if rec.state != 'counted':
                 raise UserError(_('يجب إنهاء إدخال الكميات أولاً.'))
             if not rec.line_ids:
@@ -154,6 +224,9 @@ class WarehousePhysicalCount(models.Model):
             quants_to_apply = self.env['stock.quant']
             for line in rec.line_ids:
                 quants_to_apply |= rec._apply_product_count(line, locations)
+                # applied_qty is updated by the line write-guard exception
+                # below (applied_qty-only writes are allowed in 'counted').
+                line.applied_qty = line.actual_qty
             if quants_to_apply:
                 quants_to_apply.with_context(
                     inventory_mode=True,
@@ -181,6 +254,22 @@ class WarehousePhysicalCount(models.Model):
                 raise UserError(_('لا يمكن إعادة كشف معتمد إلى المسودة. أنشئ كشف جرد جديداً عند الحاجة.'))
             rec.state = 'draft'
 
+    # Transferred from stock_inventory_count_pro (action_cancel /
+    # action_print_report): cancel a draft/counted count, and print the
+    # QWeb count report (views/warehouse_count_report_*.xml).
+    def action_cancel(self):
+        for rec in self:
+            if rec.state == 'approved':
+                raise UserError(_('لا يمكن إلغاء كشف جرد معتمد.'))
+            rec.state = 'cancel'
+        return True
+
+    def action_print_report(self):
+        self.ensure_one()
+        return self.env.ref(
+            'warehouse_physical_count.action_warehouse_physical_count_report'
+        ).report_action(self)
+
 
 class WarehousePhysicalCountLine(models.Model):
     _name = 'warehouse.physical.count.line'
@@ -192,10 +281,38 @@ class WarehousePhysicalCountLine(models.Model):
         'product.product', string='اسم المنتج', required=True,
         domain=[('is_storable', '=', True)],
     )
+    # Transferred from stock_inventory_count_pro.line: display UoM, system
+    # (theoretical) qty, stored difference, approved qty, per-line note.
+    uom_id = fields.Many2one('uom.uom', string='وحدة القياس', related='product_id.uom_id', readonly=True)
+    theoretical_qty = fields.Float(string='الكمية الدفترية', digits='Product Unit of Measure')
     actual_qty = fields.Float(
         string='الكمية الفعلية', digits='Product Unit of Measure',
         default=0.0, required=True,
     )
+    difference_qty = fields.Float(string='الفرق', compute='_compute_difference', store=True,
+                                  digits='Product Unit of Measure')
+    applied_qty = fields.Float(string='الكمية المعتمدة', digits='Product Unit of Measure', readonly=True)
+    note = fields.Char(string='ملاحظة')
+
+    @api.depends('theoretical_qty', 'actual_qty')
+    def _compute_difference(self):
+        for line in self:
+            line.difference_qty = line.actual_qty - line.theoretical_qty
+
+    @api.onchange('product_id')
+    def _onchange_product_id(self):
+        # Transferred from stock_inventory_count_pro.line
+        # _onchange_product_id: prefill the system qty and default the
+        # counted qty to it, so the user only corrects differences.
+        if self.product_id and self.count_id.warehouse_id:
+            locations = self.count_id._get_warehouse_locations()
+            quants = self.env['stock.quant'].search([
+                ('product_id', '=', self.product_id.id),
+                ('location_id', 'in', locations.ids),
+                ('company_id', '=', self.count_id.warehouse_id.company_id.id),
+            ])
+            self.theoretical_qty = sum(quants.mapped('quantity'))
+            self.actual_qty = self.theoretical_qty
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -206,6 +323,13 @@ class WarehousePhysicalCountLine(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
+        # Approval itself stamps applied_qty on counted lines (see
+        # action_approve); that internal write is the only non-draft
+        # line write allowed.
+        if set(vals) <= {'applied_qty'} and all(
+            line.count_id.state == 'counted' for line in self
+        ):
+            return super().write(vals)
         if any(line.count_id.state != 'draft' for line in self):
             raise UserError(_('لا يمكن تعديل بنود الجرد بعد إنهاء إدخال الكميات.'))
         return super().write(vals)
@@ -225,3 +349,12 @@ class WarehousePhysicalCountLine(models.Model):
             ])
             if duplicate:
                 raise ValidationError(_('لا يمكن تكرار المنتج في كشف الجرد نفسه.'))
+
+    # Transferred from stock_inventory_count_pro.line._check_actual_qty:
+    # reject a negative counted qty at the line itself, not only when
+    # marking the count as counted.
+    @api.constrains('actual_qty')
+    def _check_actual_qty(self):
+        for line in self:
+            if line.actual_qty < 0:
+                raise ValidationError(_('لا يمكن أن تكون الكمية الفعلية سالبة.'))

@@ -1,6 +1,6 @@
 {
     "name": "Flous Flow WhatsApp",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.6.0",
     "category": "Sales/CRM",
     "summary": "Presence-aware shared WhatsApp inbox with CRM, Sales and Accounting bridges",
     "description": """
@@ -29,7 +29,7 @@ Highlights:
         "static/description/images/numbers.png",
         "static/description/images/number_form.png",
     ],
-    "depends": ["base", "mail", "bus", "contacts", "crm", "hr", "sale", "account", "web"],
+    "depends": ["base", "mail", "bus", "contacts", "crm", "hr", "sale", "account", "point_of_sale", "web"],
     "data": [
         "security/security.xml",
         "security/ir.model.access.csv",
@@ -37,12 +37,15 @@ Highlights:
         "data/cron.xml",
         "reports/statement_report.xml",
         "views/whatsapp_views.xml",
+        "views/whatsapp_template_views.xml",
         "views/wizard_views.xml",
         "views/inherited_views.xml",
         "views/settings_views.xml",
         "views/sale_order_views.xml",
+        "views/pos_order_views.xml",
         "views/sale_document_wizard_views.xml",
         "views/sale_order_send_wizard_views.xml",
+        "views/pos_order_send_wizard_views.xml",
         "views/statement_document_wizard_views.xml",
         "views/statement_views.xml",
         "views/menus.xml",
@@ -65,6 +68,14 @@ Highlights:
             "flousflow_whatsapp/static/tests/inbox.test.js",
             "flousflow_whatsapp/static/tests/phone_format.test.mjs",
             "flousflow_whatsapp/static/tests/audio.test.mjs",
+        ],
+        # POS touchscreen: ReceiptScreen WhatsApp button. Loaded only in
+        # the POS session, not in the backend. NOTE: written by static
+        # inspection only (no point_of_sale core source in this working
+        # copy) — needs a live POS test, see logs/round4-pos-screen.md.
+        "point_of_sale.assets_pos": [
+            "flousflow_whatsapp/static/src/pos/receipt_whatsapp.js",
+            "flousflow_whatsapp/static/src/pos/receipt_whatsapp.xml",
         ],
     },
 }

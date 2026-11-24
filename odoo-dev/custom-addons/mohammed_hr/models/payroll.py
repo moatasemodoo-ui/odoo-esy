@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
 
@@ -66,6 +68,28 @@ class MhrPayslip(models.Model):
     reward_amount = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id")
     penalty_amount = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id")
     absence_amount = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id")
+    # (أ) خصم الإجازة بدون أجر: أيام الإجازات المعتمدة (state = validate)
+    # من الأنواع المفعّل فيها mhr_deduct_from_salary (انظر models/leave.py
+    # و data/leave_types.xml: نوع "إجازة بدون أجر") المتداخلة مع فترة الكشف،
+    # مضروبة في الراتب الشهري / 30. الإجازة المتداخلة جزئياً مع الفترة
+    # تُحتسب بنسبة تداخلها (أيام التداخل / أيام الإجازة الكلية ×
+    # number_of_days). سطر خصم موثّق: unpaid_leave_ids تسرد الإجازات
+    # المحتسبة، ويظهر المبلغ في القيد المحاسبي عند الاعتماد.
+    unpaid_leave_days = fields.Float(compute="_compute_unpaid_leave", store=True, string="أيام الإجازة بدون أجر", help="مجموع أيام الإجازات المعتمدة بدون أجر المتداخلة مع فترة الكشف، بعد تنسيب الإجازات المتداخلة جزئياً.")
+    unpaid_leave_amount = fields.Monetary(compute="_compute_unpaid_leave", store=True, currency_field="currency_id", string="خصم الإجازة بدون أجر", help="الراتب الشهري / 30 × أيام الإجازة بدون أجر. يُخصم من صافي الراتب.")
+    unpaid_leave_ids = fields.Many2many("hr.leave", string="إجازات بدون أجر المحتسبة", compute="_compute_unpaid_leave", store=True, help="الإجازات المعتمدة بدون أجر التي احتُسب خصمها في هذا الكشف.")
+    # (ب) ملخص الحضور للفترة — حقول عرض فقط (لا خصم مالي تلقائي):
+    # أيام الحضور = أيام مميزة لها تسجيل دخول؛ أيام الغياب = أيام العمل
+    # المتوقعة حسب تقويم الموظف ناقص أيام الحضور (صفر عند غياب التقويم
+    # لأنه لا يمكن تحديد أيام العمل المتوقعة)؛ أيام/دقائق التأخير من
+    # mhr_late_minutes الموروث في hr.attendance (انظر models/attendance.py).
+    # أي خصم مالي للتأخير/الغياب يبقى يدوياً عبر mhr.adjustment معتمد
+    # (kind = absence/late مع deduction_amount) — لا توجد سياسة خصم
+    # تلقائي معتمدة، فلم تُخترع معادلة تأخير.
+    attendance_present_days = fields.Float(compute="_compute_attendance", store=True, string="أيام الحضور", help="عدد الأيام المميزة التي سجّل فيها الموظف دخولاً خلال فترة الكشف.")
+    attendance_absence_days = fields.Float(compute="_compute_attendance", store=True, string="أيام الغياب (حسب الحضور)", help="أيام العمل المتوقعة حسب تقويم الموظف خلال الفترة ناقص أيام الحضور. صفر عند غياب التقويم.")
+    attendance_late_days = fields.Integer(compute="_compute_attendance", store=True, string="أيام التأخير", help="عدد أيام الحضور التي تجاوز فيها وقت الدخول بداية الدوام (mhr_late_minutes أكبر من صفر).")
+    attendance_late_minutes = fields.Integer(compute="_compute_attendance", store=True, string="مجموع دقائق التأخير", help="مجموع mhr_late_minutes لكل تسجيلات الحضور خلال فترة الكشف.")
     loan_amount = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id")
     gross_amount = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id")
     net_amount = fields.Monetary(compute="_compute_amounts", store=True, currency_field="currency_id")
@@ -99,7 +123,80 @@ class MhrPayslip(models.Model):
             installments = self.env["mhr.loan.installment"].search([("employee_id", "=", rec.employee_id.id), ("state", "=", "pending"), ("due_date", "<=", rec.date_to), ("loan_id.state", "=", "disbursed"), ("payslip_id", "=", False)])
             installments.write({"payslip_id": rec.id})
 
-    @api.depends("wage", "allowance", "adjustment_ids.amount", "adjustment_ids.days", "adjustment_ids.deduction_amount", "adjustment_ids.kind", "installment_ids.amount", "adjustment_ids.state", "installment_ids.state")
+    @api.depends("employee_id", "date_from", "date_to", "wage")
+    def _compute_unpaid_leave(self):
+        for rec in self:
+            leaves = self.env["hr.leave"]
+            days = 0.0
+            if rec.employee_id and rec.date_from and rec.date_to:
+                leaves = self.env["hr.leave"].search([
+                    ("employee_id", "=", rec.employee_id.id),
+                    ("state", "=", "validate"),
+                    ("holiday_status_id.mhr_deduct_from_salary", "=", True),
+                    ("request_date_from", "<=", rec.date_to),
+                    ("request_date_to", ">=", rec.date_from),
+                ])
+                for leave in leaves:
+                    days += rec._mhr_unpaid_leave_overlap_days(leave)
+            rec.unpaid_leave_ids = leaves
+            rec.unpaid_leave_days = days
+            rec.unpaid_leave_amount = round((rec.wage or 0.0) / 30.0 * days, 2) if days else 0.0
+
+    def _mhr_unpaid_leave_overlap_days(self, leave):
+        """Prorated unpaid days of one leave inside this payslip period.
+
+        number_of_days is scaled by (overlapping calendar days /
+        total calendar days of the leave) so a leave straddling the
+        period boundary deducts only its in-period part.
+        """
+        if not leave.request_date_from or not leave.request_date_to:
+            return 0.0
+        total = (leave.request_date_to - leave.request_date_from).days + 1
+        overlap = (
+            min(leave.request_date_to, self.date_to)
+            - max(leave.request_date_from, self.date_from)
+        ).days + 1
+        if total <= 0 or overlap <= 0:
+            return 0.0
+        return leave.number_of_days * overlap / total
+
+    @api.depends("employee_id", "date_from", "date_to")
+    def _compute_attendance(self):
+        for rec in self:
+            present_dates = set()
+            late_dates = set()
+            late_minutes = 0
+            expected_days = 0
+            if rec.employee_id and rec.date_from and rec.date_to:
+                start = fields.Datetime.to_datetime(rec.date_from)
+                end = fields.Datetime.to_datetime(rec.date_to) + timedelta(days=1)
+                attendances = self.env["hr.attendance"].search([
+                    ("employee_id", "=", rec.employee_id.id),
+                    ("check_in", ">=", start),
+                    ("check_in", "<", end),
+                ])
+                for att in attendances:
+                    if not att.check_in:
+                        continue
+                    day = att.check_in.date()
+                    present_dates.add(day)
+                    if att.mhr_late_minutes > 0:
+                        late_dates.add(day)
+                    late_minutes += att.mhr_late_minutes or 0
+                calendar = rec.employee_id.resource_calendar_id
+                if calendar:
+                    weekdays = {a.dayofweek for a in calendar.attendance_ids}
+                    day = rec.date_from
+                    while day <= rec.date_to:
+                        if str(day.weekday()) in weekdays:
+                            expected_days += 1
+                        day += timedelta(days=1)
+            rec.attendance_present_days = float(len(present_dates))
+            rec.attendance_late_days = len(late_dates)
+            rec.attendance_late_minutes = late_minutes
+            rec.attendance_absence_days = float(max(expected_days - len(present_dates), 0))
+
+    @api.depends("wage", "allowance", "adjustment_ids.amount", "adjustment_ids.days", "adjustment_ids.deduction_amount", "adjustment_ids.kind", "installment_ids.amount", "adjustment_ids.state", "installment_ids.state", "unpaid_leave_amount")
     def _compute_amounts(self):
         for rec in self:
             rewards = sum(rec.adjustment_ids.filtered(lambda a: a.kind == "reward").mapped("amount"))
@@ -113,7 +210,7 @@ class MhrPayslip(models.Model):
             rec.absence_amount = absence
             rec.loan_amount = loans
             rec.gross_amount = gross
-            rec.net_amount = max(gross - penalties - loans, 0.0)
+            rec.net_amount = max(gross - penalties - loans - rec.unpaid_leave_amount, 0.0)
 
     def action_confirm(self):
         for rec in self:
@@ -135,6 +232,13 @@ class MhrPayslip(models.Model):
                 lines.append((0, 0, {"name": rec.name + " - مكافآت", "account_id": reward_account.id, "debit": rec.reward_amount, "credit": 0}))
             if rec.penalty_amount:
                 lines.append((0, 0, {"name": rec.name + " - جزاءات", "account_id": company.mhr_penalty_account_id.id, "debit": 0, "credit": rec.penalty_amount}))
+            if rec.unpaid_leave_amount:
+                # خصم إجازة بدون أجر: تخفيض لمصروف الرواتب (دائن على حساب
+                # مصروف الرواتب نفسه)، لا إيراد جزاءات — فالموظف لم يستحق
+                # أجر هذه الأيام أصلاً. بهذا يبقى القيد متوازناً:
+                # مدين (راتب+بدلات+مكافآت) = دائن (جزاءات+خصم بدون أجر+
+                # أقساط+صافي مستحق).
+                lines.append((0, 0, {"name": rec.name + " - خصم إجازة بدون أجر (%s أيام)" % rec.unpaid_leave_days, "account_id": company.mhr_salary_expense_account_id.id, "debit": 0, "credit": rec.unpaid_leave_amount}))
             if rec.loan_amount:
                 lines.append((0, 0, {"name": rec.name + " - أقساط سلف", "account_id": company.mhr_loan_account_id.id, "debit": 0, "credit": rec.loan_amount}))
             if rec.net_amount:

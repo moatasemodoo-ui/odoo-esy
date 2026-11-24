@@ -1,37 +1,55 @@
+/* Arabic RTL - Odoo 19 Community
+ *
+ * Phase 7 fix — the dead o_rtl mechanism:
+ * BEFORE: every rule below was scoped to html:has(body.o_rtl), but no
+ * code anywhere added the class o_rtl to <body>, so NONE of these
+ * rules ever matched. auto_direction.js only set the dir attribute.
+ * AFTER (both halves implemented, either alone would fix it):
+ *   1. This stylesheet now keys off html[dir="rtl"] directly — the
+ *      attribute auto_direction.js already sets from user.lang.
+ *   2. auto_direction.js now ALSO adds/removes body.o_rtl / body.o_ltr,
+ *      so any other CSS/JS still checking for o_rtl keeps working.
+ * The :lang(ar) rules in minimalism_theme/static/src/css/theme.css
+ * remain a second, independent RTL layer; both now agree.
+ */
 
-/* Arabic RTL - Odoo 19 Community */
-html:has(body.o_rtl) .o_web_client,
-html:has(body.o_rtl) .o_web_client .o_action_manager,
-html:has(body.o_rtl) .o_web_client .o_content,
-html:has(body.o_rtl) .o_web_client .o_form_view,
-html:has(body.o_rtl) .o_web_client .o_list_view,
-html:has(body.o_rtl) .o_web_client .o_list_table,
-html:has(body.o_rtl) .o_web_client .o_kanban_view {
+/* Main containers mirror when the document direction is RTL. */
+html[dir="rtl"] .o_web_client,
+html[dir="rtl"] .o_web_client .o_action_manager,
+html[dir="rtl"] .o_web_client .o_content,
+html[dir="rtl"] .o_web_client .o_form_view,
+html[dir="rtl"] .o_web_client .o_list_view,
+html[dir="rtl"] .o_web_client .o_list_table,
+html[dir="rtl"] .o_web_client .o_kanban_view {
     direction: rtl !important;
 }
 
-html:has(body.o_rtl) .o_form_view,
-html:has(body.o_rtl) .o_list_view,
-html:has(body.o_rtl) .o_list_table,
-html:has(body.o_rtl) .o_content {
+html[dir="rtl"] .o_form_view,
+html[dir="rtl"] .o_list_view,
+html[dir="rtl"] .o_list_table,
+html[dir="rtl"] .o_content {
     text-align: right !important;
 }
 
 /* Form labels and fields */
-html:has(body.o_rtl) .o_form_view .o_group,
-html:has(body.o_rtl) .o_form_view .o_inner_group,
-html:has(body.o_rtl) .o_form_view .o_wrap_field {
+html[dir="rtl"] .o_form_view .o_group,
+html[dir="rtl"] .o_form_view .o_inner_group,
+html[dir="rtl"] .o_form_view .o_wrap_field {
     direction: rtl !important;
 }
 
 /* List table columns */
-html:has(body.o_rtl) .o_list_view table,
-html:has(body.o_rtl) .o_list_view th,
-html:has(body.o_rtl) .o_list_view td {
+html[dir="rtl"] .o_list_view table,
+html[dir="rtl"] .o_list_view th,
+html[dir="rtl"] .o_list_view td {
     direction: rtl !important;
     text-align: right !important;
 }
-/* Minimal navbar while the app grid is open */
+
+/* Minimal navbar while the app grid is open.
+ * NOTE (out of scope, left untouched): this block belongs to the
+ * Minimalism app grid, not to direction; it lives here historically
+ * and should move to minimalism_theme in a later cleanup. */
 body:has(.o_min_app_grid_menu) .o_main_navbar {
     background: transparent !important;
     border: none !important;

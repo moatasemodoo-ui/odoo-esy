@@ -11,7 +11,7 @@ const conversation = {
     number_id: [2, "Sales Main"], team_id: [3, "Sales"], state: "open", sla_state: "ok",
 };
 
-function setupInbox(lock, claimedLock = { ...lock, locked: true, owned_by_me: true, assigned_user_id: 9, assigned_user_name: "Agent" }, messages = null, selectedConversation = conversation) {
+function setupInbox(lock, claimedLock = { ...lock, locked: true, owned_by_me: true, assigned_user_id: 9, assigned_user_name: "Agent" }, messages = null, selectedConversation = conversation, leadAccess = { can_write_lead: true, can_read_lead: true, is_executive_viewer: false }) {
     mockService("flousflowWhatsappInbox", {
         loadConversations: async () => [selectedConversation],
         loadMessages: async () => messages || [{ id: 1, direction: "inbound", message_type: "text", body: "Hello", state: "received" }],
@@ -22,6 +22,7 @@ function setupInbox(lock, claimedLock = { ...lock, locked: true, owned_by_me: tr
         releaseLock: async () => true,
         send: async () => 1,
         openLead: async () => ({}),
+        getLeadAccess: async () => leadAccess,
         loadDocumentActions: async () => [],
         openDocumentWizard: async () => ({}),
     });
@@ -126,4 +127,49 @@ test("a conversation already linked to CRM is visibly marked and opens the exist
     await mountWithCleanup(WhatsappInbox);
     expect(".o_ff_wa_thread header button.btn-outline-primary").toHaveText(/Open Lead/);
     expect(".o_ff_wa_thread header button.btn-outline-primary").not.toHaveAttribute("disabled");
+});
+
+// Round 5 (2026-11-24): a read-only Executive Viewer now sees a
+// "View Lead" button — but ONLY for a conversation that already has
+// a linked lead. With no linked lead there is no button at all
+// (never a create path). The Round 4 rule (no button for a user
+// without lead write permission and without a linked lead) still
+// holds; what changed is the linked-lead case, which is now
+// view-only instead of hidden.
+test("executive viewer with a linked lead sees a view-only lead button", async () => {
+    setupInbox(
+        { locked: true, owned_by_me: false, owner_name: "Agent" },
+        undefined,
+        null,
+        { ...conversation, lead_id: [42, "WhatsApp Lead"] },
+        { can_write_lead: false, can_read_lead: true, is_executive_viewer: true },
+    );
+    await mountWithCleanup(WhatsappInbox);
+    expect(".o_ff_wa_thread header button.btn-outline-primary").toHaveCount(1);
+    expect(".o_ff_wa_thread header button.btn-outline-primary").toHaveText(/View Lead/);
+    expect(".o_ff_wa_thread header button.btn-outline-primary").not.toHaveAttribute("disabled");
+});
+
+test("executive viewer without a linked lead sees no lead button", async () => {
+    setupInbox(
+        { locked: true, owned_by_me: false, owner_name: "Agent" },
+        undefined,
+        null,
+        conversation,
+        { can_write_lead: false, can_read_lead: true, is_executive_viewer: true },
+    );
+    await mountWithCleanup(WhatsappInbox);
+    expect(".o_ff_wa_thread header button.btn-outline-primary").toHaveCount(0);
+});
+
+test("executive viewer without lead read permission sees no lead button", async () => {
+    setupInbox(
+        { locked: true, owned_by_me: false, owner_name: "Agent" },
+        undefined,
+        null,
+        { ...conversation, lead_id: [42, "WhatsApp Lead"] },
+        { can_write_lead: false, can_read_lead: false, is_executive_viewer: true },
+    );
+    await mountWithCleanup(WhatsappInbox);
+    expect(".o_ff_wa_thread header button.btn-outline-primary").toHaveCount(0);
 });

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <menuitem id="menu_custom_inventory_count_root" name="جرد المخزون" sequence="10" action="action_inventory_count"/>
-    <menuitem id="menu_custom_inventory_count" name="مستندات الجرد" parent="menu_custom_inventory_count_root" action="action_inventory_count" sequence="10"/>
-    <menuitem id="menu_custom_inventory_count_team" name="فرق الجرد" parent="menu_custom_inventory_count_root" action="action_inventory_count_team" sequence="20"/>
-</odoo>

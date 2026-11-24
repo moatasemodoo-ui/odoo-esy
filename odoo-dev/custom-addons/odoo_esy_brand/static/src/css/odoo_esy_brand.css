@@ -1,0 +1,118 @@
+/* SPDX-License-Identifier: LGPL-3.0-or-later
+ * Odoo.Esy Brand — product identity layer over Minimalism.
+ *
+ * Odoo.Esy is an Arabic-first business-management system for small and
+ * medium companies: sales, accounting, inventory, WhatsApp and HR share
+ * the same data and customers; it runs in the cloud or on the client's
+ * own server; it is multi-company; and it grows by adding modules —
+ * never by editing Odoo core. This file is only a visual layer, so it
+ * honours all five points by construction: no data model, no record
+ * rule, no company logic, no external service and no core file is
+ * touched here. It only styles what Minimalism already renders.
+ *
+ * Palette — Odoo.Esy (distinct from Odoo's default purple and from
+ * Minimalism's default blue #2563eb):
+ *   --esy-emerald        #0E7C66  primary / accent (light mode)
+ *   --esy-emerald-deep   #0A5F4F  hover / deep emerald
+ *   --esy-emerald-bright #2FBF8F  primary / accent (dark mode, lighter
+ *                                 so it stays readable on dark surfaces)
+ *   --esy-navy           #0F2A43  brand / deep surfaces, app-grid base
+ *   --esy-navy-deep      #0B1F31  app-grid gradient end
+ *   --esy-gold           #E9A426  distinctive highlight, used sparingly
+ *                                 (app-grid fallback tiles only — never
+ *                                 for primary buttons or body text)
+ *   --esy-soft           #D9EFE8  light-mode accent tint
+ *   --esy-soft-dark      #123B32  dark-mode accent tint
+ *   --esy-link           #0B6B58  links (light mode)
+ *   --esy-ink            #16242E  body text
+ *   --esy-muted          #5B6B76  secondary text
+ *   --esy-bg             #F6F8F7  app background
+ *   --esy-border         #DEE7E2  borders
+ *
+ * Fonts — system stack only, no webfont download, no external CDN,
+ * so the identity renders identically in the cloud and on a local
+ * server (even offline):
+ *   "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Naskh Arabic", sans-serif
+ *
+ * Why !important on the --min-* variables:
+ * Minimalism applies its admin accent preset as INLINE styles on
+ * <body> (minimalism_theme/static/src/js/preferences.js,
+ * applyPreferences). Inline custom properties beat stylesheet rules,
+ * and only an !important stylesheet declaration overrides a
+ * non-!important inline one. While this module is installed the
+ * Settings -> Minimalism accent preset therefore has no visible
+ * effect — deliberate for one product identity. The clean alternative
+ * (an "esy" preset inside Minimalism) needs a change to the
+ * third-party theme and is documented in README.md, not done here.
+ */
+@media screen {
+    .o_web_client.o_min_theme {
+        /* Odoo.Esy tokens (readable by any future Odoo.Esy module). */
+        --esy-emerald: #0e7c66;
+        --esy-emerald-deep: #0a5f4f;
+        --esy-emerald-bright: #2fbf8f;
+        --esy-navy: #0f2a43;
+        --esy-navy-deep: #0b1f31;
+        --esy-gold: #e9a426;
+        --esy-soft: #d9efe8;
+        --esy-soft-dark: #123b32;
+        --esy-link: #0b6b58;
+        --esy-ink: #16242e;
+        --esy-muted: #5b6b76;
+        --esy-bg: #f6f8f7;
+        --esy-border: #dee7e2;
+
+        /* Identity override of Minimalism's accent (see header note). */
+        --min-accent: #0e7c66 !important;
+        --min-accent-ink: #ffffff !important;
+        --min-accent-soft: #d9efe8 !important;
+        --min-link: #0b6b58 !important;
+        --min-ring: #0e7c66 !important;
+        --min-bg: #f6f8f7;
+        --min-ink: #16242e;
+        --min-muted: #5b6b76;
+        --min-border: #dee7e2;
+        --min-line: #dee7e2;
+
+        /* Arabic-first system font stack — no download, no CDN. */
+        font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic",
+            "Noto Naskh Arabic", Arial, sans-serif;
+    }
+
+    /* Dark mode keeps Minimalism's dark surfaces; only the accent is
+       re-anchored to a lighter emerald so primary buttons stay readable. */
+    .o_web_client.o_min_theme[data-min-mode="dark"] {
+        --min-accent: #2fbf8f !important;
+        --min-accent-ink: #052e25 !important;
+        --min-accent-soft: #123b32 !important;
+        --min-link: #2fbf8f !important;
+        --min-ring: #2fbf8f !important;
+    }
+
+    /* Arabic text prefers a Kufi/Naskh-capable face when present. */
+    .o_web_client.o_min_theme:lang(ar) {
+        font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic",
+            "Noto Naskh Arabic", Arial, sans-serif;
+    }
+
+    /* Home / app grid: navy -> emerald, the Odoo.Esy signature, instead
+       of Minimalism's teal/plum gradient. Scoped to the theme so the
+       grid is untouched when Minimalism is disabled. */
+    .o_web_client.o_min_theme .o_min_app_grid_menu {
+        background: linear-gradient(118deg, #0f2a43 0%, #0a5f4f 58%, #0b1f31 100%);
+    }
+    .o_web_client.o_min_theme .o_min_app_grid_menu .o_min_app_grid_item:is(:hover, :focus-visible),
+    .o_web_client.o_min_theme .o_min_app_grid_menu .o_min_app_grid_item.focus {
+        color: #2fbf8f;
+        border-color: #2fbf8f;
+    }
+    body.o_min_theme .o_min_app_grid_icon_fallback {
+        background: linear-gradient(145deg, #0e7c66, #e9a426);
+    }
+
+    /* Navbar brand reads as the product name, not a generic label. */
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_brand {
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+}

@@ -31,8 +31,15 @@ export class WhatsappInbox extends Component {
         this.state = useState({
             loading: true,
             conversations: [],
+            conversationsHasMore: false,
+            conversationsTotal: 0,
+            loadingMoreConversations: false,
+            searchQuery: "",
             selected: null,
             messages: [],
+            messagesHasMore: false,
+            messagesTotal: 0,
+            loadingOlderMessages: false,
             lock: { locked: false, owned_by_me: false },
             draft: "",
             attachment: null,
@@ -43,10 +50,23 @@ export class WhatsappInbox extends Component {
             recordingSeconds: 0,
             recordingPreviewUrl: "",
             externalReplyDetected: false,
+            // Round 4 (2026-11-24): Lead write permission, decided on
+            // the server (inbox_lead_access) and loaded in onWillStart.
+            // Fail-closed default (false): the Lead button stays hidden
+            // until the server confirms the user may write leads, so an
+            // Executive Viewer never sees a button that would fail.
+            // Round 5 (2026-11-24): canReadLead likewise comes from
+            // the server. A read-only user (Executive Viewer) gets a
+            // "View Lead" button ONLY for a conversation that already
+            // has a linked lead (see canViewLead); with no linked lead
+            // there is no button at all, never a create path.
+            canWriteLead: false,
+            canReadLead: false,
         });
         this.heartbeatTimer = null;
         this.refreshTimer = null;
         this.fallbackTimer = null;
+        this.searchTimer = null;
         this.mediaRecorder = null;
         this.recordingStream = null;
         this.recordingTimer = null;
@@ -54,13 +74,32 @@ export class WhatsappInbox extends Component {
         this.onRealtimeMessage = (payload) => this.handleRealtimeMessage(payload);
         this.busService.subscribe("flousflow_whatsapp.message", this.onRealtimeMessage);
         onWillStart(async () => {
+            // Round 4 (2026-11-24): ask the server whether this user
+            // may write CRM leads before showing the Lead button. A
+            // failed check keeps canWriteLead false (fail closed); the
+            // server still enforces the permission in
+            // action_open_lead_wizard, so hiding is display-only.
+            try {
+                const access = await this.inbox.getLeadAccess();
+                this.state.canWriteLead = Boolean(access?.can_write_lead);
+                this.state.canReadLead = Boolean(access?.can_read_lead);
+            } catch {
+                this.state.canWriteLead = false;
+                this.state.canReadLead = false;
+            }
             await this.loadConversations();
-            this.fallbackTimer = setInterval(() => this.scheduleRealtimeRefresh(), 5000);
+            // Phase 8 (2026-11-24): the 5s fallback used to trigger a FULL
+            // workspace reload (first page of conversations + latest
+            // messages + lock info). It now refreshes only the first
+            // page of the conversation list; message reloads still
+            // happen on real bus events via scheduleRealtimeRefresh().
+            this.fallbackTimer = setInterval(() => this.refreshConversationList(), 5000);
         });
         onWillUnmount(() => {
             this.busService.unsubscribe("flousflow_whatsapp.message", this.onRealtimeMessage);
             if (this.refreshTimer) clearTimeout(this.refreshTimer);
             if (this.fallbackTimer) clearInterval(this.fallbackTimer);
+            if (this.searchTimer) clearTimeout(this.searchTimer);
             this.cancelRecording();
             this.revokeRecordingPreview();
             this.cleanupLock();
@@ -83,6 +122,43 @@ export class WhatsappInbox extends Component {
             (this.state.draft.trim() || this.state.attachment) &&
             !this.state.sending && !this.state.recording
         );
+    }
+
+    // Round 5 (2026-11-24): a read-only user (Executive Viewer) may
+    // VIEW the linked lead of the selected conversation, nothing
+    // else: can_read_lead without can_write_lead, and only when a
+    // lead is actually linked. Writers keep the Open/Create button.
+    get canViewLead() {
+        return Boolean(
+            this.state.canReadLead && !this.state.canWriteLead &&
+            this.state.selected?.lead_id
+        );
+    }
+
+    get showLeadButton() {
+        return Boolean(this.state.canWriteLead || this.canViewLead);
+    }
+
+    get isLeadButtonDisabled() {
+        // View-only opens an existing lead: no lock ownership needed.
+        if (this.canViewLead) return false;
+        return Boolean(!this.state.selected?.lead_id && !this.state.lock.owned_by_me);
+    }
+
+    // Label via _t() (not a literal in the template) so it is
+    // translatable: "View Lead" for the read-only viewer, "Open
+    // Lead" / "Create Lead" for writers as before.
+    leadButtonLabel() {
+        if (this.canViewLead) return _t("View Lead");
+        return this.state.selected?.lead_id ? _t("Open Lead") : _t("Create Lead");
+    }
+
+    leadButtonTitle() {
+        if (this.canViewLead) return _t("Open the linked CRM lead (read-only)");
+        if (!this.state.selected?.lead_id && !this.state.lock.owned_by_me) {
+            return _t("Assign the conversation to yourself first");
+        }
+        return "";
     }
 
     conversationLabel(conversation) {
@@ -159,9 +235,77 @@ export class WhatsappInbox extends Component {
         this.scheduleRealtimeRefresh(payload);
     }
 
+    // One page from the server (or a plain array from a mocked
+    // service in tests). Keeps has_more/total in state so the
+    // "Load more" buttons know whether another page exists.
+    async loadConversationsPage(offset) {
+        const page = await this.inbox.loadConversations(this.state.searchQuery, offset);
+        const rows = Array.isArray(page) ? page : page.conversations || [];
+        this.state.conversationsHasMore = Array.isArray(page) ? false : Boolean(page.has_more);
+        this.state.conversationsTotal = Array.isArray(page) ? rows.length : page.total || rows.length;
+        return rows;
+    }
+
+    async loadMessagesPage(conversationId, offset) {
+        const page = await this.inbox.loadMessages(conversationId, offset);
+        const messages = Array.isArray(page) ? page : page.messages || [];
+        this.state.messagesHasMore = Array.isArray(page) ? false : Boolean(page.has_more);
+        this.state.messagesTotal = Array.isArray(page) ? messages.length : page.total || messages.length;
+        return messages;
+    }
+
+    onSearchInput(event) {
+        this.state.searchQuery = event.target.value;
+        if (this.searchTimer) {
+            clearTimeout(this.searchTimer);
+        }
+        // Debounced server search: one request per pause in typing,
+        // reloading the first page for the new query.
+        this.searchTimer = setTimeout(() => {
+            this.searchTimer = null;
+            void this.loadConversations();
+        }, 300);
+    }
+
+    async loadMoreConversations() {
+        if (this.state.loadingMoreConversations || !this.state.conversationsHasMore) {
+            return;
+        }
+        this.state.loadingMoreConversations = true;
+        try {
+            const rows = await this.loadConversationsPage(this.state.conversations.length);
+            const known = new Set(this.state.conversations.map((item) => item.id));
+            this.state.conversations = [
+                ...this.state.conversations,
+                ...rows.filter((item) => !known.has(item.id)),
+            ];
+        } catch {
+            this.notification.add(_t("Could not load more conversations."), { type: "danger" });
+        } finally {
+            this.state.loadingMoreConversations = false;
+        }
+    }
+
+    async loadOlderMessages() {
+        if (!this.state.selected?.id || this.state.loadingOlderMessages || !this.state.messagesHasMore) {
+            return;
+        }
+        this.state.loadingOlderMessages = true;
+        try {
+            const older = await this.loadMessagesPage(this.state.selected.id, this.state.messages.length);
+            this.state.messages = [...older, ...this.state.messages];
+        } catch {
+            this.notification.add(_t("Could not load older messages."), { type: "danger" });
+        } finally {
+            this.state.loadingOlderMessages = false;
+        }
+    }
+
     async refreshConversationList() {
         try {
-            this.state.conversations = await this.inbox.loadConversations();
+            // The 5s fallback reloads only the first page for the
+            // current search; deeper pages are reloaded on demand.
+            this.state.conversations = await this.loadConversationsPage(0);
         } catch {
             // The fallback timer or next bus event retries without interrupting the agent.
         }
@@ -169,14 +313,14 @@ export class WhatsappInbox extends Component {
 
     async refreshWorkspace() {
         try {
-            const conversations = await this.inbox.loadConversations();
+            const conversations = await this.loadConversationsPage(0);
             this.state.conversations = conversations;
             if (this.state.selected?.id) {
                 const selected = conversations.find((item) => item.id === this.state.selected.id);
                 if (selected) {
                     this.state.selected = selected;
                     [this.state.messages, this.state.lock] = await Promise.all([
-                        this.inbox.loadMessages(selected.id),
+                        this.loadMessagesPage(selected.id, 0),
                         this.inbox.getLockInfo(selected.id),
                     ]);
                 }
@@ -187,7 +331,14 @@ export class WhatsappInbox extends Component {
     }
 
     async openLead() {
+        // Round 4 (2026-11-24): client-side guard matching the hidden
+        // button; the server enforces the same rule in
+        // action_open_lead_wizard, so this only avoids a doomed RPC.
+        // Round 5 (2026-11-24): a read-only viewer may also open the
+        // linked lead (view-only); anyone else without write access
+        // still cannot.
         if (!this.state.selected?.id) return;
+        if (!this.state.canWriteLead && !this.canViewLead) return;
         try {
             const action = await this.inbox.openLead(this.state.selected.id);
             await this.action.doAction(action);
@@ -215,7 +366,7 @@ export class WhatsappInbox extends Component {
     async loadConversations() {
         this.state.loading = true;
         try {
-            this.state.conversations = await this.inbox.loadConversations();
+            this.state.conversations = await this.loadConversationsPage(0);
             if (!this.state.selected && this.state.conversations.length) {
                 await this.selectConversation(this.state.conversations[0]);
             }
@@ -244,7 +395,7 @@ export class WhatsappInbox extends Component {
         this.state.externalReplyDetected = false;
         try {
             [this.state.messages, this.state.documentActions] = await Promise.all([
-                this.inbox.loadMessages(conversation.id),
+                this.loadMessagesPage(conversation.id, 0),
                 this.inbox.loadDocumentActions(conversation.id),
             ]);
             try {
@@ -489,7 +640,7 @@ export class WhatsappInbox extends Component {
             this.state.draft = "";
             this.state.attachment = null;
             this.revokeRecordingPreview();
-            this.state.messages = await this.inbox.loadMessages(this.state.selected.id);
+            this.state.messages = await this.loadMessagesPage(this.state.selected.id, 0);
         } catch (error) {
             const reason = error?.data?.message || error?.message ||
                 _t("Message was not queued. Your draft was preserved.");
