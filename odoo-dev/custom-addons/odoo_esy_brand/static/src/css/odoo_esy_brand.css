@@ -214,6 +214,22 @@
     .o_web_client.o_min_theme[data-min-mode="dark"] .form-check-input {
         border-color: #9aa5b5 !important;
     }
+    /* Round 7 part 10: the search icon, everywhere. Verified against
+       Odoo 19 core (search_bar.xml, web.SearchBar): the icon is
+       <i class="o_searchview_icon oi oi-search me-2"/> inside a
+       button, first flex child of .o_searchview — every list, kanban
+       and calendar search bar in every module uses this one
+       component, so one rule covers them all. It rendered dim grey;
+       give it the brand emerald at full opacity so it reads clearly
+       on the light box, and the bright emerald on the dark box. */
+    .o_web_client.o_min_theme .o_searchview .o_searchview_icon {
+        color: #0e7c66 !important;
+        opacity: 1 !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_searchview .o_searchview_icon {
+        color: #2fbf8f !important;
+        opacity: 1 !important;
+    }
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_nav_entry:hover,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections a:hover {
         color: #2fbf8f;

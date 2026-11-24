@@ -74,6 +74,22 @@ html[dir="rtl"] .o_list_view td {
     direction: rtl !important;
     text-align: right !important;
 }
+
+/* Round 7 part 10 (2026-11-24) — the search icon, everywhere: the
+   icon is the FIRST flex child of .o_searchview (Odoo 19 core
+   search_bar.xml, web.SearchBar: <i class="o_searchview_icon oi
+   oi-search me-2"/> inside a button), so its side follows the
+   search bar's direction — and in the user's screenshot it sat on
+   the LEFT, the LTR side. The bar inherits rtl from .o_action_manager
+   after part 8, but force it here directly as well, so EVERY search
+   bar (lists, kanban, calendar, Settings, anywhere the component
+   renders, including outside the action manager) is RTL in Arabic.
+   The .o_cp_searchview wrapper is included so the dropdown toggler
+   (the chevron, last flex child) mirrors to the LEFT end too. */
+html[dir="rtl"] .o_searchview,
+html[dir="rtl"] .o_cp_searchview {
+    direction: rtl !important;
+}
 /*!rtl:end:ignore*/
 
 /* Minimal navbar while the app grid is open.
