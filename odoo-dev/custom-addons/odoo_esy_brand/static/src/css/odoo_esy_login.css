@@ -1,0 +1,31 @@
+/* Odoo.Esy - login page branding.
+   Loaded through web.assets_frontend (see __manifest__.py), so it
+   reaches the server-rendered login page (web.login_layout), which
+   does NOT load the backend bundle. The page body carries the
+   o_esy_login class (see views/web_login.xml). */
+body.o_esy_login {
+    background: linear-gradient(135deg, #0f2a43 0%, #0a5f4f 100%) !important;
+    min-height: 100%;
+}
+body.o_esy_login .o_database_list {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+}
+body.o_esy_login .o_database_list .btn-primary {
+    background: #0e7c66;
+    border-color: #0e7c66;
+    font-weight: 600;
+}
+body.o_esy_login .o_database_list .btn-primary:hover,
+body.o_esy_login .o_database_list .btn-primary:focus {
+    background: #0a5f4f;
+    border-color: #0a5f4f;
+}
+body.o_esy_login .o_database_list .form-control:focus {
+    border-color: #0e7c66;
+    box-shadow: 0 0 0 2px rgba(14, 124, 102, .15);
+}
+body.o_esy_login .o_database_list .text-center.small a {
+    color: #0b6b58;
+}

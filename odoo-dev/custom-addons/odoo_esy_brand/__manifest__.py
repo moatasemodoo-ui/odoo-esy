@@ -48,12 +48,19 @@ Minimalism (see logs/phase6-7.md).
     "depends": ["web", "minimalism_theme"],
     "data": [
         "views/web_layout.xml",
+        "views/web_login.xml",
         "views/minimalism_settings.xml",
     ],
     "assets": {
         "web.assets_backend": [
             "odoo_esy_brand/static/src/css/odoo_esy_brand.css",
             "odoo_esy_brand/static/src/js/title.js",
+        ],
+        "web.assets_frontend": [
+            "odoo_esy_brand/static/src/css/odoo_esy_login.css",
+        ],
+        "point_of_sale.assets_pos": [
+            "odoo_esy_brand/static/src/css/odoo_esy_pos.css",
         ],
     },
     "installable": True,

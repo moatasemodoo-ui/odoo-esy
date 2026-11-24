@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Odoo.Esy brand: login page (web.login_layout).
+
+    Odoo 19 core template: addons/web/views/webclient_templates.xml.
+    - body_classname is set by a t-set (line 218) -> add the
+      o_esy_login class so the frontend stylesheet can brand the
+      page background (see static/src/css/odoo_esy_login.css).
+    - the "Powered by Odoo" link is the <a> whose href contains
+      odoo.com (line 247) -> replaced by a plain Odoo.Esy mark.
+    The company logo (line 232) is NOT touched: it shows the
+    company logo once one is set in Settings -> Companies.
+    The login form itself is NOT touched.
+-->
+<odoo>
+    <template id="view_login_layout_brand" name="Odoo.Esy Login Layout" inherit_id="web.login_layout">
+        <xpath expr="//t[@t-set='body_classname']" position="attributes">
+            <attribute name="t-value">'bg-100 o_esy_login'</attribute>
+        </xpath>
+        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
+            <span class="text-muted">Odoo.Esy</span>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,45 @@
+/* Odoo.Esy - POS till branding (point_of_sale.assets_pos).
+   Selectors verified against Odoo 19 core (addons/point_of_sale):
+   - .pos root and .pos-content: static/src/app/pos_app.xml
+     (Chrome template: div.pos > Navbar + div.pos-content).
+   - .pos-topheader navbar: static/src/app/components/navbar/navbar.xml
+     (root div.pos-topheader; buttons are Bootstrap btn-light /
+     btn-secondary; the pay button is btn-primary).
+   NOTE: core sets `.pos { direction: ltr; }` in pos_app.scss - the
+   till is LTR by design in Odoo 19, so direction is deliberately NOT
+   overridden here; only colours and type are branded. */
+.pos {
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Naskh Arabic", sans-serif !important;
+}
+.pos .pos-topheader {
+    background: #0f2a43 !important;
+    border-bottom: 2px solid #e9a426 !important;
+    color: #ffffff;
+}
+.pos .pos-topheader .btn-light {
+    background: #0e7c66;
+    border-color: #0e7c66;
+    color: #ffffff;
+}
+.pos .pos-topheader .btn-light.active {
+    background: #e9a426;
+    border-color: #e9a426;
+    color: #0f2a43;
+}
+.pos .pos-topheader .btn-secondary {
+    background: #0a5f4f;
+    border-color: #0a5f4f;
+    color: #ffffff;
+}
+.pos .btn-primary {
+    background: #0e7c66;
+    border-color: #0e7c66;
+}
+.pos .btn-primary:hover,
+.pos .btn-primary:focus {
+    background: #0a5f4f;
+    border-color: #0a5f4f;
+}
+.pos .pos-content {
+    background-color: #f6f8f7;
+}
