@@ -138,12 +138,81 @@
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections a,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections .dropdown-toggle,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray .btn,
-    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray a {
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray a,
+    /* Round 7 part 8 (live): the systray side stayed dark on the navy
+       bar in every screenshot ("My Company", clock, chat, moon) even
+       after part 6 — because the real systray buttons do NOT carry
+       the .btn class, so the .btn selector above never matched them.
+       Minimalism colours them with
+       `.o_menu_systray > :is(button, div) > button { color:
+       var(--min-ink); }` (theme.css:73), and --min-ink is near-black
+       #18181b in light mode: dark-on-navy. Target EVERY systray
+       button instead, plus the apps-grid button (Minimalism colours
+       it with --min-ink too, theme.css:69-72) and the icons inside. */
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray button,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray .o_nav_entry,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray i,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray svg,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_navbar_apps_menu > button,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_navbar_apps_menu > button i,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_toggle {
         /* Round 7 (live): some section texts rendered dimmed on the
            navy bar ("إعداد التقارير" barely readable). Force full
            white at full opacity — inactive sections included. */
         color: #ffffff !important;
         opacity: 1 !important;
+    }
+    /* Round 7 part 8: same systray whitening in dark mode. Minimalism
+       already uses a near-white --min-ink there, but the entry colour
+       var(--min-muted) leaves some icons dim grey on the dark bar;
+       force white uniformly so the bar reads the same in both modes. */
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar {
+        --NavBar-entry-color: #ffffff !important;
+        --NavBar-brand-color: #ffffff !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_brand,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_nav_entry,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_sections a,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_sections .dropdown-toggle,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_systray button,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_systray a,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_systray i,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_systray svg,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_navbar_apps_menu > button,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_navbar_apps_menu > button i,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_toggle {
+        color: #ffffff !important;
+        opacity: 1 !important;
+    }
+    /* Round 7 part 8: dark icons on dark surfaces. Module icons are
+       drawn for light backgrounds; on the dark app grid / dark
+       Settings menu / dark burger menu a dark glyph vanishes. Give
+       the image a solid light tile behind it. Opaque icons (most
+       Odoo icons are full-bleed squares) cover the tile completely,
+       so they look unchanged; transparent icons with dark glyphs
+       become readable. Selectors verified against Odoo 19 core:
+       app grid img is .o_min_app_grid_icon (Minimalism
+       app_menu_grid.xml:13, theme.css:304 gives it only a 3% white
+       wash); Settings tabs render the icon as span.icon with the
+       module icon.png as an inline background
+       (settings_page.xml:25-26), so the tile needs !important to
+       beat the inline `background` shorthand's transparent colour;
+       the burger menu uses img.o_app_icon (navbar.xml:222,253). */
+    .o_web_client.o_min_theme img.o_min_app_grid_icon:not(.o_min_app_grid_icon_fallback) {
+        background: #ffffff !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_setting_container .settings_tab .tab .icon {
+        background-color: #f6f8f7 !important;
+        border-radius: 6px;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] img.o_app_icon {
+        background-color: #f6f8f7 !important;
+        border-radius: 6px;
+    }
+    /* Round 7 part 8: the empty checkbox outline in dark Settings
+       was barely visible (thin dark-grey border on a dark surface). */
+    .o_web_client.o_min_theme[data-min-mode="dark"] .form-check-input {
+        border-color: #9aa5b5 !important;
     }
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_nav_entry:hover,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections a:hover {

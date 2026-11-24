@@ -11,8 +11,37 @@
  *      so any other CSS/JS still checking for o_rtl keeps working.
  * The :lang(ar) rules in minimalism_theme/static/src/css/theme.css
  * remain a second, independent RTL layer; both now agree.
+ *
+ * Round 7 part 8 (2026-11-24) — ROOT CAUSE of "lots haven't changed":
+ * for an Arabic user Odoo serves a separate RTL CSS bundle: it
+ * compiles the SCSS, then runs the `rtlcss` binary over the result
+ * (odoo/addons/base/models/assetsbundle.py: `preprocess_css`,
+ * "If user language direction is Right to Left then consider css
+ * files to call run_rtlcss", `compiled = self.run_rtlcss(compiled)`,
+ * config base/data/rtlcss.json; the bundle URL then carries `.rtl`).
+ * rtlcss mirrors every direction-dependent declaration — so a source
+ * rule `direction: rtl !important` arrives in the served RTL bundle
+ * as `direction: ltr !important`, and `text-align: right` arrives as
+ * `text-align: left`. That is why the navbar (which has NO direct
+ * direction rule here and only inherits the inline rtl from <body>,
+ * which rtlcss cannot touch) flipped to RTL in every screenshot,
+ * while the inbox, Settings and every form — all descendants of
+ * .o_action_manager / .o_content / .o_form_view, which this file
+ * targets directly — were ACTIVELY forced back to LTR by our own
+ * rules after rtlcss flipped them. Live evidence: three screenshots
+ * 2026-11-24 (WhatsApp inbox, Settings, product form) all show a
+ * flipped navbar over an LTR content area.
+ * FIX: wrap every direction/text-align rule below in
+ * "rtl:begin:ignore" ... "rtl:end:ignore" — the directives
+ * Odoo core itself uses (webclient.scss:173-208) to tell rtlcss to
+ * leave a declaration untouched. The rules stay `rtl` / `right` in
+ * the served RTL bundle. In the LTR bundle nothing changes: every
+ * rule here is scoped to html[dir="rtl"], so it never matches there.
+ * The exclamation-mark form is a "loud" comment, preserved by the
+ * SCSS compiler into the CSS that rtlcss reads.
  */
 
+/*!rtl:begin:ignore*/
 /* Main containers mirror when the document direction is RTL. */
 html[dir="rtl"] .o_web_client,
 html[dir="rtl"] .o_web_client .o_action_manager,
@@ -45,6 +74,7 @@ html[dir="rtl"] .o_list_view td {
     direction: rtl !important;
     text-align: right !important;
 }
+/*!rtl:end:ignore*/
 
 /* Minimal navbar while the app grid is open.
  * NOTE (out of scope, left untouched): this block belongs to the
