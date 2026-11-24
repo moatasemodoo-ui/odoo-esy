@@ -79,10 +79,20 @@ html[dir="rtl"] .o_list_view td {
 /* Minimal navbar while the app grid is open.
  * NOTE (out of scope, left untouched): this block belongs to the
  * Minimalism app grid, not to direction; it lives here historically
- * and should move to minimalism_theme in a later cleanup. */
+ * and should move to minimalism_theme in a later cleanup.
+ * Round 7 part 9 (2026-11-24) — the bar used to be transparent
+ * here, on the assumption that the grid gradient shows through
+ * behind it. It does not: the grid starts BELOW the navbar, so
+ * behind the transparent bar is the white page background — while
+ * the brand layer forces the systray texts/icons white (parts 6/8).
+ * White-on-white made "My Company", the clock, the chat bubble and
+ * the moon invisible on the home screen (screenshot 2026-11-24).
+ * Fix: the same navy bar as everywhere else, with the gold border,
+ * so the white systray stays readable. Brand/sections stay hidden
+ * (the grid IS the menu) and the systray stays visible. */
 body:has(.o_min_app_grid_menu) .o_main_navbar {
-    background: transparent !important;
-    border: none !important;
+    background: #0f2a43 !important;
+    border-bottom: 2px solid #e9a426 !important;
     box-shadow: none !important;
 }
 
