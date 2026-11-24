@@ -35,14 +35,6 @@
         <field name="sequence">1</field>
     </record>
 
-    <!-- Kept inactive so upgrades from versions <= 19.0.8 do not leave the
-         former duplicate root visible. -->
-    <record id="menu_flousflow_accounting_root" model="ir.ui.menu">
-        <field name="name">Legacy FlousFlow Accounting Root</field>
-        <field name="active" eval="False"/>
-        <field name="sequence">999</field>
-    </record>
-
     <!-- Accounting / Closing and asset operations -->
     <menuitem id="menu_flousflow_accounting_period_closing"
               name="Period Closing"

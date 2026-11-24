@@ -2,10 +2,15 @@
 <!-- Part of FlousFlow Accounting -->
 <odoo>
   <!-- Financial report wizard -->
+  <!-- Round 7: merged the second definition of this same action (it only
+       added view_id) into this single record; the duplicate id was legal
+       in Odoo (second updates first) but confusing, and the action is
+       referenced only by tests/test_reports.py:590 — no menu links it. -->
   <record id="flousflow_account_report_action" model="ir.actions.act_window">
     <field name="name">Financial Reports</field>
     <field name="res_model">flousflow.account.report</field>
     <field name="view_mode">form</field>
+    <field name="view_id" ref="flousflow_account_report_view_form" />
     <field name="target">current</field>
   </record>
   <!-- Dedicated partner statement experience. It intentionally uses the
@@ -159,9 +164,6 @@
     </field>
   </record>
   <!-- Quick actions -->
-  <record id="flousflow_account_report_action" model="ir.actions.act_window">
-    <field name="view_id" ref="flousflow_account_report_view_form" />
-  </record>
   <record id="flousflow_account_report_pnl_action" model="ir.actions.act_window">
     <field name="name">Profit &amp; Loss</field>
     <field name="res_model">flousflow.account.report</field>

@@ -3,30 +3,34 @@
 // FlousFlow WhatsApp — "Send Receipt via WhatsApp" button on the POS receipt
 // screen (Odoo 19, point_of_sale).
 //
-// !!! LIVE TESTING REQUIRED — READ BEFORE DEPLOYING !!!
+// VERIFIED against Odoo 19 core (Round 7, 2026-11-24, branch 19.0):
+//   - Import path `@point_of_sale/app/screens/receipt_screen/
+//     receipt_screen` and `export class ReceiptScreen` exist.
+//   - `this.pos = usePos()` in ReceiptScreen.setup(), so `this.pos` exists
+//     after super.setup(); the `notification` service is used by the
+//     screen itself; `patch(ReceiptScreen.prototype, {...})` is the
+//     correct Odoo 19 two-argument form.
+//   - The screen exposes the current order as `this.currentOrder`
+//     (`pos.models["pos.order"].getBy("uuid", this.props.orderUuid)`)
+//     and the partner as `order.getPartner()` (camelCase); the Odoo 17
+//     style `this.pos.get_order()` / `order.get_partner()` /
+//     `order.server_id` is gone in Odoo 19 — the old code would throw
+//     while rendering the receipt screen. The getters below prefer the
+//     Odoo 19 APIs and keep the old names only as a defensive fallback.
+//   - The template anchor is `//div[hasclass('receipt-options')]`
+//     (see receipt_whatsapp.xml); the old `div.buttons` anchor matched
+//     nothing in Odoo 19 and blocked the whole POS till from loading.
+//   - The backend order id is `order.id` once synced (with
+//     `server_id` kept as fallback); `pos_reference` still resolves an
+//     order that has not been pushed yet (see
+//     `models/pos_order.py::action_send_receipt_whatsapp_pos`).
+//   - `orm` is a standard web-client service; its use from a POS screen
+//     is the one item still unconfirmed statically (core uses
+//     `this.pos.data.call(...)` in this context).
 //
-// This file was written by STATIC inspection only. The Odoo core source
-// (the `point_of_sale` module) is NOT present in this working copy, so NONE
-// of the following could be verified here:
-//
-//   1. The import path `@point_of_sale/app/screens/receipt_screen/
-//      receipt_screen` and the exported `ReceiptScreen` class name.
-//   2. That `ReceiptScreen` exposes `this.pos` (via `usePos()`) and that
-//      `this.pos.get_order()` returns the current order with `server_id`
-//      (backend pos.order id, set after the order is pushed) and
-//      `pos_reference` / `name`, plus `get_partner()`.
-//   3. That the `notification` and `orm` services are usable from a POS
-//      screen component in the installed build.
-//   4. The template anchor in `receipt_whatsapp.xml`: the ReceiptScreen
-//      template must contain a `div` with class `buttons`. If the installed
-//      Odoo 19 template names that container differently, the template
-//      inheritance fails loudly at POS load and the xpath must be adjusted
-//      to the real container (see the comment in receipt_whatsapp.xml).
-//
-// DO NOT ship this to a live till without: loading the POS in the real
-// Odoo 19 build, confirming the button appears on the receipt screen after
-// a paid order with a partner, and sending a receipt end-to-end (single
-// number + single phone, then the multi-choice fallback). See
+// LIVE TEST still required on a test database before a live till:
+// load the POS, pay an order with a partner, confirm the button appears
+// on the receipt screen and sends end-to-end. See
 // `logs/round4-pos-screen.md` for the full checklist.
 //
 // WHY THE RECEIPT SCREEN (and not the payment screen):
@@ -64,18 +68,37 @@ patch(ReceiptScreen.prototype, {
     },
 
     /**
+     * The current order, Odoo 19 style. ReceiptScreen exposes it as
+     * `this.currentOrder`; the Odoo 17 `this.pos.get_order()` is kept
+     * only as a defensive fallback and is expected to be absent.
+     */
+    get _currentPosOrder() {
+        if (this.currentOrder) {
+            return this.currentOrder;
+        }
+        if (this.pos && typeof this.pos.get_order === "function") {
+            return this.pos.get_order();
+        }
+        return null;
+    },
+
+    /**
      * Show the button only when the current order has a partner: without
      * a partner there is no customer phone to send the receipt to (the
      * backend guards would reject the send anyway; hiding the button
      * keeps the till screen clean).
      */
     get canSendReceiptWhatsapp() {
-        const order = this.pos.get_order();
+        const order = this._currentPosOrder;
         if (!order) {
             return false;
         }
         const partner =
-            typeof order.get_partner === "function" ? order.get_partner() : order.partner;
+            typeof order.getPartner === "function"
+                ? order.getPartner()
+                : typeof order.get_partner === "function"
+                  ? order.get_partner()
+                  : order.partner;
         return Boolean(partner);
     },
 
@@ -87,17 +110,18 @@ patch(ReceiptScreen.prototype, {
     /**
      * Send the current receipt via WhatsApp.
      *
-     * `server_id` is the backend pos.order id when the order has already
-     * been pushed; `pos_reference` is sent as a fallback so the server can
-     * resolve the order when `server_id` is not set yet. The server
-     * answers `{ok, phone, message}` on success or `{ok: false, error}`
-     * when the cashier must use the backend form instead.
+     * `order.id` is the backend pos.order id once the order has been
+     * pushed (Odoo 19; `server_id` kept as fallback); `pos_reference`
+     * is sent as well so the server can resolve the order when no id
+     * is set yet. The server answers `{ok, phone, message}` on success
+     * or `{ok: false, error}` when the cashier must use the backend
+     * form instead.
      */
     async sendReceiptWhatsapp() {
         if (this.whatsappState.sending) {
             return;
         }
-        const order = this.pos.get_order();
+        const order = this._currentPosOrder;
         if (!order) {
             return;
         }
@@ -106,7 +130,7 @@ patch(ReceiptScreen.prototype, {
             const result = await this.orm.call(
                 "pos.order",
                 "action_send_receipt_whatsapp_pos",
-                [order.server_id || 0],
+                [order.id || order.server_id || 0],
                 { pos_reference: order.pos_reference || order.name || false }
             );
             if (result && result.ok) {
