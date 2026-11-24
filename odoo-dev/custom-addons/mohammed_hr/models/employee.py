@@ -10,8 +10,11 @@ class HrEmployee(models.Model):
     mhr_loan_ids = fields.One2many("mhr.loan", "employee_id", string="السلف")
     mhr_payslip_ids = fields.One2many("mhr.payslip", "employee_id", string="كشوف الرواتب")
     # Evaluations are a new Mohammed HR model (no Community equivalent).
-    # attendance_ids / leave_ids are native One2many fields added by
-    # hr_attendance / hr_holidays, so they are NOT redefined here.
+    # attendance_ids IS a native One2many added by hr_attendance, so it is
+    # NOT redefined here. leave_ids does NOT exist on hr.employee in Odoo 19
+    # (verified against Odoo 19.0 hr/models/hr_employee.py), so leaves get
+    # their own One2many below instead of assuming the native field.
+    mhr_leave_ids = fields.One2many("hr.leave", "employee_id", string="الإجازات")
     mhr_evaluation_ids = fields.One2many(
         "mohammed.hr.evaluation", "employee_id", string="التقييمات"
     )
