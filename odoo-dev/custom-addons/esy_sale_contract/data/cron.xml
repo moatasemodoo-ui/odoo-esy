@@ -7,7 +7,8 @@
         <field name="code">model._cron_mark_expired()</field>
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
-        <field name="numbercall">-1</field>
+        <!-- Odoo 19 removed ir.cron.numbercall: crons now run forever by
+             default, which is what numbercall=-1 meant. -->
         <field name="active" eval="True"/>
     </record>
 </odoo>
