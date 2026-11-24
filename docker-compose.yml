@@ -44,12 +44,17 @@ services:
       USER: ${POSTGRES_USER}
       PASSWORD: ${POSTGRES_PASSWORD}
       ODOO_ADMIN_PASSWD: ${ODOO_ADMIN_PASSWD}
+      FLOUSFLOW_WHATSAPP_CONNECTOR_SECRET: ${FLOUSFLOW_WHATSAPP_CONNECTOR_SECRET}
       # Master password for /web/database/manager. Odoo 19 reads ODOO_<OPTION>
       # env vars and env beats the config file, so this supplies admin_passwd
       # (odoo.conf must NOT contain an admin_passwd line — Odoo does not
       # expand ${VAR} there). The db_* values above are also the PRIMARY
       # source: the official image entrypoint passes them to Odoo whenever
       # odoo.conf has no db_host/db_port/db_user/db_password lines.
+      # HMAC secret shared with the WhatsApp connector: the module reads it
+      # from this env var (controllers/signing.py) and rejects every signed
+      # request with 503/401 when it is missing or different from the
+      # connector's copy. It MUST be identical on both sides.
     volumes:
       - ./odoo.conf:/etc/odoo/odoo.conf:ro
       - ./odoo-dev/custom-addons:/mnt/extra-addons:ro
@@ -97,6 +102,12 @@ services:
     environment:
       ODOO_BASE_URL: http://web:8069
       FLOUSFLOW_WHATSAPP_CONNECTOR_SECRET: ${FLOUSFLOW_WHATSAPP_CONNECTOR_SECRET}
+      # Session keys, comma-separated, MUST match the connector_session_key
+      # of the numbers created in Odoo (WhatsApp Number form, Connector tab).
+      # Empty until the first number exists: the connector then exits with
+      # "No WhatsApp sessions configured" and restarts — expected at first
+      # boot. Set it in .env and recreate the connector to pair a number.
+      WHATSAPP_SESSIONS: ${WHATSAPP_SESSIONS:-}
       # The SAME secret must be set in Odoo (Settings > FlousFlow WhatsApp,
       # or the ir.config_parameter / env var the server reads). If the two
       # sides disagree, every signed request is rejected with 401.
