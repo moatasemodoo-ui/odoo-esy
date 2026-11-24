@@ -126,13 +126,24 @@
         background: #0f2a43;
         color: #ffffff;
         border-bottom: 2px solid #e9a426;
+        /* Round 7 (live): Minimalism sets --NavBar-entry-color to
+           var(--min-muted) — a mid grey that is unreadable on navy.
+           The container color above does not reach the entries because
+           core reads the variable, so override the variable itself. */
+        --NavBar-entry-color: #ffffff !important;
+        --NavBar-brand-color: #ffffff !important;
     }
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_brand,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_nav_entry,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections a,
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections .dropdown-toggle,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray .btn,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_systray a {
-        color: #ffffff;
+        /* Round 7 (live): some section texts rendered dimmed on the
+           navy bar ("إعداد التقارير" barely readable). Force full
+           white at full opacity — inactive sections included. */
+        color: #ffffff !important;
+        opacity: 1 !important;
     }
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_nav_entry:hover,
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar .o_menu_sections a:hover {
