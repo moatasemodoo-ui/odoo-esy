@@ -91,6 +91,16 @@
               parent="account.menu_finance_reports"
               action="action_flousflow_enterprise_reports"
               sequence="1"/>
+    <!-- Round 7 (owner decision 2026-11-24: link, don't delete): the
+         custom accounting dashboard (bank/cash, receivables/payables,
+         income/expense, net profit, open/overdue invoices) had no menu,
+         so it was unreachable. It is linked here under Reporting,
+         next to the other summary reports. It does NOT replace the
+         standard Journal Board, which stays the Accounting home. -->
+    <menuitem id="menu_flousflow_accounting_dashboard"
+              name="Dashboard"
+              parent="account.menu_finance_reports"
+              action="flousflow_dashboard_action" sequence="5"/>
     <!-- Reporting: extend the standard Odoo report folders. -->
     <menuitem id="menu_flousflow_accounting_pnl"
               name="Profit &amp; Loss"
