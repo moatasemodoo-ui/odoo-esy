@@ -11,6 +11,7 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: warehouse_physical_count
+#: model:ir.module.module,name:warehouse_physical_count
 msgid "Warehouse Physical Count"
 msgstr "الجرد المخزني الفعلي"
 
@@ -289,3 +290,13 @@ msgstr "يمكن تحميل المنتجات في حالة المسودة فقط
 #. module: warehouse_physical_count
 msgid "يوجد صنف مكرر في كشف الجرد."
 msgstr "يوجد صنف مكرر في كشف الجرد."
+
+#. module: warehouse_physical_count
+#: model_terms:ir.ui.view,arch_db:warehouse_physical_count.view_warehouse_physical_count_form
+msgid "اكتب بيان الجرد أو ملاحظاته هنا..."
+msgstr "اكتب بيان الجرد أو ملاحظاته هنا..."
+
+#. module: warehouse_physical_count
+#: model:ir.module.module,summary:warehouse_physical_count
+msgid "Physical inventory count by warehouse (unified with stock_inventory_count_pro)"
+msgstr "جرد فعلي للمخزون حسب المستودع (موحّد مع stock_inventory_count_pro)"

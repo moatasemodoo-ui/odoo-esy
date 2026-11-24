@@ -7,7 +7,7 @@
         <field name="report_name">flousflow_whatsapp.report_flousflow_partner_statement</field>
         <field name="report_file">flousflow_whatsapp.report_flousflow_partner_statement</field>
         <field name="binding_model_id" ref="model_flousflow_partner_statement_wizard"/>
-        <field name="print_report_name">'Statement-%s-%s' % (object.partner_id.display_name or 'Partner', object.date_to)</field>
+        <field name="print_report_name">'كشف-%s-%s' % (object.partner_id.display_name or 'شريك', object.date_to)</field>
     </record>
 
     <template id="report_flousflow_partner_statement">

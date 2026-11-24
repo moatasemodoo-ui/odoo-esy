@@ -269,3 +269,13 @@ msgstr "عقود المبيعات: تمييز العقود المنتهية"
 #. module: esy_sale_contract
 msgid "Search Sales Contracts"
 msgstr "بحث في عقود المبيعات"
+
+#. module: esy_sale_contract
+#: model:ir.module.module,name:esy_sale_contract
+msgid "ESY Sales Contracts"
+msgstr "عقود المبيعات ESY"
+
+#. module: esy_sale_contract
+#: model:ir.module.module,summary:esy_sale_contract
+msgid "General sales contracts: terms, duration, value and lifecycle, linked to customers, quotations/orders and invoices."
+msgstr "عقود مبيعات عامة: الشروط والمدة والقيمة ودورة الحياة، مرتبطة بالعملاء وعروض الأسعار/الأوامر والفواتير."

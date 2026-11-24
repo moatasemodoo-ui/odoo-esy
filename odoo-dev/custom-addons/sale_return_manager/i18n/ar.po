@@ -13,6 +13,7 @@ msgstr "أمر استرداد نقطة البيع"
 #. module: sale_return_manager
 #: model:ir.model.fields,field_description:sale_return_manager.field_sale_return__pos_order_id
 #: model:ir.model.fields,field_description:sale_return_manager.field_sale_return_line__pos_order_name
+#: model:ir.model.fields.selection,name:sale_return_manager.selection__sale_return__source_type__pos
 msgid "POS Order"
 msgstr "طلب نقطة البيع"
 
@@ -289,3 +290,43 @@ msgstr "تمت معالجة هذا المرتجع من قبل."
 #. module: sale_return_manager
 msgid "Type / النوع"
 msgstr "Type / النوع"
+
+#. module: sale_return_manager
+#: model:ir.model.fields.selection,name:sale_return_manager.selection__sale_return__source_type__sale
+msgid "Sale Order"
+msgstr "أمر بيع"
+
+#. module: sale_return_manager
+#: model:ir.model.fields.selection,name:sale_return_manager.selection__sale_return__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: sale_return_manager
+#: model:ir.model.fields.selection,name:sale_return_manager.selection__sale_return__state__done
+msgid "Processed"
+msgstr "تمت المعالجة"
+
+#. module: sale_return_manager
+#: model:ir.model.fields.selection,name:sale_return_manager.selection__sale_return_line__return_type__damaged
+msgid "Damaged Return"
+msgstr "مرتجع تالف"
+
+#. module: sale_return_manager
+#: model:ir.model.fields.selection,name:sale_return_manager.selection__sale_return_line__return_type__good
+msgid "Good Return"
+msgstr "مرتجع سليم"
+
+#. module: sale_return_manager
+#: model:ir.model.fields.selection,name:sale_return_manager.selection__sale_return_line__return_type__exchange
+msgid "Exchange / Stock Only"
+msgstr "استبدال / مخزون فقط"
+
+#. module: sale_return_manager
+#: model:ir.module.module,name:sale_return_manager
+msgid "Sales Returns Manager"
+msgstr "مدير مرتجعات المبيعات"
+
+#. module: sale_return_manager
+#: model:ir.module.module,summary:sale_return_manager
+msgid "Process good, damaged, and exchange returns from sales orders and POS orders"
+msgstr "معالجة المرتجعات السليمة والتالفة والاستبدال من أوامر البيع وأوامر نقاط البيع"

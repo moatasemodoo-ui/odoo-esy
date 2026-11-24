@@ -724,6 +724,7 @@ msgstr "اسم الأصل"
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_asset_list
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.account_move_form_flousflow_assets
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_asset_view_list
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_assets
 msgid "Assets"
 msgstr "الأصول"
 
@@ -806,11 +807,13 @@ msgstr "الرصيد"
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__balance_sheet
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_balance_sheet
 #: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+#: model:flousflow.account.report.template,name:flousflow_accounting.template_balance_sheet
 msgid "Balance Sheet"
 msgstr "الميزانية العمومية"
 
 #. module: flousflow_accounting
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_dashboard__total_bank
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_bank_cash
 msgid "Bank & Cash"
 msgstr "البنك والنقدية"
 
@@ -2047,6 +2050,7 @@ msgstr "الاعتراف بالمصروف: %s"
 #. module: flousflow_accounting
 #. odoo-python
 #: code:addons/flousflow_accounting/models/report.py:0
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_expenses
 msgid "Expenses"
 msgstr "المصروفات"
 
@@ -3279,6 +3283,7 @@ msgstr "صافي الزيادة (النقص) في النقدية"
 #. module: flousflow_accounting
 #. odoo-python
 #: code:addons/flousflow_accounting/models/report.py:0
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_net_profit
 msgid "Net Profit"
 msgstr "صافي الربح"
 
@@ -3967,6 +3972,7 @@ msgstr "دائن (مستحق الدفع)"
 #. module: flousflow_accounting
 #. odoo-python
 #: code:addons/flousflow_accounting/models/report.py:0
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_payables
 msgid "Payables"
 msgstr "الذمم الدائنة"
 
@@ -4262,6 +4268,7 @@ msgstr "المنتج"
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__profit_loss
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_pnl
 #: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+#: model:flousflow.account.report.template,name:flousflow_accounting.template_profit_loss
 msgid "Profit & Loss"
 msgstr "الأرباح والخسائر"
 
@@ -4358,6 +4365,7 @@ msgstr "مدين (مستحق التحصيل)"
 #. module: flousflow_accounting
 #. odoo-python
 #: code:addons/flousflow_accounting/models/report.py:0
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_receivables
 msgid "Receivables"
 msgstr "الذمم المدينة"
 
@@ -4658,6 +4666,7 @@ msgstr ""
 #. module: flousflow_accounting
 #. odoo-python
 #: code:addons/flousflow_accounting/models/report.py:0
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_revenue
 msgid "Revenue"
 msgstr "الإيراد"
 
@@ -5973,6 +5982,7 @@ msgstr "بنود التقرير"
 #. module: flousflow_accounting
 #. odoo-javascript
 #: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+#: model:ir.module.module,name:flousflow_accounting
 msgid "FlousFlow Accounting"
 msgstr "محاسبة FlousFlow"
 
@@ -5987,3 +5997,157 @@ msgstr "حدد تاريخ البداية والنهاية."
 #: code:addons/flousflow_accounting/static/src/js/flousflow_reports.js:0
 msgid "An error occurred."
 msgstr "حدث خطأ."
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_operating_revenue
+msgid "Operating Revenue"
+msgstr "إيرادات التشغيل"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_other_revenue
+msgid "Other Revenue"
+msgstr "إيرادات أخرى"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_total_revenue
+msgid "Total Revenue"
+msgstr "إجمالي الإيرادات"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_cost_of_revenue
+msgid "Cost of Revenue"
+msgstr "تكلفة الإيرادات"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_operating_expenses
+msgid "Operating Expenses"
+msgstr "مصروفات التشغيل"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_depreciation
+msgid "Depreciation & Amortization"
+msgstr "الاستهلاك والإطفاء"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_other_expenses
+msgid "Other Expenses"
+msgstr "مصروفات أخرى"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.pl_total_expenses
+msgid "Total Expenses"
+msgstr "إجمالي المصروفات"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_prepayments
+msgid "Prepayments"
+msgstr "مدفوعات مقدمة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_total_current_assets
+msgid "Total Current Assets"
+msgstr "إجمالي الأصول المتداولة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_non_current_assets
+msgid "Non-current Assets"
+msgstr "الأصول غير المتداولة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_total_fixed_assets
+msgid "Total Fixed Assets"
+msgstr "إجمالي الأصول الثابتة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_total_assets
+msgid "Total Assets"
+msgstr "إجمالي الأصول"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_liabilities
+msgid "Liabilities"
+msgstr "الخصوم"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_credit_cards
+msgid "Credit Cards"
+msgstr "بطاقات الائتمان"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_total_current_liabilities
+msgid "Total Current Liabilities"
+msgstr "إجمالي الخصوم المتداولة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_non_current_liabilities
+msgid "Non-current Liabilities"
+msgstr "الخصوم غير المتداولة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_total_liabilities
+msgid "Total Liabilities"
+msgstr "إجمالي الخصوم"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_year_earnings
+msgid "Retained Earnings"
+msgstr "الأرباح المحتجزة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_year_income
+msgid "Current Year Income"
+msgstr "إيرادات السنة الحالية"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_year_expenses
+msgid "Current Year Expenses"
+msgstr "مصروفات السنة الحالية"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_fiscal_year_earnings
+msgid "Current Year Earnings"
+msgstr "أرباح السنة الحالية"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_total_equity
+msgid "Total Equity"
+msgstr "إجمالي حقوق الملكية"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_unallocated_profit_loss
+msgid "Unallocated Profit / Loss"
+msgstr "أرباح/خسائر غير موزعة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_assets
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_assets_other
+msgid "Current Assets"
+msgstr "الأصول المتداولة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_fixed_assets
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_fixed_assets_other
+msgid "Fixed Assets"
+msgstr "الأصول الثابتة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_liabilities
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_current_liabilities_other
+msgid "Current Liabilities"
+msgstr "الخصوم المتداولة"
+
+#. module: flousflow_accounting
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_equity
+#: model:flousflow.account.report.template.line,name:flousflow_accounting.bs_equity_accounts
+msgid "Equity"
+msgstr "حقوق الملكية"
+
+#. module: flousflow_accounting
+#: model:report.paperformat,name:flousflow_accounting.paperformat_financial_statement
+msgid "FlousFlow Financial Statement"
+msgstr "القوائم المالية FlousFlow"
+
+#. module: flousflow_accounting
+#: model:ir.module.module,summary:flousflow_accounting
+msgid "Complete Flous Flow accounting suite — country-based chart of accounts, financial reports, assets & depreciation, budgets, follow-up, fiscal years, recurring payments and a dashboard."
+msgstr "حزمة محاسبة FlousFlow الكاملة — دليل حسابات حسب الدولة، وتقارير مالية، وأصول وإهلاك، وموازنات، ومتابعة، وسنوات مالية، ومدفوعات متكررة، ولوحة بيانات."

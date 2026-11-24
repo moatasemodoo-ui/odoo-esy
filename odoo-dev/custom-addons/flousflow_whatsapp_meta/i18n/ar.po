@@ -146,6 +146,7 @@ msgid "Customer phone number is invalid."
 msgstr "رقم هاتف العميل غير صالح."
 
 #. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
 msgid "Embedded Signup Configuration ID"
 msgstr "معرّف إعداد التسجيل المضمّن"
 
@@ -158,6 +159,7 @@ msgid "FlousFlow WhatsApp Meta Cloud API service"
 msgstr "خدمة FlousFlow WhatsApp Meta Cloud API"
 
 #. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
 msgid "Graph API Version"
 msgstr "إصدار Graph API"
 
@@ -184,10 +186,12 @@ msgid "Meta Access Token is not configured."
 msgstr "رمز وصول Meta غير مضبوط."
 
 #. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
 msgid "Meta App ID"
 msgstr "معرّف تطبيق Meta"
 
 #. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
 msgid "Meta App Secret"
 msgstr "سر تطبيق Meta"
 
@@ -280,6 +284,7 @@ msgid "Open the WhatsApp number"
 msgstr "فتح رقم واتساب"
 
 #. module: flousflow_whatsapp_meta
+#: model:ir.model.fields,help:flousflow_whatsapp_meta.field_flousflow_whatsapp_number__meta_access_token
 msgid "Sensitive credential. Visible only to WhatsApp administrators. Do not share it."
 msgstr "بيانات اعتماد حساسة. ظاهرة لمسؤولي واتساب فقط. لا تشاركها."
 
@@ -312,10 +317,12 @@ msgid "This opens Meta's Embedded Signup dialog. Sign in with the Meta account t
 msgstr "يفتح هذا حوار التسجيل المضمّن من Meta. سجّل الدخول بحساب Meta الذي يملك حساب WhatsApp Business، واختر النشاط التجاري ورقم الهاتف، وسيربط Odoo بيانات اعتماد Meta برقم واتساب تلقائياً."
 
 #. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
 msgid "Webhook URL: /flousflow/whatsapp/meta/webhook"
 msgstr "رابط Webhook: /flousflow/whatsapp/meta/webhook"
 
 #. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
 msgid "Webhook Verify Token"
 msgstr "رمز التحقق من Webhook"
 
@@ -349,3 +356,63 @@ msgstr "تم الاتصال بنجاح."
 #: code:addons/flousflow_whatsapp_meta/static/src/js/embedded_signup.js:0
 msgid "Waiting for Meta…"
 msgstr "جارٍ انتظار Meta…"
+
+#. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
+msgid "Meta WhatsApp Cloud API"
+msgstr "ميتا واتساب كلاود API"
+
+#. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
+msgid "The Meta Developer App ID used by the WhatsApp integration."
+msgstr "معرّف تطبيق مطوّر Meta المستخدم في تكامل واتساب."
+
+#. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
+msgid "Keep this secret private. It is used to verify Meta webhook signatures."
+msgstr "احتفظ بهذا السرّ خاصاً. يُستخدم للتحقق من توقيعات Webhook الخاصة بـ Meta."
+
+#. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
+msgid "Create your own random string and enter the same value in Meta Webhooks configuration."
+msgstr "أنشئ سلسلة عشوائية خاصة بك وأدخل القيمة نفسها في إعدادات Webhooks في Meta."
+
+#. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
+msgid "Required for customer self-onboarding after Meta approves the app as a Tech Provider."
+msgstr "مطلوب لانضمام العملاء الذاتي بعد موافقة Meta على التطبيق كمزوّد تقني."
+
+#. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.res_config_settings_view_form_flousflow_meta
+msgid "Pinned Meta Graph API version. Current configured default is v26.0."
+msgstr "إصدار Graph API المثبّت من Meta. الإعداد الافتراضي الحالي هو v26.0."
+
+#. module: flousflow_whatsapp_meta
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp_meta.view_whatsapp_number_form_meta
+msgid "Clear the Meta credentials for this number?"
+msgstr "مسح بيانات اعتماد Meta لهذا الرقم؟"
+
+#. module: flousflow_whatsapp_meta
+#: model:ir.model.fields.selection,name:flousflow_whatsapp_meta.selection__flousflow_whatsapp_number__meta_connection_state__not_configured
+msgid "Not Configured"
+msgstr "غير مهيأ"
+
+#. module: flousflow_whatsapp_meta
+#: model:ir.model.fields.selection,name:flousflow_whatsapp_meta.selection__flousflow_whatsapp_number__meta_connection_state__connected
+msgid "Connected"
+msgstr "متصل"
+
+#. module: flousflow_whatsapp_meta
+#: model:ir.model.fields.selection,name:flousflow_whatsapp_meta.selection__flousflow_whatsapp_number__meta_connection_state__error
+msgid "Error"
+msgstr "خطأ"
+
+#. module: flousflow_whatsapp_meta
+#: model:ir.module.module,name:flousflow_whatsapp_meta
+msgid "FlousFlow WhatsApp - Meta Cloud API"
+msgstr "واتساب FlousFlow — ميتا كلاود API"
+
+#. module: flousflow_whatsapp_meta
+#: model:ir.module.module,summary:flousflow_whatsapp_meta
+msgid "Meta WhatsApp Cloud API connector for FlousFlow WhatsApp"
+msgstr "موصّل ميتا واتساب كلاود API لواتساب FlousFlow"

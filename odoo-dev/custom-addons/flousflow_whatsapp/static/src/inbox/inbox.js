@@ -169,6 +169,33 @@ export class WhatsappInbox extends Component {
         return _t("Search name, phone or message…");
     }
 
+    // Template attribute values are not extracted for translation, so
+    // these labels live in _t() methods (same pattern as
+    // searchPlaceholder above) instead of hardcoded template literals.
+    imageAlt() {
+        return _t("WhatsApp image");
+    }
+
+    refreshTitle() {
+        return _t("Refresh");
+    }
+
+    downloadTitle() {
+        return _t("Download");
+    }
+
+    attachTitle() {
+        return _t("Attach file");
+    }
+
+    recordTitle() {
+        return this.state.recording ? _t("Stop recording") : _t("Record voice message");
+    }
+
+    replyPlaceholder() {
+        return _t("Write a reply...");
+    }
+
     conversationLabel(conversation) {
         return formatConversationLabel(
             conversation?.partner_id?.[1],
@@ -200,8 +227,8 @@ export class WhatsappInbox extends Component {
     }
 
     receiptTitle(message) {
-        return { queued: "Queued", sending: "Sending", sent: "Sent", delivered: "Delivered",
-            read: "Read", failed: "Failed" }[message.state] || message.state;
+        return { queued: _t("Queued"), sending: _t("Sending"), sent: _t("Sent"),
+            delivered: _t("Delivered"), read: _t("Read"), failed: _t("Failed") }[message.state] || message.state;
     }
 
     get recordingTime() {

@@ -25,11 +25,6 @@ msgid "%(user)s is assigned to this conversation."
 msgstr "المستخدم %(user)s معيّن لهذه المحادثة."
 
 #. module: flousflow_whatsapp
-#: model:ir.actions.report,print_report_name:flousflow_whatsapp.action_report_flousflow_partner_statement
-msgid "'Statement-%s-%s' % (object.partner_id.display_name or 'Partner', object.date_to)"
-msgstr "'Statement-%s-%s' % (object.partner_id.display_name or 'Partner', object.date_to)"
-
-#. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
 msgid "(before"
 msgstr "(قبل"
@@ -68,7 +63,7 @@ msgstr "<strong>الحركات</strong>: الكل"
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
 msgid "<strong>Entries</strong>: Posted"
-msgstr "<strong>الحركات</strong>: المرحلة"
+msgstr "<strong>الحركات</strong>: المرحّلة"
 
 #. module: flousflow_whatsapp
 #: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.report_flousflow_partner_statement
@@ -354,6 +349,7 @@ msgstr "وقت إلغاء التعيين"
 #. module: flousflow_whatsapp
 #. odoo-javascript
 #: code:addons/flousflow_whatsapp/static/src/inbox/inbox.xml:0
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Attach file"
 msgstr "إرفاق ملف"
 
@@ -796,6 +792,7 @@ msgstr "مدين"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__state__delivered
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Delivered"
 msgstr "تم التوصيل"
 
@@ -837,6 +834,7 @@ msgstr "الاتجاه"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_number__state__disabled
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__disabled
 msgid "Disabled"
 msgstr "معطل"
 
@@ -887,11 +885,13 @@ msgstr "المستند"
 #. module: flousflow_whatsapp
 #. odoo-javascript
 #: code:addons/flousflow_whatsapp/static/src/inbox/inbox.xml:0
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Download"
 msgstr "تنزيل"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_number__state__draft
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -988,6 +988,7 @@ msgstr "رسالة خارجية"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__state__failed
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Failed"
 msgstr "فشل"
 
@@ -1752,6 +1753,7 @@ msgstr "بند كشف حساب الشريك"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_conversation__sla_state__paused
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__paused
 msgid "Paused"
 msgstr "متوقف مؤقتًا"
 
@@ -1772,6 +1774,7 @@ msgstr "بصمة المحتوى"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_transfer__state__pending
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__pending
 msgid "Pending"
 msgstr "قيد الانتظار"
 
@@ -1859,6 +1862,7 @@ msgstr "صورة رمز QR"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__state__queued
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Queued"
 msgstr "في صف الانتظار"
 
@@ -1882,8 +1886,9 @@ msgstr "التقييمات"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__state__read
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Read"
-msgstr "اقرأ"
+msgstr "مقروءة"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields,field_description:flousflow_whatsapp.field_flousflow_whatsapp_message__read_at
@@ -1951,6 +1956,7 @@ msgstr "المرجع"
 #. module: flousflow_whatsapp
 #. odoo-javascript
 #: code:addons/flousflow_whatsapp/static/src/inbox/inbox.xml:0
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Refresh"
 msgstr "تحديث"
 
@@ -2133,11 +2139,13 @@ msgstr "إرسال عبر واتساب"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__state__sending
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Sending"
 msgstr "جارِ الإرسال"
 
 #. module: flousflow_whatsapp
 #: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__state__sent
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Sent"
 msgstr "تم الإرسال"
 
@@ -2840,6 +2848,7 @@ msgstr "أقفال الكتابة"
 #. module: flousflow_whatsapp
 #. odoo-javascript
 #: code:addons/flousflow_whatsapp/static/src/inbox/inbox.xml:0
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Write a reply..."
 msgstr "اكتب ردًا..."
 
@@ -3198,6 +3207,7 @@ msgid "The attached PDF file could not be read."
 msgstr "تعذّرت قراءة ملف PDF المرفق."
 
 #. module: flousflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.res_config_settings_view_form_whatsapp
 msgid "The external connector calls Odoo; Odoo never calls the connector. Configure the Odoo address on the connector side (from Odoo's base URL)."
 msgstr "الموصّل الخارجي هو من يتصل بـ Odoo، وOdoo لا يتصل بالموصّل أبداً. اضبط عنوان Odoo من جهة الموصّل (من عنوان Odoo الأساسي)."
 
@@ -3240,3 +3250,116 @@ msgstr "واتساب: إسناد المحادثات المنتظرة"
 #. module: flousflow_whatsapp
 msgid "Search name, phone or message…"
 msgstr "ابحث بالاسم أو رقم الهاتف أو نص الرسالة…"
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "WhatsApp image"
+msgstr "صورة واتساب"
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Stop recording"
+msgstr "إيقاف التسجيل"
+
+#. module: flousflow_whatsapp
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
+msgid "Record voice message"
+msgstr "تسجيل رسالة صوتية"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_message__message_type__template
+msgid "Template"
+msgstr "قالب"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__category__utility
+msgid "Utility"
+msgstr "خدمية"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__category__marketing
+msgid "Marketing"
+msgstr "تسويقية"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__category__authentication
+msgid "Authentication"
+msgstr "مصادقة"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__approved
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__in_appeal
+msgid "In Appeal"
+msgstr "قيد الاستئناف"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__rejected
+msgid "Rejected"
+msgstr "مرفوضة"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__pending_deletion
+msgid "Pending Deletion"
+msgstr "بانتظار الحذف"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__deleted
+msgid "Deleted"
+msgstr "محذوفة"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__limit_exceeded
+msgid "Limit Exceeded"
+msgstr "تم تجاوز الحد"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__archived
+msgid "Archived"
+msgstr "مؤرشفة"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__status__unknown
+msgid "Unknown"
+msgstr "غير معروف"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__header_format__none
+msgid "No header"
+msgstr "بدون ترويسة"
+
+#. module: flousflow_whatsapp
+#: model:ir.model.fields.selection,name:flousflow_whatsapp.selection__flousflow_whatsapp_template__header_format__document
+msgid "PDF document"
+msgstr "مستند PDF"
+
+#. module: flousflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_pos_order_send_wizard_form
+msgid "Optional message accompanying the receipt..."
+msgstr "رسالة اختيارية ترافق الإيصال..."
+
+#. module: flousflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_template_form
+msgid "Write the message body. Use {{1}}, {{2}}, etc. for variables."
+msgstr "اكتب نص الرسالة. استخدم {{1}} و{{2}} وما إلى ذلك للمتغيرات."
+
+#. module: flousflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:flousflow_whatsapp.view_whatsapp_template_form
+msgid "One sample value per line, matching {{1}}, {{2}}, etc."
+msgstr "قيمة نموذجية واحدة في كل سطر، مطابقة لـ {{1}} و{{2}} وما إلى ذلك."
+
+#. module: flousflow_whatsapp
+#: model:ir.module.module,name:flousflow_whatsapp
+msgid "Flous Flow WhatsApp"
+msgstr "واتساب FlousFlow"
+
+#. module: flousflow_whatsapp
+#: model:ir.module.module,summary:flousflow_whatsapp
+msgid "Presence-aware shared WhatsApp inbox with CRM, Sales and Accounting bridges"
+msgstr "صندوق واتساب مشترك يراعي حالة الحضور، مع ربط بإدارة العملاء والمبيعات والمحاسبة"

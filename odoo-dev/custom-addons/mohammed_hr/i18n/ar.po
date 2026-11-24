@@ -925,3 +925,13 @@ msgstr "يوجد كشوف منشأة لهذا المسير بالفعل."
 #. module: mohammed_hr
 msgid "يوم /"
 msgstr "يوم /"
+
+#. module: mohammed_hr
+#: model:ir.module.module,name:mohammed_hr
+msgid "Mohammed HR - Employee & Payroll Management"
+msgstr "الموارد البشرية Mohammed — إدارة الموظفين والرواتب"
+
+#. module: mohammed_hr
+#: model:ir.module.module,summary:mohammed_hr
+msgid "Employee management, payroll, advances, rewards, penalties, attendance, time off, evaluations, dashboard and reports"
+msgstr "إدارة الموظفين والرواتب والسلف والمكافآت والجزاءات والحضور والإجازات والتقييمات ولوحة البيانات والتقارير"

@@ -12,6 +12,7 @@ msgid "Minimalism"
 msgstr "البساطة"
 
 #. module: minimalism_theme
+#: model:ir.module.module,name:minimalism_theme
 # NOTE: Odoo matches this module-metadata string by msgid on
 # install/upgrade; the #: reference is intentionally omitted because
 # no exported .po in this repo contains a module-name entry to copy
@@ -72,3 +73,8 @@ msgstr "تُحفظ التغييرات لحسابك وقاعدة بياناتك �
 #. module: minimalism_theme
 msgid "Browser storage is unavailable. Changes last until this page is reloaded."
 msgstr "تخزين المتصفح غير متاح. تسري التغييرات حتى إعادة تحميل هذه الصفحة."
+
+#. module: minimalism_theme
+#: model:ir.module.module,summary:minimalism_theme
+msgid "Odoo 19 Community backend theme with dark mode and an teal and plum Enterprise-inspired night palette"
+msgstr "ثيم الواجهة الخلفية لـ Odoo 19 Community مع الوضع الداكن ولوحة ليلية مستوحاة من المؤسسات بالفيروزي والعنابي"

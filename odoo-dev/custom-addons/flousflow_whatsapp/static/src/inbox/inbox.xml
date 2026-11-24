@@ -6,7 +6,7 @@
                 <div class="p-3 border-bottom">
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <div><h3 class="mb-0">WhatsApp</h3><small class="text-muted">Shared team inbox</small></div>
-                        <button class="btn btn-light btn-sm" t-on-click="loadConversations" title="Refresh"><i class="fa fa-refresh"/></button>
+                        <button class="btn btn-light btn-sm" t-on-click="loadConversations" t-att-title="refreshTitle()"><i class="fa fa-refresh"/></button>
                     </div>
                     <div class="btn-group btn-group-sm w-100">
                         <button t-att-class="'btn ' + (state.filter === 'all' ? 'btn-primary' : 'btn-outline-secondary')" t-on-click="() => state.filter = 'all'">All</button>
@@ -102,7 +102,7 @@
                             <a t-if="message.message_type === 'image' and message.attachment_id"
                                class="o_ff_wa_image_link d-block" t-att-href="attachmentUrl(message)" target="_blank">
                                 <img class="o_ff_wa_image" t-att-src="attachmentUrl(message)"
-                                     t-att-alt="message.attachment_name || 'WhatsApp image'"/>
+                                     t-att-alt="message.attachment_name || imageAlt()"/>
                             </a>
                             <div t-if="message.message_type === 'document' and message.attachment_id"
                                  class="o_ff_wa_document d-flex align-items-center gap-2 p-2">
@@ -112,7 +112,7 @@
                                        t-att-href="attachmentUrl(message)" t-esc="message.attachment_name || 'Document'"/>
                                     <small class="opacity-75" t-esc="formatFileSize(message.attachment_size)"/>
                                 </div>
-                                <a class="btn btn-sm btn-light" t-att-href="attachmentDownloadUrl(message)" title="Download">
+                                <a class="btn btn-sm btn-light" t-att-href="attachmentDownloadUrl(message)" t-att-title="downloadTitle()">
                                     <i class="fa fa-download"/>
                                 </a>
                             </div>
@@ -149,14 +149,14 @@
                     <div class="d-flex gap-2 align-items-end">
                         <input t-ref="fileInput" type="file" class="d-none" t-on-change="onFileChange"
                                accept="image/jpeg,image/png,application/pdf,.doc,.docx,.xls,.xlsx,audio/ogg,audio/mpeg,audio/mp4"/>
-                        <button class="btn btn-light" t-on-click="() => fileInput.el.click()" t-att-disabled="!state.lock.owned_by_me or state.recording" title="Attach file"><i class="fa fa-paperclip"/></button>
+                        <button class="btn btn-light" t-on-click="() => fileInput.el.click()" t-att-disabled="!state.lock.owned_by_me or state.recording" t-att-title="attachTitle()"><i class="fa fa-paperclip"/></button>
                         <button t-att-class="'o_ff_wa_record_button btn ' + (state.recording ? 'btn-danger' : 'btn-light')"
                                 t-on-click="toggleRecording"
                                 t-att-disabled="!state.lock.owned_by_me or state.sending or (state.attachment and !state.recording)"
-                                t-att-title="state.recording ? 'Stop recording' : 'Record voice message'">
+                                t-att-title="recordTitle()">
                             <i t-att-class="state.recording ? 'fa fa-stop' : 'fa fa-microphone'"/>
                         </button>
-                        <textarea class="form-control" rows="2" placeholder="Write a reply..." t-model="state.draft" t-att-disabled="!state.lock.owned_by_me or state.recording"/>
+                        <textarea class="form-control" rows="2" t-att-placeholder="replyPlaceholder()" t-model="state.draft" t-att-disabled="!state.lock.owned_by_me or state.recording"/>
                         <button class="btn btn-primary px-4" t-on-click="sendMessage" t-att-disabled="!canSend"><i t-att-class="state.sending ? 'fa fa-spinner fa-spin' : 'fa fa-paper-plane'"/></button>
                     </div>
                 </footer>

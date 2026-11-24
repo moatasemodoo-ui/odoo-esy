@@ -317,3 +317,8 @@ msgstr "Products can only be loaded in draft state."
 #. module: warehouse_physical_count
 msgid "يوجد صنف مكرر في كشف الجرد."
 msgstr "There is a duplicate item in the count."
+
+#. module: warehouse_physical_count
+#: model_terms:ir.ui.view,arch_db:warehouse_physical_count.view_warehouse_physical_count_form
+msgid "اكتب بيان الجرد أو ملاحظاته هنا..."
+msgstr "Write the count statement or its notes here..."
