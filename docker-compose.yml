@@ -43,8 +43,13 @@ services:
       PORT: "5432"
       USER: ${POSTGRES_USER}
       PASSWORD: ${POSTGRES_PASSWORD}
-      # Odoo reads /etc/odoo/odoo.conf (mounted below); env vars here are
-      # the fallback the official image uses when no config file is given.
+      ODOO_ADMIN_PASSWD: ${ODOO_ADMIN_PASSWD}
+      # Master password for /web/database/manager. Odoo 19 reads ODOO_<OPTION>
+      # env vars and env beats the config file, so this supplies admin_passwd
+      # (odoo.conf must NOT contain an admin_passwd line — Odoo does not
+      # expand ${VAR} there). The db_* values above are also the PRIMARY
+      # source: the official image entrypoint passes them to Odoo whenever
+      # odoo.conf has no db_host/db_port/db_user/db_password lines.
     volumes:
       - ./odoo.conf:/etc/odoo/odoo.conf:ro
       - ./odoo-dev/custom-addons:/mnt/extra-addons:ro
