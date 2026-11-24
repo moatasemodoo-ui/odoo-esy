@@ -36,6 +36,19 @@ function applyDirection() {
     // attribute exists.
     document.documentElement.setAttribute("dir", direction);
     document.documentElement.style.direction = direction;
+    // Belt and braces (Round 7, root cause found in Odoo 19 core):
+    // core sets `.o_web_client { direction: ltr; }` (webclient.scss)
+    // on the very element that carries the app, and a plain stylesheet
+    // rule beats the inherited dir=rtl from <html> — live-verified
+    // 2026-11-24: document.dir read 'rtl' while the computed body
+    // direction was 'ltr'. direction.scss counters core with
+    // html[dir="rtl"] .o_web_client { direction: rtl !important; },
+    // but if that stylesheet is ever missing from the served CSS the
+    // layout stays LTR. So enforce the direction here as well, as an
+    // inline !important declaration, which beats every stylesheet
+    // rule including core's. Children (navbar, action manager,
+    // inbox) inherit it — none of them sets its own direction.
+    document.documentElement.style.setProperty("direction", direction, "important");
 
     // Also set lang from the user's language (e.g. "ar-001"). Two
     // consumers need it: Minimalism's own RTL layer keys off
@@ -49,6 +62,9 @@ function applyDirection() {
     const applyToBody = () => {
         document.body.setAttribute("dir", direction);
         document.body.style.direction = direction;
+        // Same inline !important enforcement as on <html> (see above):
+        // the body carries .o_web_client, which core forces to ltr.
+        document.body.style.setProperty("direction", direction, "important");
         // Compatibility mechanism: the o_rtl class that direction.scss
         // used to depend on. Nothing in this repo added it — that was
         // the dead mechanism — so this service adds/removes it, keeping
