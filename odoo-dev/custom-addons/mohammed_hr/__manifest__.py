@@ -5,6 +5,7 @@
     "summary": "Employee management, payroll, advances, rewards, penalties, attendance, time off, evaluations, dashboard and reports",
     "author": "Mohammed HR",
     "license": "LGPL-3",
+    "icon": "mohammed_hr/static/description/icon.png",
     "depends": ["hr", "hr_attendance", "hr_holidays", "account", "mail", "web"],
     "data": [
         "security/mohammed_hr_groups.xml",

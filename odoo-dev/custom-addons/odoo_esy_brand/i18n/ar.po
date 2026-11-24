@@ -25,3 +25,8 @@ msgstr "إدارة أعمال عربية أولاً للشركات الصغير�
 #. module: odoo_esy_brand
 msgid "Odoo.Esy"
 msgstr "Odoo.Esy"
+
+#. module: odoo_esy_brand
+#: model_terms:ir.ui.view,arch_db:odoo_esy_brand.view_minimalism_settings_brand
+msgid "Each user switches day or night mode with the sun/moon button in the top bar."
+msgstr "يبدّل كل مستخدم بين الوضع النهاري والليلي بزر الشمس/القمر في الشريط العلوي."

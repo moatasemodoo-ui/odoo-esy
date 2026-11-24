@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Round 7 part 11 (2026-11-24) — hide the dead Minimalism accent
+         preset (theme audit T-05). odoo_esy_brand forces the min-accent
+         variable with !important (see the brand CSS header), so the preset
+         chosen in Settings -> Minimalism has no visible effect while
+         the brand layer is installed. Showing eight colours that do
+         nothing is confusing, so the whole "Appearance for all users"
+         block is removed from the Settings page. The "Personal
+         appearance" note is kept but reworded: it used to say the
+         preset works in both modes, which is no longer true.
+         The theme itself is NOT modified: this is a view inheritance
+         from odoo_esy_brand, which depends on minimalism_theme. -->
+    <record id="view_minimalism_settings_brand" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.minimalism.brand</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="minimalism_theme.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='min_appearance']" position="replace"/>
+            <xpath expr="//block[@name='min_personal_appearance']/div" position="replace">
+                <div class="px-4 pb-3 text-muted">Each user switches day or night mode with the sun/moon button in the top bar.</div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

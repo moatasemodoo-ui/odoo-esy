@@ -74,6 +74,19 @@
         --min-border: #dee7e2;
         --min-line: #dee7e2;
 
+        /* Round 7 part 11 (theme audit T-02): nobody redefined
+           Bootstrap's primary, so any surface using text-primary /
+           bg-primary-subtle rendered Odoo's default purple #714b67
+           (live proof: the purple HR "Employees" KPI tile). Define
+           it as brand emerald here, so core and custom surfaces
+           using Bootstrap primary utilities inherit the identity
+           instead of the default purple. Buttons are unaffected:
+           Minimalism's theme.css already owns .btn-primary. */
+        --bs-primary: #0e7c66;
+        --bs-primary-rgb: 14, 124, 102;
+        --bs-link-color: #0b6b58;
+        --bs-link-hover-color: #0a5f4f;
+
         /* Arabic-first system font stack — no download, no CDN. */
         font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic",
             "Noto Naskh Arabic", Arial, sans-serif;
@@ -87,6 +100,13 @@
         --min-accent-soft: #123b32 !important;
         --min-link: #2fbf8f !important;
         --min-ring: #2fbf8f !important;
+        /* Round 7 part 11 (theme audit T-02, dark side): same Bootstrap
+           primary redefinition, bright emerald so primary utilities
+           stay readable on dark surfaces. */
+        --bs-primary: #2fbf8f;
+        --bs-primary-rgb: 47, 191, 143;
+        --bs-link-color: #2fbf8f;
+        --bs-link-hover-color: #2fbf8f;
     }
 
     /* Arabic text prefers a Kufi/Naskh-capable face when present. */
@@ -118,8 +138,9 @@
 
     /* Round 7 — navy top bar (light mode only; dark mode keeps
        Minimalism's own dark navbar from dark_components.scss, and the
-       transparent navbar over the open app grid is untouched because
-       direction.scss hides it with !important, which still wins).
+       navbar over the open app grid is navy too since part 9
+       (direction.scss sets it; it used to be transparent, which made
+       the white systray invisible on the white page behind it).
        Navy + white text matches the app-grid gradient, so the product
        reads as one identity from the top bar down. */
     .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_main_navbar {
@@ -184,6 +205,16 @@
         color: #ffffff !important;
         opacity: 1 !important;
     }
+    /* Round 7 part 11 (theme audit T-12): the gold navbar border and
+       the gold active section existed only in light mode, so the gold
+       brand marker vanished in dark mode. Mirror both here. */
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar {
+        border-bottom: 2px solid #e9a426;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_nav_entry.active,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_main_navbar .o_menu_sections .active {
+        color: #e9a426;
+    }
     /* Round 7 part 8: dark icons on dark surfaces. Module icons are
        drawn for light backgrounds; on the dark app grid / dark
        Settings menu / dark burger menu a dark glyph vanishes. Give
@@ -227,6 +258,23 @@
         opacity: 1 !important;
     }
     .o_web_client.o_min_theme[data-min-mode="dark"] .o_searchview .o_searchview_icon {
+        color: #2fbf8f !important;
+        opacity: 1 !important;
+    }
+    /* Round 7 part 11: the Settings search box. The core Settings
+       search component could not be verified from source (both the
+       raw and the web fetch of settings_page.xml in Odoo 19 returned
+       404 — the file has moved in 19.0), so this rule does not assume
+       its wrapper class: any search glyph inside any control panel
+       gets the brand emerald. Its SIDE follows the control panel's
+       direction, fixed by D-01 in direction.scss. If the icon is
+       still on the left after the upgrade, the live check is the
+       element's class in DevTools. */
+    .o_web_client.o_min_theme .o_control_panel .oi-search {
+        color: #0e7c66 !important;
+        opacity: 1 !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_control_panel .oi-search {
         color: #2fbf8f !important;
         opacity: 1 !important;
     }

@@ -42,10 +42,19 @@
  */
 
 /*!rtl:begin:ignore*/
-/* Main containers mirror when the document direction is RTL. */
+/* Main containers mirror when the document direction is RTL.
+ * Round 7 part 11 (2026-11-24) — RTL audit D-01: the control panel
+ * was the one container NOT covered here. Minimalism theme.css:8 sets
+ * direction rtl on .o_control_panel (among others), but rtlcss flips
+ * that rule to ltr in the served RTL bundle — so the breadcrumb,
+ * buttons, pager and search bar stayed on their LTR sides on EVERY
+ * screen, including the Settings top bar in the user's screenshot
+ * (title + Save/Discard on the left, search icon on the left).
+ * Adding it here flips the whole control panel, search bar included. */
 html[dir="rtl"] .o_web_client,
 html[dir="rtl"] .o_web_client .o_action_manager,
 html[dir="rtl"] .o_web_client .o_content,
+html[dir="rtl"] .o_web_client .o_control_panel,
 html[dir="rtl"] .o_web_client .o_form_view,
 html[dir="rtl"] .o_web_client .o_list_view,
 html[dir="rtl"] .o_web_client .o_list_table,

@@ -48,6 +48,7 @@ Minimalism (see logs/phase6-7.md).
     "depends": ["web", "minimalism_theme"],
     "data": [
         "views/web_layout.xml",
+        "views/minimalism_settings.xml",
     ],
     "assets": {
         "web.assets_backend": [

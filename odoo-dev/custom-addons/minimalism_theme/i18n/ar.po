@@ -1,0 +1,74 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* minimalism_theme
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-11-24 17:00+0000\nPO-Revision-Date: 2026-11-24 17:00+0000\nLast-Translator: \nLanguage-Team: Arabic\nLanguage: ar_001\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: \nPlural-Forms: \n"
+
+#. module: minimalism_theme
+#: model:ir.ui.menu,name:minimalism_theme.menu_min_theme_settings
+#: model_terms:ir.ui.view,arch_db:minimalism_theme.res_config_settings_view_form
+msgid "Minimalism"
+msgstr "البساطة"
+
+#. module: minimalism_theme
+# NOTE: Odoo matches this module-metadata string by msgid on
+# install/upgrade; the #: reference is intentionally omitted because
+# no exported .po in this repo contains a module-name entry to copy
+# the reference format from — same pattern as odoo_esy_brand's ar.po.
+msgid "Minimalism Backend Theme"
+msgstr "سمة البساطة للواجهة الخلفية"
+
+#. module: minimalism_theme
+#: model:ir.actions.act_window,name:minimalism_theme.action_min_theme_settings
+msgid "Minimalism Settings"
+msgstr "إعدادات البساطة"
+
+#. module: minimalism_theme
+#: model_terms:ir.ui.view,arch_db:minimalism_theme.res_config_settings_view_form
+msgid "Personal appearance"
+msgstr "المظهر الشخصي"
+
+#. module: minimalism_theme
+msgid "Minimalism · Odoo 19"
+msgstr "البساطة · Odoo 19"
+
+#. module: minimalism_theme
+msgid "A little less. A lot clearer."
+msgstr "أقل قليلاً. أوضح بكثير."
+
+#. module: minimalism_theme
+msgid "Use Minimalism theme"
+msgstr "استخدام سمة البساطة"
+
+#. module: minimalism_theme
+msgid "Use the sun or moon button in the top bar to switch between day and night mode for yourself."
+msgstr "استخدم زر الشمس أو القمر في الشريط العلوي للتبديل بين الوضع النهاري والليلي بنفسك."
+
+#. module: minimalism_theme
+msgid "Theme colors are managed by your administrator in Settings → Minimalism."
+msgstr "يدير المسؤول ألوان السمة من الإعدادات ← البساطة."
+
+#. module: minimalism_theme
+msgid "Table spacing"
+msgstr "تباعد الجدول"
+
+#. module: minimalism_theme
+msgid "Comfortable"
+msgstr "مريح"
+
+#. module: minimalism_theme
+msgid "Compact"
+msgstr "مدمج"
+
+#. module: minimalism_theme
+msgid "Loading appearance… Your open work will be kept."
+msgstr "جارٍ تحميل المظهر… سيبقى عملك المفتوح."
+
+#. module: minimalism_theme
+msgid "Changes are saved for your user and database in this browser."
+msgstr "تُحفظ التغييرات لحسابك وقاعدة بياناتك في هذا المتصفح."
+
+#. module: minimalism_theme
+msgid "Browser storage is unavailable. Changes last until this page is reloaded."
+msgstr "تخزين المتصفح غير متاح. تسري التغييرات حتى إعادة تحميل هذه الصفحة."
