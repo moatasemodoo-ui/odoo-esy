@@ -67,10 +67,18 @@
     /* ================= 1. Inventory Overview (core stock) ================ */
     /* Record width: 4 cards across on a wide screen instead of 3 + 1.
        Higher specificity than core's .o_stock_kanban .o_kanban_renderer
-       (stock_overview.scss) so this wins regardless of bundle order.
-       The renderer wraps (flex), so narrower screens still reflow. */
-    .o_web_client .o_stock_kanban .o_kanban_renderer {
-        --KanbanRecord-width: 440px;
+       (stock_overview.scss, 480px) so this wins regardless of bundle
+       order. The width is viewport-relative (vw), not a fixed px value:
+       a fixed 440px still gives 3 columns on a scaled display — e.g.
+       a 1860px-wide window at 125% Windows scaling is ~1488 CSS px,
+       and 1488/448 = 3.3 tracks — while 23vw keeps 4 columns at any
+       wide viewport (1488px -> 342px, 1860px -> 428px, both 4 tracks).
+       Scoped to >= 1200px so small screens keep core's responsive
+       behaviour instead of squeezing 4 narrow cards. */
+    @media (min-width: 1200px) {
+        .o_web_client .o_stock_kanban .o_kanban_renderer {
+            --KanbanRecord-width: 23vw;
+        }
     }
 
     /* Card surface: a defined border + shadow in both modes, so the
