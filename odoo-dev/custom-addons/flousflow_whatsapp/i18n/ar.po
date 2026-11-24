@@ -3236,3 +3236,7 @@ msgstr "قوالب واتساب"
 #. module: flousflow_whatsapp
 msgid "WhatsApp: Assign Queued Conversations"
 msgstr "واتساب: إسناد المحادثات المنتظرة"
+
+#. module: flousflow_whatsapp
+msgid "Search name, phone or message…"
+msgstr "ابحث بالاسم أو رقم الهاتف أو نص الرسالة…"

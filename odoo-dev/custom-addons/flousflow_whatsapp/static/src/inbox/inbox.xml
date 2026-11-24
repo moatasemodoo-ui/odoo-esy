@@ -14,7 +14,7 @@
                         <button t-att-class="'btn ' + (state.filter === 'breached' ? 'btn-primary' : 'btn-outline-secondary')" t-on-click="() => state.filter = 'breached'">SLA</button>
                     </div>
                     <div class="mt-2">
-                        <input type="search" class="form-control form-control-sm" placeholder="Search name, phone or message…" t-att-value="state.searchQuery" t-on-input="onSearchInput"/>
+                        <input type="search" class="form-control form-control-sm" t-att-placeholder="searchPlaceholder()" t-att-value="state.searchQuery" t-on-input="onSearchInput"/>
                     </div>
                 </div>
                 <div class="o_ff_wa_conversation_list flex-grow-1 overflow-auto">

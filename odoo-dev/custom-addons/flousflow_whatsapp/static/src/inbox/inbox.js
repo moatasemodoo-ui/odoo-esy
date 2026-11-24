@@ -161,6 +161,14 @@ export class WhatsappInbox extends Component {
         return "";
     }
 
+    // Search placeholder via _t() (not a literal in the template):
+    // OWL template attribute values are not extracted for translation,
+    // so a hardcoded placeholder would stay in English (live symptom:
+    // "Search name, phone or message…" in an otherwise Arabic inbox).
+    searchPlaceholder() {
+        return _t("Search name, phone or message…");
+    }
+
     conversationLabel(conversation) {
         return formatConversationLabel(
             conversation?.partner_id?.[1],

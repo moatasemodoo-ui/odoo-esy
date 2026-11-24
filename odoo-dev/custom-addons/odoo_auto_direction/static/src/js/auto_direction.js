@@ -8,26 +8,27 @@ import { localization } from "@web/core/l10n/localization";
 // own RTL language list; Arabic is the product's first language.
 const RTL_LANG_RE = /^(ar|fa|ur|he|ps|sd)(_|-|$)/;
 
-function applyDirection() {
+function computeDirection() {
     // 1. Authoritative direction: res.lang, loaded by core's localization
     //    service (localization.direction is "ltr" | "rtl" and comes from
     //    the server's lang_parameters for the user's language).
     // 2. Fallback: the user's language code (user.lang is synchronous,
     //    from the embedded session info) matched against RTL_LANG_RE.
-    let direction = null;
     try {
         if (localization.direction === "rtl" || localization.direction === "ltr") {
-            direction = localization.direction;
+            return localization.direction;
         }
     } catch {
         // localization not ready yet — fall through to the lang code.
         // (Accessing localization.direction before it is loaded throws;
         // the dependencies below normally make this unreachable.)
     }
-    if (!direction) {
-        const lang = (user.lang || "").toLowerCase();
-        direction = RTL_LANG_RE.test(lang) ? "rtl" : "ltr";
-    }
+    const lang = (user.lang || "").toLowerCase();
+    return RTL_LANG_RE.test(lang) ? "rtl" : "ltr";
+}
+
+function applyDirection() {
+    const direction = computeDirection();
     const isRTL = direction === "rtl";
 
     // Primary mechanism: the dir attribute. direction.scss keys off
@@ -66,6 +67,31 @@ function applyDirection() {
     console.log("Odoo Auto Direction:", user.lang, direction);
 }
 
+function observeDirection() {
+    // Self-healing (Round 7, live-verified symptom: Arabic text rendered
+    // inside an LTR layout — navbar, form labels, tabs, chatter all on
+    // LTR sides — even though user.lang is Arabic and this service had
+    // already applied rtl once at start, so a single application is not
+    // enough: anything that touches document.dir or lang after this
+    // service starts silently breaks RTL). Watch the two attributes on
+    // <html>; if anything changes them to the wrong value, re-apply.
+    // No loop risk: applyDirection writes the expected value, and the
+    // observer only reacts when the current value differs from it.
+    if (typeof MutationObserver === "undefined") {
+        return;
+    }
+    const observer = new MutationObserver(() => {
+        const current = document.documentElement.getAttribute("dir");
+        if (current !== computeDirection()) {
+            applyDirection();
+        }
+    });
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["dir", "lang"],
+    });
+}
+
 registry.category("services").add("odoo_auto_direction", {
     // Start after core's localization service: it is the one that loads
     // res.lang (including direction) from the server, so depending on it
@@ -76,16 +102,12 @@ registry.category("services").add("odoo_auto_direction", {
     dependencies: ["localization"],
     start(env) {
         applyDirection();
-        // Safety net (Round 7, live-verified symptom: Arabic text rendered
-        // inside an LTR layout — navbar, form labels, tabs, chatter all
-        // on LTR sides — even though user.lang is Arabic, so a single
-        // application at service start is not enough: anything that
-        // touches document.dir or lang after this service starts
-        // silently breaks RTL. Re-apply once the web client is mounted;
-        // by then the session and core services have settled.
-        // user.lang is read fresh on every call (it is a getter over the
-        // synchronously embedded session info), so a later re-application
-        // can only confirm the same direction.
+        observeDirection();
+        // Re-apply once the web client is mounted; by then the session
+        // and core services have settled. user.lang is read fresh on
+        // every call (it is a getter over the synchronously embedded
+        // session info), so a later re-application can only confirm the
+        // same direction.
         // Diagnose live in the browser console: this service logs
         // "Odoo Auto Direction: <lang> <direction>" on every run.
         env.bus.addEventListener("WEB_CLIENT_READY", applyDirection);
