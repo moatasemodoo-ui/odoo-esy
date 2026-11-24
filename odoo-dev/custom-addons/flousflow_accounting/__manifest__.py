@@ -89,6 +89,7 @@ All features are original Community code and depend on ``account`` and ``mail``.
         'security/ir.model.access.csv',
         'data/followup_mail_template.xml',
         'data/sequence.xml',
+        'data/picking_type_xmlids.xml',
         'data/recurring_cron.xml',
         'data/followup_cron.xml',
         'data/financial_report_data.xml',

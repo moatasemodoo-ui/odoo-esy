@@ -1,0 +1,266 @@
+/* SPDX-License-Identifier: LGPL-3.0-or-later
+ * Odoo.Esy Brand — dashboard styling (Round 7 part 15, 2026-11-24).
+ *
+ * Why this file exists (user complaint, 2026-11-24, screenshots
+ * dark + light): the Inventory Overview cards were huge with mostly
+ * empty space, the bar charts a small strip at the bottom with white
+ * (dark mode) / pale-grey (light mode) bars, the "Open" buttons plain,
+ * and 3 cards in row 1 with 1 card alone in row 2. The same visual
+ * language is applied here to every dashboard the product has:
+ * Inventory (core stock kanban), Accounting (flousflow_accounting
+ * form), HR (mohammed_hr action) and the shared core app dashboards
+ * (Sales / CRM / Purchase / journals) through the generic
+ * kanban-dashboard treatment.
+ *
+ * Where the empty space came from (verified against Odoo 19 core):
+ * - The links column (.stock-overview-links) has a FIXED height of
+ *   5.5rem in core (addons/stock/.../stock_overview.scss), but its
+ *   Waiting / Late / Back Orders / Operations rows only render when
+ *   their count is > 0. In the trial database every count is 0, so
+ *   the column is an empty 88px-tall box next to a small button.
+ * - The graph field carries class mt-auto but its parent is a plain
+ *   block div, so the chart sat at its natural (short) height and the
+ *   card's remaining height showed as a dead gap. This file makes the
+ *   card a flex column and lets the chart grow to fill the card, so
+ *   the chart — not the gap — is the visual focus.
+ * - Core fixes the stock record width to 480px
+ *   (.o_stock_kanban .o_kanban_renderer { --KanbanRecord-width:
+ *   480px }), so only 3 cards fit in a 1860px row and the 4th wraps
+ *   alone. 440px fits 4 across at that width (flex-wrap still wraps
+ *   gracefully on narrower screens).
+ *
+ * Bar colours (the washed-out bars): the bars are a Chart.js CANVAS,
+ * so no CSS can recolour them. Their colour comes from
+ * PickingTypeDashboardGraphField.getBarChartConfig() in Odoo core
+ * (addons/stock/.../picking_type_dashboard_graph_field.js): a point
+ * whose type is not past/present/future gets the "sample" fallback
+ * #ebebeb (light) / #3C3E4B (dark) — and the trial database is in
+ * that sample state (no dated operations yet), so every bar was
+ * #ebebeb. Pixel-verified from the user's screenshots: the bars are
+ * exactly #ebebeb in BOTH modes. In dark mode the widget still used
+ * the LIGHT fallback because it reads Odoo's `color_scheme` cookie,
+ * which Minimalism's sun/moon toggle does not set (Minimalism uses
+ * data-min-mode on .o_web_client instead). The recolour therefore
+ * lives in odoo_esy_brand/static/src/js/dashboard_graph.js, which
+ * patches only the bar colours (brand palette, dark mode read from
+ * data-min-mode) and keeps every other core behaviour (click a bar
+ * to open the operations, tooltips, scales). This CSS file only lays
+ * the cards out and makes the chart the visual focus.
+ *
+ * RTL: this file deliberately contains NO direction, text-align,
+ * left/right, margin-left/right or padding-left/right declaration.
+ * Layout is flexbox / Bootstrap grid, which follow the document
+ * direction on their own, and spacing uses logical properties
+ * (margin-inline / padding-inline) where a side is named at all.
+ * So there is nothing for Odoo's rtlcss pass to flip, and the file
+ * reads identically in the LTR and RTL bundles.
+ *
+ * Tokens come from odoo_esy_brand.css (--esy-*), defined on the same
+ * .o_web_client.o_min_theme element; this file only reads them.
+ * Dark mode is Minimalism's [data-min-mode="dark"] (the same hook
+ * the rest of the brand layer uses), never Odoo's color_scheme cookie.
+ * No Odoo core file and no Minimalism file is touched: every rule
+ * below is scoped to the brand's own dashboard hooks.
+ */
+@media screen {
+
+    /* ================= 1. Inventory Overview (core stock) ================ */
+    /* Record width: 4 cards across on a wide screen instead of 3 + 1.
+       Higher specificity than core's .o_stock_kanban .o_kanban_renderer
+       (stock_overview.scss) so this wins regardless of bundle order.
+       The renderer wraps (flex), so narrower screens still reflow. */
+    .o_web_client .o_stock_kanban .o_kanban_renderer {
+        --KanbanRecord-width: 440px;
+    }
+
+    /* Card surface: a defined border + shadow in both modes, so the
+       card reads as a card instead of floating on the page background.
+       Core already sets the card background (adapts to dark mode);
+       only the edge and the depth are added here. */
+    .o_web_client .o_stock_kanban .o_kanban_record {
+        border-color: var(--esy-border);
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(22, 36, 46, .06),
+            0 4px 12px rgba(22, 36, 46, .05);
+    }
+
+    /* Card body as a flex column that fills the record, so the chart
+       (mt-auto in the template) can grow to fill the card instead of
+       leaving a dead gap under the button row. The [name] hook is the
+       template's root div; the > main > div fallback covers it if the
+       name attribute is ever stripped by a future core change. */
+    .o_web_client .o_stock_kanban .o_kanban_record [name="stock_picking"],
+    .o_web_client .o_stock_kanban .o_kanban_record > main > div {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    /* Title: brand ink, kept at the template's fs-4 size (1.5rem, already
+       prominent) — the change is colour + weight, not size. The colour
+       is set on the link and inherits into the name field inside it. */
+    .o_web_client .o_stock_kanban .o_kanban_record [name="stock_picking"] > a,
+    .o_web_client .o_stock_kanban .o_kanban_record > main > div > a {
+        color: var(--esy-ink);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    /* Links column: core fixes it to 5.5rem even when it is empty (all
+       counts 0 in the trial database), which was an 88px dead band.
+       Let it collapse to its content (0 when empty) with a small
+       minimum so cards stay aligned once links appear. */
+    .o_web_client .o_stock_kanban .stock-overview-links {
+        height: auto;
+        min-height: 0;
+    }
+
+    /* "Open" button: keep Minimalism's emerald .btn-primary, but make
+       it bolder and a touch larger so it reads as the card's action. */
+    .o_web_client .o_stock_kanban .o_kanban_record [name="stock_picking"] .btn-primary,
+    .o_web_client .o_stock_kanban .o_kanban_record > main > div .btn-primary {
+        font-weight: 700;
+        padding: .5rem 1.1rem;
+    }
+
+    /* Chart: grow to fill the card (the visual focus), never a thin
+       strip at the bottom, never taller than the card. Chart.js is
+       responsive with maintainAspectRatio:false, so the canvas follows
+       this container. The field class comes from the field name
+       (kanban_dashboard_graph); the picking-type class is listed as
+       well in case a future core change names the field by widget. */
+    .o_web_client .o_stock_kanban .o_field_kanban_dashboard_graph,
+    .o_web_client .o_stock_kanban .o_field_picking_type_dashboard_graph {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 190px;
+        max-height: 300px;
+        margin-top: auto;
+    }
+    .o_web_client .o_stock_kanban .o_dashboard_graph {
+        flex: 1 1 auto;
+        height: 100%;
+        min-height: 0;
+    }
+
+    /* ============ 2. Shared core app dashboards (kanban) ================ */
+    /* Sales / CRM / Purchase / journals all render as a kanban with
+       class o_kanban_dashboard (stock has its own class above, so it
+       is not double-styled). Only the shared surface is touched here:
+       card definition + a chart that is allowed to breathe. No layout
+       or per-app rules — each app keeps its own structure. */
+    .o_web_client .o_kanban_dashboard .o_kanban_record {
+        border-color: var(--esy-border);
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(22, 36, 46, .06),
+            0 4px 12px rgba(22, 36, 46, .05);
+    }
+    .o_web_client .o_kanban_dashboard .o_field_dashboard_graph {
+        min-height: 120px;
+    }
+
+    /* ============ 3. Accounting dashboard (flousflow_accounting) ======== */
+    /* Scoped by the o_ff_account_dashboard class on the form (added in
+       flousflow_accounting/views/dashboard_views.xml). The first row
+       uses Bootstrap .bg-light, whose !important utility would keep a
+       light card in dark mode, so the background is forced here in
+       both modes. Semantic colours are re-anchored for readability:
+       Bootstrap's text-warning (#ffc107) is unreadable on white and
+       its text-success is dull on dark, so income / expense / overdue
+       get explicit brand-readable shades per mode. */
+    .o_web_client .o_ff_account_dashboard .card {
+        background-color: #ffffff !important;
+        border: 1px solid var(--esy-border);
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(22, 36, 46, .06),
+            0 4px 12px rgba(22, 36, 46, .05);
+    }
+    .o_web_client .o_ff_account_dashboard .card .text-muted {
+        color: var(--esy-muted) !important;
+        font-weight: 600;
+    }
+    .o_web_client .o_ff_account_dashboard .card h3 {
+        color: var(--esy-ink);
+        font-weight: 700;
+        font-size: 1.6rem;
+    }
+    .o_web_client .o_ff_account_dashboard .card h3.text-success {
+        color: var(--esy-emerald) !important;
+    }
+    .o_web_client .o_ff_account_dashboard .card h3.text-danger {
+        color: #b3261e !important;
+    }
+    .o_web_client .o_ff_account_dashboard .card h3.text-warning {
+        color: #9a6a12 !important;
+    }
+
+    /* ============ 4. HR dashboard (mohammed_hr) ========================= */
+    /* The HR dashboard already has its own dashboard.scss (border,
+       shadow, radius, D-02 RTL scoping) — it is NOT edited here. The
+       brand layer only re-anchors the numbers to brand ink and gives
+       the status blocks a defined surface in both modes, so the HR
+       dashboard reads as the same product as the other dashboards. */
+    .o_web_client .o_mhr_dashboard .o_mhr_kpi strong,
+    .o_web_client .o_mhr_dashboard .o_mhr_status strong {
+        color: var(--esy-ink);
+    }
+    .o_web_client .o_mhr_dashboard .o_mhr_kpi small,
+    .o_web_client .o_mhr_dashboard .o_mhr_status span {
+        color: var(--esy-muted);
+    }
+
+    /* ================= 5. Dark mode ==================================== */
+    /* Minimalism's dark hook. Card surfaces go to a dark slate that
+       still contrasts with the page background, borders become a
+       faint light line, and text goes near-white. The chart bars in
+       dark mode are handled by dashboard_graph.js (canvas). */
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_stock_kanban .o_kanban_record,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_kanban_dashboard .o_kanban_record {
+        border-color: rgba(255, 255, 255, .12);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .4),
+            0 6px 16px rgba(0, 0, 0, .35);
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_stock_kanban .o_kanban_record [name="stock_picking"] > a,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_stock_kanban .o_kanban_record > main > div > a {
+        color: #f2f5f4;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_ff_account_dashboard .card {
+        background-color: #1d2733 !important;
+        border-color: rgba(255, 255, 255, .12);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .4),
+            0 6px 16px rgba(0, 0, 0, .35);
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_ff_account_dashboard .card .text-muted {
+        color: #9fb0b8 !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_ff_account_dashboard .card h3 {
+        color: #f2f5f4;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_ff_account_dashboard .card h3.text-success {
+        color: var(--esy-emerald-bright) !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_ff_account_dashboard .card h3.text-danger {
+        color: #f28b82 !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_ff_account_dashboard .card h3.text-warning {
+        color: var(--esy-gold) !important;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_mhr_dashboard .o_mhr_kpi,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_mhr_dashboard .o_mhr_panel {
+        border-color: rgba(255, 255, 255, .12);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_mhr_dashboard .o_mhr_status {
+        background: #232b36;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_mhr_dashboard .o_mhr_kpi strong,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_mhr_dashboard .o_mhr_status strong {
+        color: #f2f5f4;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_mhr_dashboard .o_mhr_kpi small,
+    .o_web_client.o_min_theme[data-min-mode="dark"] .o_mhr_dashboard .o_mhr_status span {
+        color: #9fb0b8;
+    }
+}

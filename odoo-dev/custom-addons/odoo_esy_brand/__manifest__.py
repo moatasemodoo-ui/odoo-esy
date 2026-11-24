@@ -43,9 +43,13 @@ done here.
 Install order: install minimalism_theme first, then odoo_esy_brand.
 Both must stay installed; removing Minimalism removes the theme this
 layer styles. web_dark_mode must NOT be installed together with
-Minimalism (see logs/phase6-7.md).
+Minimalism (see logs/phase6-7.md). "stock" is a declared dependency
+because the dashboard bar-colour patch (static/src/js/
+dashboard_graph.js, Round 7 part 15) imports stock's picking-type
+graph widget; Inventory is a core Odoo.Esy function, so stock is
+always present in an Odoo.Esy installation.
 """,
-    "depends": ["web", "minimalism_theme"],
+    "depends": ["web", "minimalism_theme", "stock"],
     "data": [
         "views/web_layout.xml",
         "views/web_login.xml",
@@ -54,7 +58,9 @@ Minimalism (see logs/phase6-7.md).
     "assets": {
         "web.assets_backend": [
             "odoo_esy_brand/static/src/css/odoo_esy_brand.css",
+            "odoo_esy_brand/static/src/css/odoo_esy_dashboards.css",
             "odoo_esy_brand/static/src/js/title.js",
+            "odoo_esy_brand/static/src/js/dashboard_graph.js",
         ],
         "web.assets_frontend": [
             "odoo_esy_brand/static/src/css/odoo_esy_login.css",

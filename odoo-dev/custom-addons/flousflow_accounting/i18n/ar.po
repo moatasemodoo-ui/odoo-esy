@@ -6152,3 +6152,13 @@ msgstr "القوائم المالية FlousFlow"
 #: model:ir.module.module,summary:flousflow_accounting
 msgid "Complete Flous Flow accounting suite — country-based chart of accounts, financial reports, assets & depreciation, budgets, follow-up, fiscal years, recurring payments and a dashboard."
 msgstr "حزمة محاسبة FlousFlow الكاملة — دليل حسابات حسب الدولة، وتقارير مالية، وأصول وإهلاك، وموازنات، ومتابعة، وسنوات مالية، ومدفوعات متكررة، ولوحة بيانات."
+
+#. module: flousflow_accounting
+#: model:stock.picking.type,name:flousflow_accounting.picking_type_manufacturing
+msgid "Manufacturing"
+msgstr "التصنيع"
+
+#. module: flousflow_accounting
+#: model:stock.picking.type,name:flousflow_accounting.picking_type_pos_orders
+msgid "PoS Orders"
+msgstr "طلبات نقاط البيع"

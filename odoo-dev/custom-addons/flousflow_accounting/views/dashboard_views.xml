@@ -13,7 +13,7 @@
         <field name="name">flousflow.account.dashboard.form</field>
         <field name="model">flousflow.account.dashboard</field>
         <field name="arch" type="xml">
-            <form string="Accounting Dashboard" create="false" edit="false">
+            <form string="Accounting Dashboard" create="false" edit="false" class="o_ff_account_dashboard">
                 <header>
                     <button name="action_refresh" type="object" string="Refresh"
                             class="btn-primary"/>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of FlousFlow Accounting -->
+<odoo>
+    <!-- Round 7 part 15 (2026-11-24): give the two picking types that
+         core creates programmatically an external id, so their names
+         can be translated.
+         - "Manufacturing" is created by mrp in
+           addons/mrp/models/stock_warehouse.py
+           (_get_picking_type_create_values, name _('Manufacturing')),
+           stored on the warehouse as manu_type_id. mrp registers no
+           xmlid for it.
+         - "PoS Orders" is created by point_of_sale in
+           addons/point_of_sale/models/stock_warehouse.py
+           (_get_picking_type_create_values, name _('PoS Orders')),
+           stored on the warehouse as pos_type_id. point_of_sale
+           registers no xmlid for it either.
+         The other two operation types (Receipts / Delivery Orders)
+         already have xmlids (stock.picking_type_in/out, registered
+         for warehouse0 in addons/stock/data/stock_data.xml) and are
+         already Arabic live, so they are not touched here.
+         This file copies core's own mechanism from stock_data.xml:
+         ir.model.data._update_xmlids with the warehouse0 record.
+         flousflow_accounting depends on mrp_account and
+         point_of_sale, so both picking types exist on warehouse0
+         whenever this module installs or upgrades. Only warehouse0
+         (the default warehouse) is covered: it is the warehouse the
+         product ships with, and a second warehouse creates its own
+         picking-type records, which would need their own xmlids.
+         The Arabic names live in flousflow_accounting/i18n/ar.po
+         with model:stock.picking.type,name: references to these
+         xmlids (the reference is what makes a record-name
+         translation apply — see the .po reference trap, parts 13-14). -->
+    <function model="ir.model.data" name="_update_xmlids">
+        <value model="base" eval="[{
+            'xml_id': 'flousflow_accounting.picking_type_manufacturing',
+            'record': obj().env.ref('stock.warehouse0').manu_type_id,
+            'noupdate': True,
+        }, {
+            'xml_id': 'flousflow_accounting.picking_type_pos_orders',
+            'record': obj().env.ref('stock.warehouse0').pos_type_id,
+            'noupdate': True,
+        }]"/>
+    </function>
+</odoo>
