@@ -15,12 +15,14 @@ msgstr ""
 #. module: esy_sale_contract
 #. odoo-python
 #: code:addons/esy_sale_contract/models/esy_sale_contract.py:0
+#: model:ir.model,name:esy_sale_contract.model_esy_sale_contract
 msgid "General Sales Contract"
 msgstr "عقد مبيعات عام"
 
 #. module: esy_sale_contract
 #. odoo-python
 #: code:addons/esy_sale_contract/models/esy_sale_contract.py:0
+#: model:ir.model,name:esy_sale_contract.model_esy_sale_contract_line
 msgid "General Sales Contract Line"
 msgstr "بند عقد مبيعات عام"
 

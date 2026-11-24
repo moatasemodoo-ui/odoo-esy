@@ -232,6 +232,8 @@ msgid "Sales Order / أمر البيع:"
 msgstr "Sales Order / أمر البيع:"
 
 #. module: sale_return_manager
+#: model:ir.actions.report,name:sale_return_manager.action_report_sale_return
+#: model:ir.model,name:sale_return_manager.model_sale_return
 msgid "Sales Return"
 msgstr "مرتجع مبيعات"
 
@@ -240,10 +242,13 @@ msgid "Sales Return / مرتجع مبيعات"
 msgstr "Sales Return / مرتجع مبيعات"
 
 #. module: sale_return_manager
+#: model:ir.model,name:sale_return_manager.model_sale_return_line
 msgid "Sales Return Line"
 msgstr "بند مرتجع مبيعات"
 
 #. module: sale_return_manager
+#: model:ir.actions.act_window,name:sale_return_manager.action_sale_return
+#: model:ir.ui.menu,name:sale_return_manager.menu_sale_return
 msgid "Sales Returns"
 msgstr "مرتجعات المبيعات"
 

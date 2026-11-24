@@ -3034,6 +3034,7 @@ msgstr "تجد إيصالك مرفقاً."
 #. module: flousflow_whatsapp
 #. odoo-python
 #: code:addons/flousflow_whatsapp/wizards/pos_order_send_wizard.py:0
+#: code:addons/flousflow_whatsapp/static/src/pos/receipt_whatsapp.js:0
 msgid "Receipt queued for delivery to %(phone)s."
 msgstr "تمت جدولة إرسال الإيصال إلى %(phone)s."
 
@@ -3046,6 +3047,7 @@ msgstr "إرسال الإيصال عبر واتساب"
 #. module: flousflow_whatsapp
 #. odoo-python
 #: code:addons/flousflow_whatsapp/models/pos_order.py:0
+#: code:addons/flousflow_whatsapp/static/src/pos/receipt_whatsapp.js:0
 msgid "Send Receipt via WhatsApp"
 msgstr "إرسال الإيصال عبر واتساب"
 
@@ -3127,6 +3129,8 @@ msgid "Map every template variable in the WhatsApp Template Rules setup."
 msgstr "اربط كل متغير في القالب من إعداد قواعد قوالب واتساب."
 
 #. module: flousflow_whatsapp
+#: model:ir.actions.act_window,name:flousflow_whatsapp.action_whatsapp_templates
+#: model:ir.ui.menu,name:flousflow_whatsapp.menu_whatsapp_templates
 msgid "Message Templates"
 msgstr "قوالب الرسائل"
 
@@ -3183,6 +3187,8 @@ msgid "Template Body"
 msgstr "نص القالب"
 
 #. module: flousflow_whatsapp
+#: model:ir.actions.act_window,name:flousflow_whatsapp.action_whatsapp_template_rules
+#: model:ir.ui.menu,name:flousflow_whatsapp.menu_whatsapp_template_rules
 msgid "Template Rules"
 msgstr "قواعد القوالب"
 
@@ -3248,6 +3254,7 @@ msgid "WhatsApp: Assign Queued Conversations"
 msgstr "واتساب: إسناد المحادثات المنتظرة"
 
 #. module: flousflow_whatsapp
+#: code:addons/flousflow_whatsapp/static/src/inbox/inbox.js:0
 msgid "Search name, phone or message…"
 msgstr "ابحث بالاسم أو رقم الهاتف أو نص الرسالة…"
 

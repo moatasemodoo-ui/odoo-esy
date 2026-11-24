@@ -12,14 +12,17 @@ msgstr ""
 
 #. module: warehouse_physical_count
 #: model:ir.module.module,name:warehouse_physical_count
+#: model:ir.model,name:warehouse_physical_count.model_warehouse_physical_count
 msgid "Warehouse Physical Count"
 msgstr "الجرد المخزني الفعلي"
 
 #. module: warehouse_physical_count
+#: model:ir.model,name:warehouse_physical_count.model_warehouse_physical_count_line
 msgid "Warehouse Physical Count Line"
 msgstr "بند الجرد المخزني الفعلي"
 
 #. module: warehouse_physical_count
+#: model:ir.model,name:warehouse_physical_count.model_warehouse_physical_count_team
 msgid "Warehouse Physical Count Team"
 msgstr "فريق الجرد المخزني الفعلي"
 
@@ -84,6 +87,8 @@ msgid "التاريخ"
 msgstr "التاريخ"
 
 #. module: warehouse_physical_count
+#: model:ir.actions.act_window,name:warehouse_physical_count.action_warehouse_physical_count
+#: model:ir.ui.menu,name:warehouse_physical_count.menu_warehouse_physical_count
 msgid "الجرد المخزني"
 msgstr "الجرد المخزني"
 
@@ -152,6 +157,7 @@ msgid "تعذر معالجة العجز للصنف %s بسبب عدم كفاية
 msgstr "تعذر معالجة العجز للصنف %s بسبب عدم كفاية أرصدة المواقع الداخلية."
 
 #. module: warehouse_physical_count
+#: model:ir.actions.report,name:warehouse_physical_count.action_warehouse_physical_count_report
 msgid "تقرير جرد المخزون"
 msgstr "تقرير جرد المخزون"
 
@@ -196,6 +202,8 @@ msgid "عدد المنتجات"
 msgstr "عدد المنتجات"
 
 #. module: warehouse_physical_count
+#: model:ir.actions.act_window,name:warehouse_physical_count.action_warehouse_physical_count_team
+#: model:ir.ui.menu,name:warehouse_physical_count.menu_warehouse_physical_count_team
 msgid "فرق الجرد"
 msgstr "فرق الجرد"
 

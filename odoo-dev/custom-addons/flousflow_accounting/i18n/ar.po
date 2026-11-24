@@ -199,6 +199,7 @@ msgstr "الحساب المستخدم لتسجيل شراء الأصل بسعر�
 
 #. module: flousflow_accounting
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_loan_form_view
+#: model:ir.ui.menu,name:account.menu_finance
 msgid "Accounting"
 msgstr "المحاسبة"
 
@@ -1497,6 +1498,7 @@ msgstr "التزام العميل وملاحظات التحصيل..."
 
 #. module: flousflow_accounting
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_dashboard_action
+#: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_dashboard
 msgid "Dashboard"
 msgstr "لوحة البيانات"
 
@@ -5869,7 +5871,6 @@ msgstr "المعرف"
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
 msgid "to"
 msgstr "إلى"
-
 
 #. module: flousflow_accounting
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__bucket_1_30

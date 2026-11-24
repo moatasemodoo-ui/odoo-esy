@@ -11,14 +11,18 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: mohammed_hr
+#: model:ir.model,name:mohammed_hr.model_mohammed_hr_evaluation
 msgid "Employee Evaluation"
 msgstr "تقييم موظف"
 
 #. module: mohammed_hr
+#: model:ir.model,name:mohammed_hr.model_mohammed_hr_evaluation_line
 msgid "Employee Evaluation Line"
 msgstr "بند تقييم موظف"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_leave_allocations
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_leave_allocations
 msgid "أرصدة الإجازات"
 msgstr "أرصدة الإجازات"
 
@@ -27,6 +31,8 @@ msgid "أضف بنود التقييم قبل الإرسال."
 msgstr "أضف بنود التقييم قبل الإرسال."
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_leave_types
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_leave_types
 msgid "أنواع الإجازات"
 msgstr "أنواع الإجازات"
 
@@ -59,14 +65,18 @@ msgid "اعتماد"
 msgstr "اعتماد"
 
 #. module: mohammed_hr
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_leaves
 msgid "الإجازات"
 msgstr "الإجازات"
 
 #. module: mohammed_hr
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_settings
 msgid "الإعدادات"
 msgstr "الإعدادات"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_company_settings
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_company_settings
 msgid "إعدادات الحسابات"
 msgstr "إعدادات الحسابات"
 
@@ -83,10 +93,13 @@ msgid "التقييم"
 msgstr "التقييم"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_evaluations
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_evaluations
 msgid "التقييمات"
 msgstr "التقييمات"
 
 #. module: mohammed_hr
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_reports
 msgid "التقارير"
 msgstr "التقارير"
 
@@ -95,6 +108,8 @@ msgid "الحالة"
 msgstr "الحالة"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_attendances
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_attendance
 msgid "الحضور"
 msgstr "الحضور"
 
@@ -123,6 +138,7 @@ msgid "الرصيد المتبقي (أيام)"
 msgstr "الرصيد المتبقي (أيام)"
 
 #. module: mohammed_hr
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_payroll
 msgid "الرواتب"
 msgstr "الرواتب"
 
@@ -135,6 +151,8 @@ msgid "الساعات المتوقعة حسب التقويم"
 msgstr "الساعات المتوقعة حسب التقويم"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_loans
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_advances
 msgid "السلف"
 msgstr "السلف"
 
@@ -147,6 +165,7 @@ msgid "المقيّم"
 msgstr "المقيّم"
 
 #. module: mohammed_hr
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_adjustments
 msgid "المكافآت والجزاءات"
 msgstr "المكافآت والجزاءات"
 
@@ -159,6 +178,8 @@ msgid "الموظف"
 msgstr "الموظف"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_employees
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_employees
 msgid "الموظفون"
 msgstr "الموظفون"
 
@@ -203,18 +224,26 @@ msgid "تعليق"
 msgstr "تعليق"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_report_payslips
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_report_payslips
 msgid "تقرير الرواتب"
 msgstr "تقرير الرواتب"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_report_loans
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_report_loans
 msgid "تقرير السلف والأرصدة"
 msgstr "تقرير السلف والأرصدة"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_report_adjustments
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_report_adjustments
 msgid "تقرير المكافآت والجزاءات"
 msgstr "تقرير المكافآت والجزاءات"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_report_payments
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_report_payments
 msgid "تقرير تسليم الرواتب"
 msgstr "تقرير تسليم الرواتب"
 
@@ -259,6 +288,8 @@ msgid "سلف الموظفين"
 msgstr "سلف الموظفين"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_leaves
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_leave_requests
 msgid "طلبات الإجازة"
 msgstr "طلبات الإجازة"
 
@@ -267,6 +298,8 @@ msgid "ضعيف"
 msgstr "ضعيف"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_payslips
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_payslips
 msgid "كشوف الرواتب"
 msgstr "كشوف الرواتب"
 
@@ -275,6 +308,8 @@ msgid "لا يمكن إلغاء تقييم معتمد؛ أعد فتحه كمسو
 msgstr "لا يمكن إلغاء تقييم معتمد؛ أعد فتحه كمسودة أولاً إن لزم."
 
 #. module: mohammed_hr
+#: model:ir.actions.client,name:mohammed_hr.action_mhr_dashboard
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_dashboard
 msgid "لوحة التحكم"
 msgstr "لوحة التحكم"
 
@@ -295,6 +330,8 @@ msgid "مسير الرواتب"
 msgstr "مسير الرواتب"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_batches
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_batches
 msgid "مسيرات الرواتب"
 msgstr "مسيرات الرواتب"
 
@@ -462,31 +499,37 @@ msgid "<strong>رقم الكشف:</strong>"
 msgstr "<strong>رقم الكشف:</strong>"
 
 #. module: mohammed_hr
+#: model:ir.model,name:mohammed_hr.model_mhr_loan
 #. module: mohammed_hr
 msgid "Employee Advance / Loan"
 msgstr "سلفة / قرض موظف"
 
 #. module: mohammed_hr
+#: model:ir.model,name:mohammed_hr.model_mhr_payslip
 #. module: mohammed_hr
 msgid "Employee Payslip"
 msgstr "كشف راتب موظف"
 
 #. module: mohammed_hr
+#: model:ir.model,name:mohammed_hr.model_mhr_adjustment
 #. module: mohammed_hr
 msgid "Employee Penalty or Reward"
 msgstr "جزاء أو مكافأة موظف"
 
 #. module: mohammed_hr
+#: model:ir.model,name:mohammed_hr.model_mhr_loan_installment
 #. module: mohammed_hr
 msgid "Loan Installment"
 msgstr "قسط سلفة"
 
 #. module: mohammed_hr
+#: model:ir.ui.menu,name:mohammed_hr.menu_mhr_root
 #. module: mohammed_hr
 msgid "Mohammed HR"
 msgstr "Mohammed HR"
 
 #. module: mohammed_hr
+#: model:ir.model,name:mohammed_hr.model_mhr_payroll_batch
 #. module: mohammed_hr
 msgid "Payroll Batch"
 msgstr "مسير رواتب"
@@ -592,6 +635,7 @@ msgid "الجزاءات والخصومات"
 msgstr "الجزاءات والخصومات"
 
 #. module: mohammed_hr
+#: model:ir.actions.act_window,name:mohammed_hr.action_mhr_adjustments
 #. module: mohammed_hr
 msgid "الجزاءات والمكافآت"
 msgstr "الجزاءات والمكافآت"
@@ -847,6 +891,7 @@ msgid "قيمة خصم الغياب/التأخير"
 msgstr "قيمة خصم الغياب/التأخير"
 
 #. module: mohammed_hr
+#: model:ir.actions.report,name:mohammed_hr.action_report_mhr_payslip
 #. module: mohammed_hr
 msgid "كشف راتب الموظف"
 msgstr "كشف راتب الموظف"

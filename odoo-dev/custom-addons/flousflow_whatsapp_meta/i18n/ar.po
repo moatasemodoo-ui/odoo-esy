@@ -155,6 +155,7 @@ msgid "Enter the Meta Phone Number ID and Access Token first."
 msgstr "أدخل معرّف رقم هاتف Meta ورمز الوصول أولاً."
 
 #. module: flousflow_whatsapp_meta
+#: model:ir.model,name:flousflow_whatsapp_meta.model_flousflow_whatsapp_meta_api
 msgid "FlousFlow WhatsApp Meta Cloud API service"
 msgstr "خدمة FlousFlow WhatsApp Meta Cloud API"
 
@@ -216,6 +217,7 @@ msgid "Meta Display Phone Number"
 msgstr "رقم هاتف العرض في Meta"
 
 #. module: flousflow_whatsapp_meta
+#: model:ir.model,name:flousflow_whatsapp_meta.model_flousflow_whatsapp_meta_embedded_signup
 msgid "Meta Embedded Signup helper for FlousFlow WhatsApp"
 msgstr "مساعد التسجيل المضمّن من Meta لـ FlousFlow WhatsApp"
 
@@ -349,7 +351,6 @@ msgstr "تم العثور على حساب واتساب لكن فشل الاشت�
 #. module: flousflow_whatsapp_meta
 msgid "connected successfully."
 msgstr "تم الاتصال بنجاح."
-
 
 #. module: flousflow_whatsapp_meta
 #. odoo-javascript
