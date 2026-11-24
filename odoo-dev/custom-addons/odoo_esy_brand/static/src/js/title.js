@@ -17,16 +17,17 @@ import { WebClient } from "@web/webclient/webclient";
  *
  * No Odoo core file is modified and no core template is touched.
  * The patch point (WebClient.prototype.setup /
- * this.title.setParts({ zopenerp: ... })) is the mechanism documented
- * for Odoo 16/17/18 and in the Odoo 19 patching guide (patch() with
- * super.setup()), but it was NOT verified against a running Odoo 19
- * here (no Odoo in this environment): on first boot, confirm the tab
- * reads "<action> - Odoo.Esy" and, if Odoo 19 moved the call, adjust
- * the patched method. The login page title is handled separately by
- * the web.layout template inheritance in views/web_layout.xml, which
- * changes the default title fallback from "Odoo" to "Odoo.Esy".
+ * this.title.setParts({ zopenerp: ... })) was verified against Odoo 19:
+ * WebClient.setup() exists and assigns this.title via useService("title")
+ * (web/static/src/webclient/webclient.js), and the title service's setParts()
+ * accepts any part key (web/static/src/core/browser/title_service.js).
+ * NOTE: Odoo 19 changed patch() to patch(objToPatch, extension) — the old
+ * 3-argument form patch(obj, "name", {...}) throws at bundle load and
+ * breaks the whole web client (blank page). Verified in
+ * web/static/src/core/utils/patch.js (lines 135-145): a string second
+ * argument throws "Second argument is not the patch name anymore".
  */
-patch(WebClient.prototype, "odoo_esy_brand.WebClient", {
+patch(WebClient.prototype, {
     setup() {
         super.setup();
         this.title.setParts({ zopenerp: "Odoo.Esy" });
