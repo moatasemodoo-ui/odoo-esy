@@ -78,7 +78,7 @@
     <filter string="مسودة" name="draft" domain="[('state', '=', 'draft')]"/>
     <filter string="مرسل للتقييم" name="submitted" domain="[('state', '=', 'submitted')]"/>
     <filter string="معتمد" name="validated" domain="[('state', '=', 'validated')]"/>
-    <group expand="0" string="تجميع">
+    <group>
      <filter string="الموظف" name="by_employee" context="{'group_by': 'employee_id'}"/>
      <filter string="المقيّم" name="by_evaluator" context="{'group_by': 'evaluator_id'}"/>
     </group>
