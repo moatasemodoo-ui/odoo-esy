@@ -154,7 +154,9 @@ msgid "Account"
 msgstr "الحساب"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Account / Description"
 msgstr "الحساب / البيان"
 
@@ -164,10 +166,12 @@ msgid "Account Chart Template"
 msgstr "قالب دليل الحسابات"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_account_statement_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__account_statement
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__account_statement
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_account_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Account Statement"
 msgstr "كشف حساب"
 
@@ -354,24 +358,30 @@ msgid "Adjustment"
 msgstr "تسوية"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_aged_pay_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__aged_payable
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__aged_payable
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_aged_payable
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Aged Payable"
 msgstr "أرصدة الموردين المعمرة"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_aged_rec_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__aged_receivable
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__aged_receivable
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_aged_receivable
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Aged Receivable"
 msgstr "أرصدة العملاء المعمرة"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__target_move__all
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__target_move__all
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "All Entries"
 msgstr "كل البنود"
 
@@ -780,18 +790,22 @@ msgstr "متابعة تلقائية"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__balance
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_partner_statement_view_form
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Balance"
 msgstr "الرصيد"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_balance_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__balance_sheet
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__balance_sheet
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_balance_sheet
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Balance Sheet"
 msgstr "الميزانية العمومية"
 
@@ -934,10 +948,12 @@ msgid "Cash / Settlement Account"
 msgstr "حساب النقدية/التسوية"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_cash_flow_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__cash_flow
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__cash_flow
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_cash_flow
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Cash Flow Statement"
 msgstr "قائمة التدفقات النقدية"
 
@@ -1069,16 +1085,20 @@ msgstr "ملاحظات الإقفال والبنود غير المحلولة و�
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__code
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_template__code
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_template_line__code
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Code"
 msgstr "الكود"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__display_mode__collapsed
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__display_mode__collapsed
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Collapsed"
 msgstr "مطوي"
 
@@ -1160,11 +1180,13 @@ msgstr "القيمة الإجمالية للشركة"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report__comparison_mode
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__comparison_balance
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_account_report_view_form
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Comparison"
 msgstr "المقارنة"
 
@@ -1379,9 +1401,11 @@ msgstr "أُنشئ في"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__credit
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Credit"
 msgstr "دائن"
 
@@ -1452,12 +1476,14 @@ msgstr "وعد عميل بالسداد"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/followup_partner.py:0
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_customer_statement_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__customer_statement
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__customer_statement
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_customer_statement
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.res_partner_form_flousflow_statements
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Customer Statement"
 msgstr "كشف حساب العميل"
 
@@ -1473,6 +1499,7 @@ msgstr "لوحة البيانات"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_asset_disposal__date
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_asset_disposal_wizard__date
@@ -1487,6 +1514,7 @@ msgstr "لوحة البيانات"
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_working_file__date
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_followup_letters
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1531,9 +1559,11 @@ msgstr "أيام"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__debit
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Debit"
 msgstr "مدين"
 
@@ -1655,7 +1685,9 @@ msgid "Destination Journal"
 msgstr "يومية الوجهة"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report__display_mode
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Details"
 msgstr "التفاصيل"
 
@@ -1914,15 +1946,19 @@ msgid "Enter a name for the saved filter."
 msgstr "أدخل اسماً للتصفية المحفوظة."
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report__target_move
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Entries"
 msgstr "البنود"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_partner_statement_view_form
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Entry"
 msgstr "بند"
 
@@ -1980,16 +2016,20 @@ msgid "Exchange Difference Entries"
 msgstr "قيود فروق العملة"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_executive_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__executive_summary
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__executive_summary
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_executive_summary
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Executive Summary"
 msgstr "الملخص التنفيذي"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__display_mode__expanded
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__display_mode__expanded
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Expanded"
 msgstr "موسع"
 
@@ -2390,16 +2430,20 @@ msgid "From"
 msgstr "من"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_gl_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__general_ledger
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__general_ledger
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_general_ledger
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "General Ledger"
 msgstr "دفتر الأستاذ العام"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_account_report_view_form
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_accrual_review_form_view
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Generate"
 msgstr "إنشاء"
 
@@ -2744,10 +2788,12 @@ msgid "Journal"
 msgstr "الدفتر"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_journal_audit_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__journal_audit
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__journal_audit
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_journal_audit
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Journal Audit"
 msgstr "مراجعة اليومية"
 
@@ -3331,8 +3377,10 @@ msgid "No Automatic Asset"
 msgstr "بدون أصل تلقائي"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__comparison_mode__none
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__comparison_mode__none
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "No Comparison"
 msgstr "بدون مقارنة"
 
@@ -3748,13 +3796,17 @@ msgid "Open Invoices"
 msgstr "فواتير مفتوحة"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_account_report_view_form
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_partner_statement_view_form
+#: code:addons/flousflow_accounting/static/src/js/flousflow_reports.js:0
 msgid "Open Journal Entry"
 msgstr "فتح قيد اليومية"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_account_report_view_form
+#: code:addons/flousflow_accounting/static/src/js/flousflow_reports.js:0
 msgid "Open Journal Items"
 msgstr "فتح بنود اليومية"
 
@@ -3827,7 +3879,9 @@ msgid "Owner"
 msgstr "المالك"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_partner_statement_view_form
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "PDF"
 msgstr "PDF"
 
@@ -3873,10 +3927,12 @@ msgid "Partner"
 msgstr "الشريك"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_partner_ledger_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__partner_ledger
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__partner_ledger
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_partner_ledger
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Partner Ledger"
 msgstr "كشف حساب الشريك"
 
@@ -4124,14 +4180,18 @@ msgid "Prepare the draft tax return before submitting it."
 msgstr "أعد الإقرار الضريبي المسودة قبل تقديمه."
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__comparison_mode__previous_period
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__comparison_mode__previous_period
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Previous Period"
 msgstr "الفترة السابقة"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__comparison_mode__previous_year
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__comparison_mode__previous_year
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Previous Year"
 msgstr "السنة السابقة"
 
@@ -4196,10 +4256,12 @@ msgid "Product"
 msgstr "المنتج"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_pnl_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__profit_loss
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__profit_loss
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_pnl
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Profit & Loss"
 msgstr "الأرباح والخسائر"
 
@@ -4478,7 +4540,9 @@ msgid "Report Templates"
 msgstr "قوالب التقارير"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_preset__report_type
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Report Type"
 msgstr "نوع التقرير"
 
@@ -5135,10 +5199,12 @@ msgid "Tax Base"
 msgstr "الأساس الضريبي"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_tax_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__tax_report
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__tax_report
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_tax_report
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Tax Report"
 msgstr "التقرير الضريبي"
 
@@ -5539,10 +5605,12 @@ msgid "Transactions"
 msgstr "المعاملات"
 
 #. module: flousflow_accounting
+#. odoo-javascript
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_trial_balance_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__trial_balance
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__trial_balance
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_trial_balance
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Trial Balance"
 msgstr "ميزان المراجعة"
 
@@ -5603,10 +5671,12 @@ msgstr "معتمد"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/report.py:0
 #: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__variance
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_account_report_view_form
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Variance"
 msgstr "الانحراف"
 
@@ -5631,12 +5701,14 @@ msgstr "بنود فواتير الموردين"
 
 #. module: flousflow_accounting
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_accounting/models/followup_partner.py:0
 #: model:ir.actions.act_window,name:flousflow_accounting.flousflow_account_report_vendor_statement_action
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report__report_type__vendor_statement
 #: model:ir.model.fields.selection,name:flousflow_accounting.selection__flousflow_account_report_preset__report_type__vendor_statement
 #: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_accounting_vendor_statement
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.res_partner_form_flousflow_statements
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
 msgid "Vendor Statement"
 msgstr "كشف حساب المورد"
 
@@ -5788,3 +5860,130 @@ msgstr "المعرف"
 #: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
 msgid "to"
 msgstr "إلى"
+
+
+#. module: flousflow_accounting
+#: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__bucket_1_30
+msgid "1 - 30"
+msgstr "1 - 30"
+
+#. module: flousflow_accounting
+#: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__bucket_31_60
+msgid "31 - 60"
+msgstr "31 - 60"
+
+#. module: flousflow_accounting
+#: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__bucket_61_90
+msgid "61 - 90"
+msgstr "61 - 90"
+
+#. module: flousflow_accounting
+#: model:ir.model.fields,field_description:flousflow_accounting.field_flousflow_account_report_line__bucket_90_plus
+#: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+msgid "90+"
+msgstr "90+"
+
+#. module: flousflow_accounting
+#: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+msgid "1-30"
+msgstr "1-30"
+
+#. module: flousflow_accounting
+#: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+msgid "31-60"
+msgstr "31-60"
+
+#. module: flousflow_accounting
+#: model_terms:ir.ui.view,arch_db:flousflow_accounting.report_financial_statement
+msgid "61-90"
+msgstr "61-90"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: model:ir.ui.menu,name:flousflow_accounting.menu_flousflow_enterprise_reports
+#: model:ir.actions.client,name:flousflow_accounting.action_flousflow_enterprise_reports
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "FlousFlow Enterprise Reports"
+msgstr "تقارير FlousFlow للمؤسسات"
+
+#. module: flousflow_accounting
+#: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_account_report_view_form
+msgid "Financial Analysis"
+msgstr "التحليل المالي"
+
+#. module: flousflow_accounting
+#: model_terms:ir.ui.view,arch_db:flousflow_accounting.flousflow_account_report_view_form
+msgid "Financial reports and accounting analysis"
+msgstr "التقارير المالية والتحليل المحاسبي"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "Financial Reporting & Analysis"
+msgstr "التقارير المالية والتحليل"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "Excel"
+msgstr "إكسل"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "From Date"
+msgstr "من تاريخ"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "Posted Entries"
+msgstr "البنود المرحّلة"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "Generating financial report..."
+msgstr "جارٍ توليد التقرير المالي…"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "Actions"
+msgstr "الإجراءات"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "No report lines. Select filters and generate a report."
+msgstr "لا توجد بنود في التقرير. حدد عوامل التصفية وولّد التقرير."
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "report lines"
+msgstr "بنود التقرير"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/xml/flousflow_reports.xml:0
+msgid "FlousFlow Accounting"
+msgstr "محاسبة FlousFlow"
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/js/flousflow_reports.js:0
+msgid "Select the start and end dates."
+msgstr "حدد تاريخ البداية والنهاية."
+
+#. module: flousflow_accounting
+#. odoo-javascript
+#: code:addons/flousflow_accounting/static/src/js/flousflow_reports.js:0
+msgid "An error occurred."
+msgstr "حدث خطأ."

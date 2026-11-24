@@ -60,7 +60,7 @@ Odoo outbox ← connector يسحب /outbox/claim كل ثانيتين → يرس�
 - تشغيل اختبارات وحدة: `odoo-bin --test-enable -i flousflow_whatsapp -d <test_db> --stop-after-init` (وسم `flousflow_whatsapp`).
 - فحص الترجمة: `python3 tools/check_translations.py` (النتيجة وقت التنفيذ: 1601/1603 = 99.9%).
 - فحص نحوي: `python3 -m py_compile` لكل ملف Python، و`node --check` لملفات JS.
-- **لم تُشغَّل اختبارات Odoo الـ 108 في بيئة التنفيذ** (لا Odoo ولا Docker هنا) — تشغيلها أولوية أولى على جهاز صاحب المشروع قبل أول عميل.
+- **لم تُشغَّل اختبارات Odoo الـ 352 في بيئة التنفيذ** (لا Odoo ولا Docker هنا) — تشغيلها أولوية أولى على جهاز صاحب المشروع قبل أول عميل.
 
 ## 6. النشر: سحابي ومحلي بنفس الملفات
 

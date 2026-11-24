@@ -24,7 +24,7 @@
                         t-on-click="launchSignup"
                         t-att-disabled="state.launching or !settings">
                     <i t-att-class="state.launching ? 'fa fa-spinner fa-spin me-1' : 'fa fa-whatsapp me-1'"/>
-                    <t t-esc="state.launching ? 'Waiting for Meta…' : 'Connect WhatsApp via Meta'"/>
+                    <t t-esc="signupButtonLabel()"/>
                 </button>
                 <button t-if="state.connectedPhone and state.numberId"
                         class="btn btn-outline-secondary"

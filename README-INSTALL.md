@@ -53,6 +53,9 @@ cd odoo-esy-<client-slug>
 cp .env.example .env
 # حرّر .env واملأ كل قيمة CHANGE_ME — أنشئ كل سر بـ: openssl rand -hex 32
 #    POSTGRES_PASSWORD ، ODOO_ADMIN_PASSWD ، FLOUSFLOW_WHATSAPP_CONNECTOR_SECRET
+#    ODOO_DB_NAME ليس سراً: اسم قاعدة العميل (افتراضي odoo-esy) — غيّره لكل عميل،
+#    واستخدم قيمته في كل أمر -d لاحق. إن كان لديك .env قديم يحوي POSTGRES_DB
+#    فاستبدله بـ ODOO_DB_NAME (المصدر الوحيد لاسم القاعدة الآن).
 # سحابي: أضف COMPOSE_PROJECT_NAME=odoo-esy-<client-slug> (أو استخدم -p)
 
 # 3. شغّل قاعدة البيانات أولاً وانتظر جاهزيتها
@@ -60,15 +63,67 @@ docker compose up -d db
 docker compose exec db pg_isready -U "${POSTGRES_USER:-odoo}"
 
 # 4. أنشئ قاعدة العميل وثبّت الوحدات الأساسية (أول مرة فقط)
-#    <db-name> مثال: esy_client_slug — قاعدة واحدة مستقلة لكل عميل.
+#    odoo-esy هنا هي قيمة ODOO_DB_NAME في .env — إن غيّرتها استبدلها هنا
+#    وفي كل أمر -d لاحق. القائمة الكاملة للوحدات (10) موثقة أسفل هذا المربع.
 docker compose run --rm web odoo -c /etc/odoo/odoo.conf \
-  -d <db-name> -i flousflow_whatsapp --stop-after-init
+  -d odoo-esy -i odoo_esy_brand,odoo_auto_direction,flousflow_accounting,flousflow_whatsapp,flousflow_whatsapp_meta,flousflow_zatca,mohammed_hr,esy_sale_contract,warehouse_physical_count,sale_return_manager --stop-after-init
 
 # 5. شغّل كل الخدمات
 docker compose up -d
 docker compose ps            # يجب أن تكون web وdb بحالة healthy، وconnector بحالة running
 curl -s http://127.0.0.1:8069/web/version
 ```
+
+> **في كل أوامر `-d <db-name>` في هذا الدليل** (هنا وفي §5 و§7 و§8)،
+> `<db-name>` هي قيمة `ODOO_DB_NAME` في `.env` (افتراضياً `odoo-esy`) —
+> قاعدة واحدة مستقلة لكل عميل.
+
+### الوحدات المثبَّتة في أول إقلاع — قائمة موحدة
+
+مستخرجة من `__manifest__.py` لكل وحدة وتبعياتها (محقَّقة 2026-11-24 في
+الالتزام `a134262`). الترتيب منطقي للقراءة وليس إلزامياً: **Odoo يرتّب
+التبعيات تلقائياً** عند التثبيت بـ `-i`، فتثبيت القائمة دفعة واحدة يكفي.
+عمود «الاختبارات» هو عدد دوال `def test_*` في ملفات `tests/` لكل وحدة
+(الإجمالي 352 — انظر §9).
+
+| # | الوحدة | الوظيفة في أول إقلاع | أهم التبعيات (تُثبَّت تلقائياً) | اختبارات |
+|---|---|---|---|---|
+| 1 | `odoo_esy_brand` | هوية Odoo.Esy: الشعار وعنوان التبويب وصفحة الدخول | `web`، `minimalism_theme` | 0 |
+| 2 | `odoo_auto_direction` | الاتجاه التلقائي RTL/LTR (معيار قبول أساسي للعربية/الإنجليزية) | `web` | 0 |
+| 3 | `flousflow_accounting` | المالية والمحاسبة (يشمل تكامل POS الأصلية) | `account`، `sale_stock`، `purchase_stock`، `stock_account`، `point_of_sale`، `project`، `mrp_account`، `analytic`، `hr_expense` | 150 |
+| 4 | `flousflow_whatsapp` | صندوق واتساب الجماعي: توزيع، SLA، قفل، ربط CRM/مبيعات/كشوف | `crm`، `hr`، `sale`، `account`، `point_of_sale`، `mail`، `bus`، `contacts` | 150 |
+| 5 | `flousflow_whatsapp_meta` | قوالب Meta Cloud API + زر Embedded Signup | `flousflow_whatsapp` | 14 |
+| 6 | `flousflow_zatca` | الفوترة الإلكترونية ZATCA (نقل DNS) | `l10n_sa_edi` ⚠️ انظر التحذير أدناه | 0 |
+| 7 | `mohammed_hr` | الموارد البشرية: موظفون، حضور، إجازات، رواتب، تقييمات | `hr`، `hr_attendance`، `hr_holidays`، `account` | 12 |
+| 8 | `esy_sale_contract` | عقود المبيعات العامة | `sale`، `account`، `mail` | 5 |
+| 9 | `warehouse_physical_count` | الجرد الفعلي للمخزون (الوحدة المرجعية بعد التوحيد) | `stock` | 0 |
+| 10 | `sale_return_manager` | إدارة مرتجعات المبيعات ومرتجع POS (تتبع) | `sale_stock`، `account`، `point_of_sale` | 7 |
+
+وتُسحب معها تلقائياً: `minimalism_theme` (عبر `odoo_esy_brand` — القاعدة
+التقنية للسمة، 5 اختبارات) والوحدات الأصلية `base` و`web` و`mail` و`bus`
+و`contacts` و`crm` و`hr` و`sale` و`purchase` و`stock` و`account` و`project`
+وغيرها — فلا حاجة لذكرها في `-i`.
+
+> **⚠️ تحذير ZATCA قبل أول إقلاع:** `flousflow_zatca` تعتمد على
+> `l10n_sa_edi`، وهي ليست في `custom-addons`، ووجودها في الصورة الرسمية
+> `odoo:19.0` **غير محقَّق في بيئة الإعداد** (لا Docker ولا Odoo هنا).
+> إن فشل التثبيت على هذه التبعية وحدها: ثبّت باقي القائمة بدونه، وسجّل
+> الفشل، وحلّ التبعية قبل إصدار أي فاتورة إلكترونية فعلية — لا تصدر
+> فواتير ZATCA قبل تأكيد عملها.
+
+### ما لا يُثبَّت في أول إقلاع (وأسبابه)
+
+| الوحدة | السبب |
+|---|---|
+| `mohammed_whatsapp_community`، `mohammed_whatsapp_enterprise`، `odoo_whatsapp_integration`، `whatsapp_connector` | وحدات واتساب قديمة/مكررة حلّت محلها `flousflow_whatsapp` (ADR-01)؛ تثبيتها معها يكرر الوظيفة وقد يتعارض |
+| `stock_inventory_count_pro` | أُرشفت كاملة؛ نُقلت وظائفها الفريدة إلى `warehouse_physical_count` |
+| `warehouse_physical_count_backup` | نسخة احتياطية بلا `__manifest__.py` — ليست وحدة |
+| `construction_real_estate`، `travel_tourism`، `international_procurement` | حزم قطاعية لاحقة حسب المرحلة 3، لا من نطاق MVP |
+| `telegram_bot_m2o`، `odoo_gpt_chat` | تيليغرام والذكاء الاصطناعي لاحقاً حسب المرحلة 3 |
+| `flousflow_receipt_books` | دفاتر إيصالات المندوبين — اختيارية، تُثبَّت عند الحاجة (تعتمد على `flousflow_accounting`) |
+| `sale_stock_by_warehouse` | امتداد اختياري للمبيعات حسب المستودع |
+| `mohammed_home_launcher`، `web_dark_mode`، `purple_checkbox_theme` | واجهة/تجميل اختيارية تُثبَّت عند الحاجة (`web_dark_mode` له 9 اختبارات) |
+| `odoo-minimalism-theme-main` | نسخة مكررة من `minimalism_theme` — لا تُثبَّت |
 
 > **ملاحظة عن الموصل (WhatsApp connector) — محقَّقة 2026-11-24 من مستودع
 > `FlousFlow/flousflow_whatsapp_connector` (الفرع `main`):**
@@ -191,7 +246,11 @@ docker compose restart web
 - هذه الملفات **لم تُشغَّل فعلياً**: لا Docker ولا Odoo في بيئة الإعداد،
   فلم يُختبر الإقلاع ولا التثبيت ولا التحديث. أول نشر تجريبي يجب أن ينفّذ
   كل خطوة أعلاه ويسجّل نتيجتها قبل أي عميل حقيقي.
-- صورة الموصّل الافتراضية غير مؤكدة الوجود (انظر §3).
+- صورة الموصّل غير موجودة إطلاقاً (محقَّقة في §3: لا GHCR ولا أي وسم
+  إصدار) — البناء من المصدر فقط.
+- اختبارات Odoo الـ **352** (محقَّقة 2026-11-24 في `a134262`) لم تُشغَّل
+  بعد — التشغيل أولوية أولى قبل أول عميل (انظر
+  `docs/FIRST-DEPLOYMENT-CHECKLIST.md` الخطوة 6).
 - قواعد السجلات الجديدة في المرحلة 8 (مشرف الرسائل / وكيل التحويل) لم تُختبر
   داخل Odoo بعد — الاختبار اليدوي مطلوب (تقرير المرحلة 8).
 - أي أسرار ظاهرة في المستودع العام يجب تدويرها قبل أي نشر (إجراء منفصل،

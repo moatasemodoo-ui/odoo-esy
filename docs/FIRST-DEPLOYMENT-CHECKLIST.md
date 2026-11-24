@@ -101,10 +101,11 @@ git clone https://github.com/FlousFlow/flousflow_whatsapp_connector.git ./connec
 docker compose up -d db
 docker compose exec db pg_isready -U "${POSTGRES_USER:-odoo}"
 
-# 3. أنشئ قاعدة العميل التجريبي وثبّت الوحدة الأساسية (أول مرة فقط)
-#    <db-name> مثال: esy_pilot — قاعدة واحدة مستقلة للتجربة.
+# 3. أنشئ قاعدة العميل التجريبي وثبّت الوحدات الأساسية (أول مرة فقط)
+#    <db-name> هي قيمة ODOO_DB_NAME في .env (افتراضي odoo-esy) — مثال: esy_pilot.
+#    القائمة الموحدة (10 وحدات) كما في README-INSTALL.md §3.
 docker compose run --rm web odoo -c /etc/odoo/odoo.conf \
-  -d <db-name> -i flousflow_whatsapp --stop-after-init
+  -d <db-name> -i odoo_esy_brand,odoo_auto_direction,flousflow_accounting,flousflow_whatsapp,flousflow_whatsapp_meta,flousflow_zatca,mohammed_hr,esy_sale_contract,warehouse_physical_count,sale_return_manager --stop-after-init
 
 # 4. شغّل كل الخدمات (مع بناء صورة الموصّل من المصدر)
 docker compose up -d --build
@@ -326,20 +327,19 @@ docker compose logs connector  # رسالة بدء تشغيل وقراءة جل�
 ```bash
 # على قاعدة تجريبية منفصلة (لا قاعدة الخطوات السابقة):
 docker compose exec web odoo -c /etc/odoo/odoo.conf \
-  -d <db-name>-test --test-enable -i flousflow_whatsapp --stop-after-init
+  -d <db-name>-test --test-enable -i odoo_esy_brand,odoo_auto_direction,flousflow_accounting,flousflow_whatsapp,flousflow_whatsapp_meta,flousflow_zatca,mohammed_hr,esy_sale_contract,warehouse_physical_count,sale_return_manager --stop-after-init
 ```
 
-ثم كرر الأمر للوحدات الأخرى المثبتة في هذا النشر
-(`flousflow_whatsapp_meta`، `mohammed_hr`، `esy_sale_contract`،
-`sale_return_manager`، `warehouse_physical_count`، `flousflow_accounting`…
-حسب ما ثبّته فعلاً)، أو شغّلها دفعة واحدة إن كان ذلك مدعوماً في إعدادك.
+والأمر الواحد أعلاه يشغّل اختبارات كل الوحدات المثبتة (352 اختباراً
+محقَّقاً في `a134262`)؛ ولتشغيل وحدة واحدة فقط استبدل القائمة باسمها.
 
 ### ما يُتحقق
 
-- [ ] اختبارات `flousflow_whatsapp` تعمل: SLA، القيد الفريد على المحادثة
-  المفتوحة، تحويل `IntegrityError` إلى 409، القوالب، خيارات الرقم، Embedded Signup.
-- [ ] اختبارات الوحدات الجديدة تعمل: عقود المبيعات (5)، الموارد البشرية (7)،
-  قوالب Meta (9)، خصم الإجازة بدون أجر (5)، ربط مرتجع POS (7).
+- [ ] اختبارات `flousflow_whatsapp` تعمل (150): SLA، القيد الفريد على المحادثة
+  المفتوحة، تحويل `IntegrityError` إلى 409، القوالب، خيارات الرقم.
+- [ ] اختبارات الوحدات الأخرى تعمل: المحاسبة (150)، قوالب Meta ‏(9) وEmbedded Signup ‏(5)،
+  الموارد البشرية (7 + 5 خصم إجازة بدون أجر = 12)، عقود المبيعات (5)،
+  ربط مرتجع POS (7)، سمة Minimalism ‏(5)، الوضع الداكن (9).
 - [ ] النتيجة النهائية: **0 فاشل** في كل وحدة شُغّلت.
 - [ ] سجّل عدد الاختبارات التي عملت فعلاً وعدد الفاشلة لكل وحدة.
 
@@ -350,9 +350,7 @@ docker compose exec web odoo -c /etc/odoo/odoo.conf \
 - خطأ تثبيت أثناء تشغيل الاختبارات (مثل `AttributeError` في `post_init_hook`
   الذي كان في `flousflow_accounting` وأُصلح) = عائق تثبيت حرج، ويجب إصلاحه
   قبل أي نشر آخر.
-- **تنبيه صادق:** العدد المذكور في `EXECUTION-REPORT.md` هو «108+» وقد زاد
-  مع اختبارات الجولات اللاحقة. لا تعتمد على رقم ثابت — اعتمد على نتيجة
-  التشغيل الفعلي التي تراها أمامك.
+- **العدد المحقَّق:** **352** دالة `def test_*` في ملفات `tests/` (أُحصيت 2026-11-24 في الالتزام `a134262`: محاسبة 150، واتساب 150، Meta ‏14، موارد بشرية 12، وضع داكن 9، مرتجعات 7، عقود 5، سمة Minimalism ‏5). «108» كان عدد واتساب وحده في `30cc0b9` لا الإجمالي. أعد العدّ بعد أي تغيير في الاختبارات، واعتمد نتيجة التشغيل الفعلي التي تراها أمامك.
 
 ### الخطوة التالية عند الفشل
 
@@ -407,25 +405,34 @@ docker compose exec web odoo -c /etc/odoo/odoo.conf \
    `SECURITY_ROTATION.md` في مراجعة لاحقة.
 2. **`EXECUTION-REPORT.md` ليس داخل نسخة العمل** — هو في
    `~/workspace/odoo-esy-work/EXECUTION-REPORT.md` (خارج `repo/`)، مع أن
-   مهمة هذا الدليل ذكرته ضمن ملفات نسخة العمل. ونصه في §8-3 ما زال يذكر
+   مهمة هذا الدليل ذكرته ضمن ملفات نسخة العمل. ونصه في §8-3 كان يذكر
    صورة `ghcr.io/flousflow/flousflow_whatsapp_connector:latest` في
-   `docker-compose.yml:84`، بينما الملف الحالي بلا أي مرجع GHCR
+   `docker-compose.yml:84` — **صُحح في مراجعة توحيد الوثائق 2026-11-24**
+   (لا صورة GHCR إطلاقاً؛ البناء من `./connector` فقط)، بينما الملف الحالي بلا أي مرجع GHCR
    (كتلة `build:` من `./connector` والوسم المحلي `flousflow-whatsapp-connector:local`).
-   **الصحيح:** الملف الحالي هو المرجع، والتقرير قديم في هذه النقطة.
-3. **`odoo.conf` يذكر متغير `ODOO_DB_NAME` في تعليقه** («Set the client database
-   name in .env as ODOO_DB_NAME»)، لكن **`.env.example` لا يحوي هذا المتغير
-   إطلاقاً**، ولا يقرأه أي مكان آخر. اسم قاعدة البيانات يُمرَّر فعلياً عبر
-   `-d <db-name>` في سطر الأوامر. **الصحيح:** اتبع سطر الأوامر؛ وأضف المتغير
-   إلى `.env.example` أو احذف ذكره من التعليق في مراجعة لاحقة.
-4. **`README-INSTALL.md` §3 (الخطوة 4) يثبّت `flousflow_whatsapp` فقط** بـ `-i`،
+   **الصحيح:** الملف الحالي هو المرجع، والتقرير صُحح في هذه النقطة.
+3. **`odoo.conf` كان يذكر متغير `ODOO_DB_NAME` في تعليقه** («Set the client database
+   name in .env as ODOO_DB_NAME») بلا متغير مقابل — **أُصلح في مراجعة توحيد
+   الوثائق 2026-11-24:** أُضيف `ODOO_DB_NAME` (افتراضي `odoo-esy`) إلى
+   `.env.example`، وصار `docker-compose.yml` ينشئ قاعدة البيانات بهذا الاسم
+   (`POSTGRES_DB: ${ODOO_DB_NAME:-odoo-esy}`)، ويُمرَّر الاسم صراحةً بـ `-d`
+   عند أول تثبيت. `odoo.conf` ما زال لا يقرأه عمداً (`db_name = False`)
+   حتى لا يرتبط افتراضي خاطئ بقاعدة عميل آخر — القرار موثق في تعليق
+   `odoo.conf` نفسه وفي `README-INSTALL.md` §3.
+4. **`README-INSTALL.md` §3 (الخطوة 4) كان يثبّت `flousflow_whatsapp` فقط** بـ `-i`،
    ولا يذكر تثبيت الوحدات الأخرى (المحاسبة، الموارد البشرية، العقود، الجرد،
-   الهوية، Meta). **الصحيح:** هذا الدليل يثبّت الوحدة الأساسية أولاً كما في
-   README، ثم تُثبَّت باقي الوحدات حسب نطاق النشر التجريبي — لكن قائمة
-   الوحدات المطلوبة في أول إقلاع غير موثقة في مكان واحد بعد.
-5. **عدد الاختبارات غير ثابت:** `EXECUTION-REPORT.md` يذكر «108+» ثم أُضيفت
-   اختبارات في كل جولة لاحقة (عقود، موارد بشرية، قوالب Meta، رواتب، مرتجع POS).
-   لا يوجد رقم إجمالي واحد محدَّث في أي ملف. **الصحيح:** اعتمد نتيجة التشغيل
-   الفعلي في الخطوة 6، لا أي رقم مذكور.
+   الهوية، Meta) — **أُصلح في مراجعة توحيد الوثائق 2026-11-24:** قائمة موحدة
+   من 10 وحدات لأول إقلاع (هوية، اتجاه RTL/LTR، محاسبة، واتساب، Meta، ZATCA،
+   موارد بشرية، عقود، جرد فعلي، مرتجعات) مع ترتيبها وتبعياتها وقائمة بما لا
+   يُثبَّت. **الصحيح:** ثبّت القائمة الموحدة كما في `README-INSTALL.md` §3
+   (وهذا الدليل يثبّتها نفسها في الخطوة 2).
+5. **عدد الاختبارات كان غير ثابت:** `EXECUTION-REPORT.md` ذكر «108+» ثم أُضيفت
+   اختبارات في كل جولة لاحقة (عقود، موارد بشرية، قوالب Meta، رواتب، مرتجع POS) —
+   **أُصلح في مراجعة توحيد الوثائق 2026-11-24:** العدد المحقَّق **352** دالة
+   `def test_*` في الالتزام `a134262` (محاسبة 150، واتساب 150، Meta ‏14، موارد
+   بشرية 12، وضع داكن 9، مرتجعات 7، عقود 5، سمة Minimalism ‏5)، و«108» كان عدد
+   واتساب وحده في `30cc0b9`. **الصحيح:** اعتمد نتيجة التشغيل الفعلي في الخطوة 6،
+   وأعد العدّ بعد أي تغيير في الاختبارات.
 
 ---
 

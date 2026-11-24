@@ -104,6 +104,13 @@ export class MetaEmbeddedSignup extends Component {
         });
     }
 
+    // Button label via _t() (not literals in the template) so it is
+    // translatable: "Waiting for Meta…" while the signup dialog is
+    // launching, "Connect WhatsApp via Meta" otherwise.
+    signupButtonLabel() {
+        return this.state.launching ? _t("Waiting for Meta…") : _t("Connect WhatsApp via Meta");
+    }
+
     async launchSignup() {
         if (this.state.launching || !this.settings) {
             return;

@@ -1,8 +1,9 @@
-﻿/** @odoo-module **/
+/** @odoo-module **/
 
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { _t } from "@web/core/l10n/translation";
 
 export class FlousflowEnterpriseReports extends Component {
     static template = "flousflow_accounting.FlousflowEnterpriseReports";
@@ -60,7 +61,7 @@ export class FlousflowEnterpriseReports extends Component {
 
     async generate() {
         if (!this.state.dateFrom || !this.state.dateTo) {
-            this.notification.add("حدد تاريخ البداية والنهاية.", {
+            this.notification.add(_t("Select the start and end dates."), {
                 type: "warning"
             });
             return;
@@ -125,9 +126,19 @@ export class FlousflowEnterpriseReports extends Component {
     notifyError(error) {
         console.error(error);
         this.notification.add(
-            error?.data?.message || error?.message || "حدث خطأ.",
+            error?.data?.message || error?.message || _t("An error occurred."),
             { type: "danger" }
         );
+    }
+
+    // Button titles via _t() (not literals in the template) so they
+    // are translatable; the template binds them with t-att-title.
+    openMoveTitle() {
+        return _t("Open Journal Entry");
+    }
+
+    openEntriesTitle() {
+        return _t("Open Journal Items");
     }
 
     formatAmount(value) {

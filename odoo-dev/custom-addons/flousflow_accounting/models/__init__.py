@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # Part of FlousFlow Accounting
 from . import template_flous_generic_coa
 from . import res_company

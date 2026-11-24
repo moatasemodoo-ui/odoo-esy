@@ -63,12 +63,15 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      # The database name comes from ODOO_DB_NAME in .env (single source of
+      # truth, default odoo-esy): created here on first init and passed
+      # explicitly with -d at first install. See odoo.conf.
+      POSTGRES_DB: ${ODOO_DB_NAME:-odoo-esy}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB:-postgres}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${ODOO_DB_NAME:-odoo-esy}"]
       interval: 5s
       timeout: 5s
       retries: 12

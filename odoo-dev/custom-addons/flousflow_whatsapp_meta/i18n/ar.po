@@ -13,7 +13,10 @@ msgstr "لا يمكن ربط حساب واتساب إلا لمسؤول Odoo."
 
 #. module: flousflow_whatsapp_meta
 #. odoo-python
+#. odoo-javascript
 #: code:addons/flousflow_whatsapp_meta/models/number.py:0
+#: code:addons/flousflow_whatsapp_meta/static/src/js/embedded_signup.js:0
+#: code:addons/flousflow_whatsapp_meta/static/src/js/embedded_signup.xml:0
 msgid "Connect WhatsApp via Meta"
 msgstr "ربط واتساب عبر Meta"
 
@@ -167,6 +170,8 @@ msgid "Last Meta Error"
 msgstr "آخر خطأ من Meta"
 
 #. module: flousflow_whatsapp_meta
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp_meta/static/src/js/embedded_signup.xml:0
 msgid "Loading Meta settings…"
 msgstr "جارٍ تحميل إعدادات Meta…"
 
@@ -337,3 +342,10 @@ msgstr "تم العثور على حساب واتساب لكن فشل الاشت�
 #. module: flousflow_whatsapp_meta
 msgid "connected successfully."
 msgstr "تم الاتصال بنجاح."
+
+
+#. module: flousflow_whatsapp_meta
+#. odoo-javascript
+#: code:addons/flousflow_whatsapp_meta/static/src/js/embedded_signup.js:0
+msgid "Waiting for Meta…"
+msgstr "جارٍ انتظار Meta…"

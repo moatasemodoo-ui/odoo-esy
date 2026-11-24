@@ -414,6 +414,14 @@ msgid "الراتب الشهري / 30 × أيام الإجازة بدون أجر
 msgstr "Monthly salary / 30 × unpaid leave days. Deducted from the net salary."
 
 #. module: mohammed_hr
+msgid "عند تفعيله يُحتسب خصم الإجازة بدون أجر في هذا الكشف (الراتب الشهري / 30 × الأيام) للإجازات من الأنواع المفعّل فيها «تخصم من الراتب». عند إيقافه لا يُطبَّق أي خصم في هذا الكشف."
+msgstr "When enabled, the unpaid leave deduction is computed in this payslip (monthly salary / 30 × days) for leaves of types with “Deduct from Salary” enabled. When disabled, no deduction is applied in this payslip."
+
+#. module: mohammed_hr
+msgid "ملاحظة: لم يُطبَّق خصم الإجازة بدون أجر في هذا الكشف باختيار المستخدم."
+msgstr "Note: the unpaid leave deduction was not applied to this payslip by user choice."
+
+#. module: mohammed_hr
 msgid "الرواتب حسب الشهر"
 msgstr "Payroll by Month"
 
@@ -548,6 +556,10 @@ msgstr "Unpaid leave deduction ("
 #. module: mohammed_hr
 msgid "خصم الإجازة بدون أجر"
 msgstr "Unpaid Leave Deduction"
+
+#. module: mohammed_hr
+msgid "تطبيق خصم الإجازة بدون أجر"
+msgstr "Apply Unpaid Leave Deduction"
 
 #. module: mohammed_hr
 msgid "دفتر يومية الرواتب"

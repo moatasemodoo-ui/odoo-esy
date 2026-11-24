@@ -50,7 +50,7 @@
               action="flousflow_period_close_action"
               sequence="5"/>
     <menuitem id="menu_flousflow_accounting_lock_dates"
-              name="Lock Datesâ€¦"
+              name="Lock Dates…"
               parent="account.account_closing_menu"
               action="flousflow_account_lock_date_action"
               groups="account.group_account_manager"

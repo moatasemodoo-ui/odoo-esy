@@ -68,14 +68,15 @@ class TestHrPayrollUnpaidLeaveAttendance(TransactionCase):
         self.assertEqual(leave.state, "validate")
         return leave
 
-    def _payslip(self, employee):
-        return self.env["mhr.payslip"].create(
-            {
-                "employee_id": employee.id,
-                "date_from": "2026-12-01",
-                "date_to": "2026-12-31",
-            }
-        )
+    def _payslip(self, employee, apply_deduction=None):
+        vals = {
+            "employee_id": employee.id,
+            "date_from": "2026-12-01",
+            "date_to": "2026-12-31",
+        }
+        if apply_deduction is not None:
+            vals["mhr_apply_unpaid_leave_deduction"] = apply_deduction
+        return self.env["mhr.payslip"].create(vals)
 
     def test_unpaid_leave_deduction(self):
         employee = self._employee("Unpaid Leave Employee")
@@ -91,6 +92,50 @@ class TestHrPayrollUnpaidLeaveAttendance(TransactionCase):
         self.assertAlmostEqual(slip.unpaid_leave_amount, 300.0, places=2)
         self.assertIn(leave, slip.unpaid_leave_ids)
         self.assertAlmostEqual(slip.net_amount, 2700.0, places=2)
+
+    def test_unpaid_leave_deduction_applied_by_default(self):
+        # The payslip toggle defaults to True, so the deduction applies
+        # exactly as before (3000 / 30 x 3 = 300) when the payslip is
+        # created without passing the flag explicitly.
+        employee = self._employee("Default Deduction Employee")
+        leave_type = self._leave_type("Test Unpaid", True)
+        leave = self._validated_leave(
+            employee, leave_type, "2026-12-07", "2026-12-09"
+        )
+        slip = self._payslip(employee)
+        self.assertTrue(slip.mhr_apply_unpaid_leave_deduction)
+        self.assertAlmostEqual(slip.unpaid_leave_days, 3.0, places=2)
+        # 3000 / 30 x 3 = 300.
+        self.assertAlmostEqual(slip.unpaid_leave_amount, 300.0, places=2)
+        self.assertIn(leave, slip.unpaid_leave_ids)
+        self.assertAlmostEqual(slip.net_amount, 2700.0, places=2)
+
+    def test_unpaid_leave_deduction_disabled_by_choice(self):
+        # Payslip toggle off + leave-type flag on: no deduction at all.
+        employee = self._employee("Disabled Deduction Employee")
+        leave_type = self._leave_type("Test Unpaid", True)
+        self._validated_leave(employee, leave_type, "2026-12-07", "2026-12-09")
+        slip = self._payslip(employee, apply_deduction=False)
+        self.assertFalse(slip.mhr_apply_unpaid_leave_deduction)
+        self.assertAlmostEqual(slip.unpaid_leave_days, 0.0, places=2)
+        self.assertAlmostEqual(slip.unpaid_leave_amount, 0.0, places=2)
+        self.assertFalse(slip.unpaid_leave_ids)
+        self.assertAlmostEqual(slip.net_amount, 3000.0, places=2)
+
+    def test_unpaid_leave_deduction_toggle_off_after_create(self):
+        # Switching the toggle off on an existing draft payslip
+        # recomputes the deduction to zero (stored computed fields
+        # depend on the toggle).
+        employee = self._employee("Toggle Off Employee")
+        leave_type = self._leave_type("Test Unpaid", True)
+        self._validated_leave(employee, leave_type, "2026-12-07", "2026-12-09")
+        slip = self._payslip(employee)
+        self.assertAlmostEqual(slip.unpaid_leave_amount, 300.0, places=2)
+        slip.mhr_apply_unpaid_leave_deduction = False
+        self.assertAlmostEqual(slip.unpaid_leave_days, 0.0, places=2)
+        self.assertAlmostEqual(slip.unpaid_leave_amount, 0.0, places=2)
+        self.assertFalse(slip.unpaid_leave_ids)
+        self.assertAlmostEqual(slip.net_amount, 3000.0, places=2)
 
     def test_paid_leave_not_deducted(self):
         employee = self._employee("Paid Leave Employee")

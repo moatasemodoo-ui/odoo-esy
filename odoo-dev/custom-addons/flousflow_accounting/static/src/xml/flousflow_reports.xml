@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
     <t t-name="flousflow_accounting.FlousflowEnterpriseReports" owl="1">
@@ -153,14 +153,14 @@
                             <td class="text-center text-nowrap">
                                 <button t-if="line.move_id"
                                         class="btn btn-link btn-sm"
-                                        title="Open Journal Entry"
+                                        t-att-title="openMoveTitle()"
                                         t-on-click="() => openMove(line)">
                                     <i class="fa fa-external-link"/>
                                 </button>
 
                                 <button t-else=""
                                         class="btn btn-link btn-sm"
-                                        title="Open Journal Items"
+                                        t-att-title="openEntriesTitle()"
                                         t-on-click="() => openEntries(line)">
                                     <i class="fa fa-list"/>
                                 </button>

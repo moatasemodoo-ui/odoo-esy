@@ -14,3 +14,7 @@ node_modules/
 backup/
 *.bak
 *.orig
+
+.env.*
+!.env.example
+*.pem

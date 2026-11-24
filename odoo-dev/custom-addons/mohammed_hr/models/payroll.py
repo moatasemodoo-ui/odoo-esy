@@ -75,6 +75,15 @@ class MhrPayslip(models.Model):
     # تُحتسب بنسبة تداخلها (أيام التداخل / أيام الإجازة الكلية ×
     # number_of_days). سطر خصم موثّق: unpaid_leave_ids تسرد الإجازات
     # المحتسبة، ويظهر المبلغ في القيد المحاسبي عند الاعتماد.
+    # الخصم اختياري في كل كشف: لا يُحتسب إلا عندما يكون خيار الكشف
+    # mhr_apply_unpaid_leave_deduction مفعّلاً (افتراضياً مفعّل) مع خيار
+    # نوع الإجازة mhr_deduct_from_salary؛ وعند إيقاف خيار الكشف تكون
+    # الأيام والمبلغ صفراً ولا تُسرد أي إجازة محتسبة.
+    mhr_apply_unpaid_leave_deduction = fields.Boolean(
+        string="تطبيق خصم الإجازة بدون أجر",
+        default=True,
+        help="عند تفعيله يُحتسب خصم الإجازة بدون أجر في هذا الكشف (الراتب الشهري / 30 × الأيام) للإجازات من الأنواع المفعّل فيها «تخصم من الراتب». عند إيقافه لا يُطبَّق أي خصم في هذا الكشف.",
+    )
     unpaid_leave_days = fields.Float(compute="_compute_unpaid_leave", store=True, string="أيام الإجازة بدون أجر", help="مجموع أيام الإجازات المعتمدة بدون أجر المتداخلة مع فترة الكشف، بعد تنسيب الإجازات المتداخلة جزئياً.")
     unpaid_leave_amount = fields.Monetary(compute="_compute_unpaid_leave", store=True, currency_field="currency_id", string="خصم الإجازة بدون أجر", help="الراتب الشهري / 30 × أيام الإجازة بدون أجر. يُخصم من صافي الراتب.")
     unpaid_leave_ids = fields.Many2many("hr.leave", string="إجازات بدون أجر المحتسبة", compute="_compute_unpaid_leave", store=True, help="الإجازات المعتمدة بدون أجر التي احتُسب خصمها في هذا الكشف.")
@@ -123,12 +132,12 @@ class MhrPayslip(models.Model):
             installments = self.env["mhr.loan.installment"].search([("employee_id", "=", rec.employee_id.id), ("state", "=", "pending"), ("due_date", "<=", rec.date_to), ("loan_id.state", "=", "disbursed"), ("payslip_id", "=", False)])
             installments.write({"payslip_id": rec.id})
 
-    @api.depends("employee_id", "date_from", "date_to", "wage")
+    @api.depends("employee_id", "date_from", "date_to", "wage", "mhr_apply_unpaid_leave_deduction")
     def _compute_unpaid_leave(self):
         for rec in self:
             leaves = self.env["hr.leave"]
             days = 0.0
-            if rec.employee_id and rec.date_from and rec.date_to:
+            if rec.mhr_apply_unpaid_leave_deduction and rec.employee_id and rec.date_from and rec.date_to:
                 leaves = self.env["hr.leave"].search([
                     ("employee_id", "=", rec.employee_id.id),
                     ("state", "=", "validate"),
