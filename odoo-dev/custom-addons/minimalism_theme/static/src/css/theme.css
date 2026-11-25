@@ -349,99 +349,100 @@
   }
 }
 
-/* FlousFlow accounting reports: white "paper" inside dark mode.
-   This lives in web.assets_backend (always loaded), so it applies even
-   when the dark bundle is cached. Forces dark text on everything inside
-   the report paper (filters, dropdowns, date inputs, table, footer).
-   The teal header keeps white text; buttons keep their own colours. */
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters *,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-table-wrap,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-table-wrap *,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-loading,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-footer,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-footer * {
-    color: #16242e !important;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-control,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-select {
-    background-color: #ffffff !important;
-    border-color: #cbd5d1 !important;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-control::placeholder {
-    color: #5b6b76 !important;
-    opacity: 1;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-select option {
-    color: #16242e !important;
-    background-color: #ffffff !important;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-table thead th {
-    background-color: #f6f8f7 !important;
-    color: #16242e !important;
-}
-
 /* =========================================================
-   FlousFlow report FORM VIEW in dark mode (ALL reports):
-   the form keeps its light "paper" (white group cards +
-   light sheet), so force dark text on every field, label,
-   input and list line inside the paper. The teal banner +
-   title keep their white text; header buttons keep their
-   own colours. Covers ALL reports (GL, trial balance, P&L,
-   balance sheet, aged rec/pay, partner/customer/vendor
-   statements, tax, ...) because they all share
-   flousflow_account_report_view_form /
-   flousflow_partner_statement_view_form (class
-   o_flousflow_accounting). NOTE: this is the FORM VIEW,
-   not the OWL .o_flousflow_owl component (which has its
-   own separate rule above/below).
+   FlousFlow accounting reports - TRUE DARK THEME (redesign
+   2026-11-25). The old rules pinned a LIGHT paper in dark
+   mode; the user reported the Report Options sheet stayed
+   pale while the top bar was dark. Now the whole report
+   page turns dark: dark slate surfaces, light text,
+   teal header, gold accents. Values mirror
+   flousflow_accounting/static/src/scss/flousflow_enterprise.scss
+   (web.assets_backend, always loaded).
+   NOTE: the OWL component .o_flousflow_owl is a client
+   action, NOT inside a form view - scope it directly.
    ========================================================= */
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet_bg,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl {
+    background-color: #101d26 !important;
+}
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet {
-    background-color: #f6f8f7 !important;
+    background-color: #1a2b36 !important;
+    border-color: #2e4756 !important;
+    color: #eef4f2 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group:not(.o_inner_group),
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table-wrap {
+    background-color: #1a2b36 !important;
+    border-color: #2e4756 !important;
 }
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group *,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list * {
-    color: #16242e !important;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group .o_horizontal_separator {
-    color: #0e7c66 !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tbody td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters *,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table tbody td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-footer,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-footer * {
+    color: #eef4f2 !important;
 }
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget .o_input,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget input,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget select,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget textarea,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-control,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-select {
-    background-color: #ffffff !important;
-    color: #16242e !important;
-    border-color: #cbd5d1 !important;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget .o_input {
-    border: 1px solid #cbd5d1 !important;
-    border-radius: 6px !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-select,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-control,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-select {
+    background-color: #223845 !important;
+    color: #eef4f2 !important;
+    border-color: #3d5a68 !important;
 }
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting input::placeholder,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting textarea::placeholder {
-    color: #5b6b76 !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting textarea::placeholder,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-control::placeholder {
+    color: #a9bcc5 !important;
     opacity: 1 !important;
 }
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting select option {
-    color: #16242e !important;
-    background-color: #ffffff !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting select option,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-select option {
+    color: #eef4f2 !important;
+    background-color: #1a2b36 !important;
 }
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list thead th {
-    background-color: #d9efe8 !important;
-    color: #0f2a43 !important;
+/* Table header: teal, white text - in dark mode too */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list thead th,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table thead th {
+    background-color: #0a5f4f !important;
+    color: #ffffff !important;
+}
+/* Totals footer: navy, white text */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tfoot,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tfoot td {
+    background-color: #0f2a43 !important;
+    color: #ffffff !important;
+}
+/* Section + total rows in dark mode */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tr.text-muted td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table .ff-section-row td {
+    background-color: #173b31 !important;
+    color: #7fd6b5 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tr.text-bf td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table .ff-total-row td {
+    background-color: #16473a !important;
+    color: #eaf6f1 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group .o_horizontal_separator,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_horizontal_separator {
+    color: #5fd3a8 !important;
 }
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_many2many_tags .badge,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_tag {
-    color: #16242e !important;
-    background-color: #d9efe8 !important;
+    color: #8fe3c0 !important;
+    background-color: #16473a !important;
 }
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_invalid .o_form_label,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_label.text-danger {
-    color: #c0394b !important;
+    color: #f08a94 !important;
 }

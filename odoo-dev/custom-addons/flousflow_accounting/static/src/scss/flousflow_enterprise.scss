@@ -1,28 +1,110 @@
 /* =====================================================
    FLOUSFLOW ACCOUNTING - ENTERPRISE REPORT EXPERIENCE
-   Odoo.Esy brand palette (emerald/navy/gold) - recolored Round 7 part 12
-   (was the FlousFlow plum palette; the duplicated OWL block is kept once)
+   Odoo.Esy brand palette (emerald / navy / gold)
    Odoo 19 Community
+   -----------------------------------------------------
+   DESIGN (redesign 2026-11-25): a TRUE dual theme.
+   The report page FOLLOWS the mode, like the rest of
+   Odoo: light paper in day mode, deep slate surfaces in
+   night mode. The old approach (pinning a light paper in
+   dark mode) is GONE - the user reported the Report
+   Options sheet stayed pale/washed-out while the top bar
+   was dark, and asked for the page to actually turn dark.
+   Both UIs share the same tokens:
+     (A) OWL component .o_flousflow_owl
+         (action_flousflow_enterprise_reports)
+     (B) form views .o_form_view.o_flousflow_accounting
+         (flousflow_account_report_view_form +
+          flousflow_partner_statement_view_form)
+   The mode switch is the theme's data-min-mode="dark"
+   on .o_web_client.o_min_theme. These rules live in
+   web.assets_backend (always loaded), so the dark theme
+   applies even when the dark-only bundle is cached.
+   RTL: logical properties only (inline-start/end), no
+   physical left/right. No Odoo purple (#714b67) anywhere.
    ===================================================== */
 
-.o_form_view.o_flousflow_accounting {
+/* ---------- Design tokens: LIGHT (day mode) ---------- */
+.o_form_view.o_flousflow_accounting,
+.o_flousflow_owl {
     --ff-primary: #0e7c66;
     --ff-primary-dark: #0a5f4f;
     --ff-accent: #2fbf8f;
-    --ff-bg: #f6f8f7;
-    --ff-border: #dee7e2;
-    --ff-muted: #5b6b76;
+    --ff-accent-soft: #5fd3a8;
+    --ff-navy: #0f2a43;
+    --ff-navy-2: #163a5c;
+    --ff-gold: #e9a426;
+    --ff-gold-soft: #fdf3d7;
+    --ff-paper: #f4f7f5;
+    --ff-surface: #ffffff;
+    --ff-surface-2: #f2f7f4;
     --ff-text: #16242e;
+    --ff-muted: #5b6b76;
+    --ff-border: #dce7e1;
+    --ff-input-bg: #fbfdfc;
+    --ff-input-border: #cfdbd5;
+    --ff-hover: #e6f3ec;
+    --ff-section-bg: #eaf6f1;
+    --ff-section-text: #0a5f4f;
+    --ff-total-bg: #d9efe8;
+    --ff-total-text: #0f2a43;
+    --ff-thead-bg: linear-gradient(115deg, #0f2a43, #163a5c);
+    --ff-thead-text: #ffffff;
+    --ff-tfoot-bg: #0f2a43;
+    --ff-tfoot-text: #ffffff;
+    --ff-tag-bg: #d9efe8;
+    --ff-tag-text: #0a5f4f;
     --ff-success: #16845b;
+    --ff-debit: #0a7a52;
+    --ff-credit: #0f2a43;
     --ff-danger: #c0394b;
+    --ff-amber: #9a6b00;
+    --ff-shadow: 0 10px 28px rgba(16, 24, 40, .09);
+    --ff-shadow-sm: 0 2px 10px rgba(16, 24, 40, .06);
+}
 
-    background: var(--ff-bg);
+/* ---------- Design tokens: DARK (night mode) ---------- */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl {
+    --ff-paper: #101d26;
+    --ff-surface: #1a2b36;
+    --ff-surface-2: #1e3240;
+    --ff-text: #eef4f2;
+    --ff-muted: #a9bcc5;
+    --ff-border: #2e4756;
+    --ff-input-bg: #223845;
+    --ff-input-border: #3d5a68;
+    --ff-hover: #24404f;
+    --ff-section-bg: #173b31;
+    --ff-section-text: #7fd6b5;
+    --ff-total-bg: #16473a;
+    --ff-total-text: #eaf6f1;
+    --ff-thead-bg: linear-gradient(115deg, #0e7c66, #0a5f4f);
+    --ff-thead-text: #ffffff;
+    --ff-tfoot-bg: #0f2a43;
+    --ff-tfoot-text: #ffffff;
+    --ff-tag-bg: #16473a;
+    --ff-tag-text: #8fe3c0;
+    --ff-success: #4cc38f;
+    --ff-debit: #4cc38f;
+    --ff-credit: #9fc3e8;
+    --ff-danger: #f08a94;
+    --ff-amber: #f2c14e;
+    --ff-shadow: 0 10px 28px rgba(0, 0, 0, .38);
+    --ff-shadow-sm: 0 2px 10px rgba(0, 0, 0, .30);
+}
+
+/* =========================================================
+   FORM VIEW (B) - shared report page
+   ========================================================= */
+.o_form_view.o_flousflow_accounting {
+    background: var(--ff-paper);
     color: var(--ff-text);
 }
 
-/* Main sheet */
+/* Main sheet: follows the mode (light paper / dark slate) */
 .o_form_view.o_flousflow_accounting .o_form_sheet_bg {
-    background: var(--ff-bg);
+    background: var(--ff-paper);
 }
 
 .o_form_view.o_flousflow_accounting .o_form_sheet {
@@ -30,32 +112,37 @@
     width: calc(100% - 36px);
     margin: 18px auto;
     padding: 26px;
+    background: var(--ff-surface);
     border: 1px solid var(--ff-border);
-    border-radius: 13px;
-    box-shadow: 0 3px 14px rgba(16, 24, 40, .045);
+    border-block-start: 4px solid var(--ff-primary);
+    border-radius: 16px;
+    box-shadow: var(--ff-shadow);
+    color: var(--ff-text);
 }
 
 /* Header buttons */
 .o_form_view.o_flousflow_accounting .o_form_statusbar,
 .o_form_view.o_flousflow_accounting .o_statusbar_buttons {
-    background: #fff;
+    background: var(--ff-surface);
 }
 
 .o_form_view.o_flousflow_accounting .o_form_buttons_view button,
 .o_form_view.o_flousflow_accounting .o_statusbar_buttons button {
-    border-radius: 7px;
+    border-radius: 8px;
+    font-weight: 600;
 }
 
 .o_form_view.o_flousflow_accounting .o_form_view_header {
     border-bottom: 1px solid var(--ff-border);
 }
 
-/* Primary actions */
+/* Primary + secondary actions */
 .o_form_view.o_flousflow_accounting button.btn-primary {
-    background: var(--ff-primary);
-    border-color: var(--ff-primary);
-    border-radius: 7px;
-    font-weight: 600;
+    background: linear-gradient(135deg, #14a07f, #0e7c66);
+    border-color: #0e7c66;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(14, 124, 102, .35);
 }
 
 .o_form_view.o_flousflow_accounting button.btn-primary:hover {
@@ -63,13 +150,34 @@
     border-color: var(--ff-primary-dark);
 }
 
-/* Report title */
+.o_form_view.o_flousflow_accounting button.btn-secondary {
+    background: var(--ff-surface);
+    border-color: var(--ff-input-border);
+    color: var(--ff-text);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.o_form_view.o_flousflow_accounting button.btn-secondary:hover {
+    background: var(--ff-surface-2);
+    border-color: var(--ff-primary);
+    color: var(--ff-primary);
+}
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting button.btn-secondary:hover {
+    color: var(--ff-accent-soft);
+}
+
+/* Report title + banner: emerald -> navy gradient, white text,
+   gold underline - identical in both modes (readable on gradient) */
 .o_form_view.o_flousflow_accounting .oe_title {
-    padding: 18px 22px;
+    padding: 20px 24px;
     margin-bottom: 22px;
-    border-radius: 11px;
+    border-radius: 14px;
+    border-block-end: 3px solid var(--ff-gold);
     background: linear-gradient(115deg, #0e7c66, #0f2a43);
     color: #fff;
+    box-shadow: var(--ff-shadow-sm);
 }
 
 .o_form_view.o_flousflow_accounting .oe_title h1,
@@ -82,16 +190,17 @@
 
 .o_form_view.o_flousflow_accounting .oe_title h3,
 .o_form_view.o_flousflow_accounting .oe_title .text-muted {
-    color: rgba(255,255,255,.8) !important;
+    color: rgba(255, 255, 255, .82) !important;
 }
 
-/* Banner */
 .o_form_view.o_flousflow_accounting .flousflow-report-banner {
-    padding: 20px 24px;
+    padding: 22px 26px;
     margin: 0 0 22px;
-    border-radius: 12px;
+    border-radius: 14px;
+    border-block-end: 3px solid var(--ff-gold);
     background: linear-gradient(115deg, #0e7c66, #0f2a43);
     color: #fff;
+    box-shadow: var(--ff-shadow-sm);
 }
 
 .o_form_view.o_flousflow_accounting .flousflow-report-banner h2 {
@@ -103,102 +212,174 @@
 
 .o_form_view.o_flousflow_accounting .flousflow-report-banner p {
     margin: 0;
-    color: rgba(255,255,255,.82);
+    color: rgba(255, 255, 255, .85);
     font-size: 13px;
 }
 
-/* Groups / filters */
+/* Groups / filters: card follows the mode */
 .o_form_view.o_flousflow_accounting .o_group {
     margin-bottom: 18px;
+    color: var(--ff-text);
 }
 
 .o_form_view.o_flousflow_accounting .o_group:not(.o_inner_group) {
-    padding: 17px;
+    padding: 20px;
     border: 1px solid var(--ff-border);
-    border-radius: 10px;
-    background: #fff;
+    border-radius: 14px;
+    background: var(--ff-surface);
+    box-shadow: var(--ff-shadow-sm);
 }
 
 .o_form_view.o_flousflow_accounting .o_group .o_horizontal_separator {
     color: var(--ff-primary);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 14px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group .o_horizontal_separator {
+    color: var(--ff-accent-soft);
+}
+
+.o_form_view.o_flousflow_accounting .o_form_label {
+    color: var(--ff-muted);
+    font-weight: 600;
 }
 
 .o_form_view.o_flousflow_accounting .o_field_widget input,
 .o_form_view.o_flousflow_accounting .o_field_widget select,
-.o_form_view.o_flousflow_accounting .o_field_widget textarea {
-    border-color: #dee7e2;
-    border-radius: 6px;
+.o_form_view.o_flousflow_accounting .o_field_widget textarea,
+.o_form_view.o_flousflow_accounting .o_field_widget .o_input {
+    background-color: var(--ff-input-bg);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-input-border);
+    border-radius: 8px;
+    min-height: 38px;
 }
 
 .o_form_view.o_flousflow_accounting .o_field_widget input:focus,
 .o_form_view.o_flousflow_accounting .o_field_widget select:focus,
-.o_form_view.o_flousflow_accounting .o_field_widget textarea:focus {
+.o_form_view.o_flousflow_accounting .o_field_widget textarea:focus,
+.o_form_view.o_flousflow_accounting .o_field_widget .o_input:focus {
     border-color: var(--ff-primary);
-    box-shadow: 0 0 0 2px rgba(14,124,102,.10);
+    box-shadow: 0 0 0 3px rgba(14, 124, 102, .18);
+    outline: none;
 }
 
-/* Tags */
-.o_form_view.o_flousflow_accounting .o_field_many2many_tags .badge {
-    border-radius: 5px;
+.o_form_view.o_flousflow_accounting input::placeholder,
+.o_form_view.o_flousflow_accounting textarea::placeholder {
+    color: var(--ff-muted);
+    opacity: 1;
+}
+
+.o_form_view.o_flousflow_accounting select option {
+    background-color: var(--ff-surface);
+    color: var(--ff-text);
+}
+
+/* Tags: emerald pills */
+.o_form_view.o_flousflow_accounting .o_field_many2many_tags .badge,
+.o_form_view.o_flousflow_accounting .o_tag {
+    background-color: var(--ff-tag-bg);
+    color: var(--ff-tag-text);
+    border-radius: 999px;
+    font-weight: 600;
+    padding: 3px 10px;
 }
 
 /* Section separators */
 .o_form_view.o_flousflow_accounting .o_horizontal_separator {
     margin-top: 18px;
     margin-bottom: 12px;
+    color: var(--ff-primary);
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_horizontal_separator {
+    color: var(--ff-accent-soft);
 }
 
 /* Report table */
 .o_form_view.o_flousflow_accounting .flousflow-report-list {
     border: 1px solid var(--ff-border);
-    border-radius: 10px;
+    border-radius: 14px;
     overflow: hidden;
-    background: #fff;
+    background: var(--ff-surface);
+    box-shadow: var(--ff-shadow-sm);
 }
 
 .o_form_view.o_flousflow_accounting .flousflow-report-list thead th {
-    padding: 12px 10px;
-    background: #d9efe8;
-    color: #0f2a43;
+    padding: 13px 12px;
+    background: var(--ff-thead-bg);
+    color: var(--ff-thead-text);
     font-weight: 700;
-    border-bottom: 1px solid #dee7e2;
+    font-size: 12px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ff-gold);
     white-space: nowrap;
 }
 
 .o_form_view.o_flousflow_accounting .flousflow-report-list tbody td {
-    padding: 9px 10px;
-    border-bottom: 1px solid #edf0f3;
+    padding: 10px 12px;
+    background: var(--ff-surface);
+    color: var(--ff-text);
+    border-bottom: 1px solid var(--ff-border);
     vertical-align: middle;
 }
 
-.o_form_view.o_flousflow_accounting .flousflow-report-list tbody tr:hover td {
-    background: #f6f8f7;
+.o_form_view.o_flousflow_accounting .flousflow-report-list tbody tr:nth-child(even) td {
+    background: var(--ff-surface-2);
 }
 
+.o_form_view.o_flousflow_accounting .flousflow-report-list tbody tr:hover td {
+    background: var(--ff-hover);
+}
+
+/* Totals: navy footer band, white text */
 .o_form_view.o_flousflow_accounting .flousflow-report-list tfoot {
-    background: #d9efe8;
+    background: var(--ff-tfoot-bg);
+    color: var(--ff-tfoot-text);
     font-weight: 700;
+}
+
+.o_form_view.o_flousflow_accounting .flousflow-report-list tfoot td {
+    background: var(--ff-tfoot-bg);
+    color: var(--ff-tfoot-text);
+    border-top: 2px solid var(--ff-gold);
+    padding: 11px 12px;
 }
 
 /* Totals and sections - Odoo decorations */
-.o_form_view.o_flousflow_accounting .flousflow-report-list
-tr.text-bf td,
-.o_form_view.o_flousflow_accounting .flousflow-report-list
-tr.o_data_row.text-bf td {
-    font-weight: 700;
+.o_form_view.o_flousflow_accounting .flousflow-report-list tr.text-bf td,
+.o_form_view.o_flousflow_accounting .flousflow-report-list tr.o_data_row.text-bf td {
+    background: var(--ff-total-bg);
+    color: var(--ff-total-text);
+    font-weight: 800;
+    border-top: 2px solid var(--ff-primary);
 }
 
-.o_form_view.o_flousflow_accounting .flousflow-report-list
-tr.text-muted td {
-    color: #5b6b76;
+.o_form_view.o_flousflow_accounting .flousflow-report-list tr.text-muted td,
+.o_form_view.o_flousflow_accounting .flousflow-report-list tr.o_data_row.text-muted td {
+    background: var(--ff-section-bg);
+    color: var(--ff-section-text);
+    font-weight: 700;
+    border-inline-start: 3px solid var(--ff-accent);
 }
 
 /* Numeric columns */
-.o_form_view.o_flousflow_accounting .flousflow-report-list
-.o_list_number {
+.o_form_view.o_flousflow_accounting .flousflow-report-list .o_list_number {
     font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* Invalid fields keep the red */
+.o_form_view.o_flousflow_accounting .o_field_invalid .o_form_label,
+.o_form_view.o_flousflow_accounting .o_form_label.text-danger {
+    color: var(--ff-danger) !important;
 }
 
 /* Notes */
@@ -211,7 +392,7 @@ tr.text-muted td {
     .o_form_view.o_flousflow_accounting .o_form_sheet {
         width: calc(100% - 12px);
         margin: 6px auto;
-        padding: 12px;
+        padding: 14px;
     }
 
     .o_form_view.o_flousflow_accounting .oe_title {
@@ -224,16 +405,16 @@ tr.text-muted td {
 }
 
 /* =========================================================
-   FLOUSFLOW ENTERPRISE REPORTS - OWL INTERFACE
+   FLOUSFLOW ENTERPRISE REPORTS - OWL INTERFACE (A)
    ========================================================= */
-
 .o_flousflow_owl {
-    padding: 24px;
+    padding: 28px;
     min-height: 100%;
-    background: #f6f8f7;
-    color: #16242e;
+    background: var(--ff-paper);
+    color: var(--ff-text);
 }
 
+/* Header: gradient banner card, gold underline, white text */
 .o_flousflow_owl .ff-report-header {
     display: flex;
     justify-content: space-between;
@@ -241,18 +422,24 @@ tr.text-muted td {
     flex-wrap: wrap;
     gap: 18px;
     margin-bottom: 24px;
+    padding: 22px 26px;
+    border-radius: 16px;
+    border-block-end: 3px solid var(--ff-gold);
+    background: linear-gradient(115deg, #0e7c66, #0f2a43);
+    color: #fff;
+    box-shadow: var(--ff-shadow);
 }
 
 .o_flousflow_owl .ff-report-header h2 {
     margin: 0;
     font-size: 25px;
     font-weight: 700;
-    color: #0f2a43;
+    color: #fff;
 }
 
 .o_flousflow_owl .ff-report-header p {
     margin: 5px 0 0;
-    color: #5b6b76;
+    color: rgba(255, 255, 255, .85);
 }
 
 .o_flousflow_owl .ff-report-actions {
@@ -262,20 +449,43 @@ tr.text-muted td {
 }
 
 .o_flousflow_owl .ff-report-actions .btn-primary {
-    background: #0e7c66;
-    border-color: #0e7c66;
+    background: var(--ff-gold);
+    border-color: var(--ff-gold);
+    color: #0f2a43;
+    font-weight: 700;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+}
+
+.o_flousflow_owl .ff-report-actions .btn-primary:hover {
+    background: #f2bd45;
+    border-color: #f2bd45;
+    color: #0f2a43;
+}
+
+.o_flousflow_owl .ff-report-actions .btn-secondary {
+    background: rgba(255, 255, 255, .14);
+    border-color: rgba(255, 255, 255, .45);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.o_flousflow_owl .ff-report-actions .btn-secondary:hover {
+    background: rgba(255, 255, 255, .26);
+    color: #fff;
 }
 
 .o_flousflow_owl .ff-report-filters {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-    gap: 14px;
-    padding: 20px;
+    gap: 16px;
+    padding: 22px;
     margin-bottom: 20px;
-    background: #fff;
-    border: 1px solid #dee7e2;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(30, 40, 60, .04);
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border);
+    border-radius: 14px;
+    box-shadow: var(--ff-shadow-sm);
 }
 
 .o_flousflow_owl .ff-filter-field {
@@ -285,143 +495,249 @@ tr.text-muted td {
 }
 
 .o_flousflow_owl .ff-filter-field label {
-    font-size: 12px;
-    font-weight: 700;
-    color: #5b6b76;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ff-muted);
 }
 
 .o_flousflow_owl .ff-filter-field .form-control,
 .o_flousflow_owl .ff-filter-field .form-select {
-    min-height: 40px;
-    border-color: #dee7e2;
-    border-radius: 6px;
+    min-height: 42px;
+    background-color: var(--ff-input-bg);
+    color: var(--ff-text);
+    border: 1px solid var(--ff-input-border);
+    border-radius: 8px;
+}
+
+.o_flousflow_owl .ff-filter-field .form-control:focus,
+.o_flousflow_owl .ff-filter-field .form-select:focus {
+    border-color: var(--ff-primary);
+    box-shadow: 0 0 0 3px rgba(14, 124, 102, .18);
+    outline: none;
+}
+
+.o_flousflow_owl .ff-filter-field .form-control::placeholder {
+    color: var(--ff-muted);
+    opacity: 1;
+}
+
+.o_flousflow_owl .ff-filter-field .form-select option {
+    background-color: var(--ff-surface);
+    color: var(--ff-text);
 }
 
 .o_flousflow_owl .ff-report-table-wrap {
     overflow: auto;
-    background: #fff;
-    border: 1px solid #dee7e2;
-    border-radius: 10px;
+    background: var(--ff-surface);
+    border: 1px solid var(--ff-border);
+    border-radius: 14px;
+    box-shadow: var(--ff-shadow-sm);
 }
 
 .o_flousflow_owl .ff-report-table {
     min-width: 1250px;
     margin: 0;
     font-size: 13px;
+    background: var(--ff-surface);
+    color: var(--ff-text);
 }
 
 .o_flousflow_owl .ff-report-table thead th {
     position: sticky;
     top: 0;
     z-index: 1;
-    padding: 14px 10px;
-    background: #0f2a43;
-    color: #fff;
-    font-weight: 600;
+    padding: 14px 12px;
+    background: var(--ff-thead-bg);
+    color: var(--ff-thead-text);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ff-gold);
     white-space: nowrap;
 }
 
 .o_flousflow_owl .ff-report-table tbody td {
-    padding: 10px;
-    border-bottom: 1px solid #edf0f2;
+    padding: 10px 12px;
+    background: var(--ff-surface);
+    color: var(--ff-text);
+    border-bottom: 1px solid var(--ff-border);
     vertical-align: middle;
 }
 
-.o_flousflow_owl .ff-report-table tbody tr:hover {
-    background: #f6f8f7;
+.o_flousflow_owl .ff-report-table tbody tr:nth-child(even) td {
+    background: var(--ff-surface-2);
 }
 
-.o_flousflow_owl .ff-report-table .ff-total-row {
-    background: #d9efe8;
-    font-weight: 700;
+.o_flousflow_owl .ff-report-table tbody tr:hover td {
+    background: var(--ff-hover);
 }
 
-.o_flousflow_owl .ff-report-table .ff-section-row {
-    background: #f6f8f7;
+/* Colour-coded amounts (OWL columns are fixed in the template:
+   5 debit, 6 credit, 7 balance, 8 comparison, 9 variance) */
+.o_flousflow_owl .ff-report-table tbody td:nth-child(5) {
+    color: var(--ff-debit);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_flousflow_owl .ff-report-table tbody td:nth-child(6) {
+    color: var(--ff-credit);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_flousflow_owl .ff-report-table tbody td:nth-child(7) {
+    color: var(--ff-text);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_flousflow_owl .ff-report-table tbody td:nth-child(8),
+.o_flousflow_owl .ff-report-table tbody td:nth-child(9) {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Section + total rows */
+.o_flousflow_owl .ff-report-table .ff-section-row td {
+    background: var(--ff-section-bg);
+    color: var(--ff-section-text);
+    font-weight: 700;
+    border-inline-start: 3px solid var(--ff-accent);
+}
+
+.o_flousflow_owl .ff-report-table .ff-total-row td {
+    background: var(--ff-total-bg);
+    color: var(--ff-total-text);
+    font-weight: 800;
+    border-top: 2px solid var(--ff-primary);
 }
 
 .o_flousflow_owl .ff-empty {
-    padding: 55px 15px !important;
-    color: #5b6b76;
+    padding: 60px 15px !important;
+    color: var(--ff-muted);
+    font-size: 15px;
 }
 
 .o_flousflow_owl .ff-report-loading {
     padding: 30px;
     text-align: center;
-    color: #0e7c66;
+    color: var(--ff-primary);
     font-weight: 600;
+}
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-loading {
+    color: var(--ff-accent-soft);
 }
 
 .o_flousflow_owl .ff-report-footer {
     display: flex;
     justify-content: space-between;
     padding: 14px 4px;
-    color: #5b6b76;
+    color: var(--ff-muted);
     font-size: 12px;
 }
 
 /* =========================================================
-   FlousFlow report FORM VIEW in dark mode (ALL reports):
-   the form keeps its light "paper" (white group cards +
-   light sheet), so force dark text on every field, label,
-   input and list line inside the paper. The teal banner +
-   title keep their white text; header buttons keep their
-   own colours. Covers ALL reports (GL, trial balance, P&L,
-   balance sheet, aged rec/pay, partner/customer/vendor
-   statements, tax, ...) because they all share
-   flousflow_account_report_view_form /
-   flousflow_partner_statement_view_form (class
-   o_flousflow_accounting). NOTE: this is the FORM VIEW,
-   not the OWL .o_flousflow_owl component (which has its
-   own separate rule above/below).
+   DARK-MODE SAFETY NET (form view + OWL, both modes of the
+   theme): the Minimalism theme forces its own white
+   --min-ink on generic form/list elements in dark mode.
+   On the new DARK surfaces that white is correct; on the
+   gradient header / navy table header / navy footer it
+   must stay white, and on inputs it must sit on a dark
+   field - never on a light paper, because there is no
+   light paper any more. These rules mirror the same
+   values in minimalism_theme theme.css + dark_components.scss
+   so all three files agree.
    ========================================================= */
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet_bg,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet {
-    background-color: #f6f8f7 !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl {
+    background-color: var(--ff-paper) !important;
 }
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet {
+    background-color: var(--ff-surface) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-text) !important;
+}
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group:not(.o_inner_group),
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table-wrap {
+    background-color: var(--ff-surface) !important;
+    border-color: var(--ff-border) !important;
+}
+
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group *,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list * {
-    color: #16242e !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tbody td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters *,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table tbody td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-footer,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-footer * {
+    color: var(--ff-text) !important;
 }
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group .o_horizontal_separator {
-    color: #0e7c66 !important;
-}
+
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget .o_input,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget input,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget select,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget textarea,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-control,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-select {
-    background-color: #ffffff !important;
-    color: #16242e !important;
-    border-color: #cbd5d1 !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-select,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-control,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-select {
+    background-color: var(--ff-input-bg) !important;
+    color: var(--ff-text) !important;
+    border-color: var(--ff-input-border) !important;
 }
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget .o_input {
-    border: 1px solid #cbd5d1 !important;
-    border-radius: 6px !important;
-}
+
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting input::placeholder,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting textarea::placeholder {
-    color: #5b6b76 !important;
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting textarea::placeholder,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-control::placeholder {
+    color: var(--ff-muted) !important;
     opacity: 1 !important;
 }
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting select option {
-    color: #16242e !important;
-    background-color: #ffffff !important;
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting select option,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-filters .form-select option {
+    color: var(--ff-text) !important;
+    background-color: var(--ff-surface) !important;
 }
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list thead th {
-    background-color: #d9efe8 !important;
-    color: #0f2a43 !important;
+
+/* Table header + footer stay navy/teal with WHITE text in dark mode */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list thead th,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table thead th {
+    background: var(--ff-thead-bg) !important;
+    background-color: #0a5f4f !important;
+    color: #ffffff !important;
 }
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tfoot,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tfoot td {
+    background-color: var(--ff-tfoot-bg) !important;
+    color: #ffffff !important;
+}
+
+/* Section + total rows in dark mode */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tr.text-muted td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table .ff-section-row td {
+    background-color: var(--ff-section-bg) !important;
+    color: var(--ff-section-text) !important;
+}
+
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list tr.text-bf td,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_flousflow_owl .ff-report-table .ff-total-row td {
+    background-color: var(--ff-total-bg) !important;
+    color: var(--ff-total-text) !important;
+}
+
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_many2many_tags .badge,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_tag {
-    color: #16242e !important;
-    background-color: #d9efe8 !important;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_invalid .o_form_label,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_label.text-danger {
-    color: #c0394b !important;
+    color: var(--ff-tag-text) !important;
+    background-color: var(--ff-tag-bg) !important;
 }
