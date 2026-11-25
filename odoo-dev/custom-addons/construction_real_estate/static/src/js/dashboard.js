@@ -30,7 +30,7 @@ export class ConstructionDashboard extends Component {
             this.state.loading = false;
         }
     }
-    open(xmlId) { return this.action.doAction(xmlId); }
+    open = (xmlId) => { return this.action.doAction(xmlId); };
     refresh() { this.state.loading = true; return this.loadCounts(); }
 }
 registry.category("actions").add("construction_real_estate.dashboard", ConstructionDashboard);

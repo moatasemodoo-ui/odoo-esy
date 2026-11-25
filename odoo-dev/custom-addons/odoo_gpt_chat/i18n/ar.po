@@ -1,0 +1,72 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoo_gpt_chat
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 19:40+0300\n"
+"PO-Revision-Date: 2026-11-25 19:40+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: odoo_gpt_chat
+#: model:ir.model.fields,field_description:odoo_gpt_chat.field_res_config_settings__chat_bot_id
+msgid "Chat bot ID"
+msgstr "معرّف روبوت المحادثة"
+
+#. module: odoo_gpt_chat
+#: model:ir.model.fields,field_description:odoo_gpt_chat.field_res_config_settings__show_chat_bot
+msgid "Show chat Bot"
+msgstr "إظهار روبوت المحادثة"
+
+#. module: odoo_gpt_chat
+#: model:ir.model.fields,field_description:odoo_gpt_chat.field_res_config_settings__show_chat_bot_f
+msgid "Show chat Bot in frontend"
+msgstr "إظهار روبوت المحادثة في الواجهة"
+
+#. module: odoo_gpt_chat
+#: model:ir.model.fields,field_description:odoo_gpt_chat.field_res_config_settings__show_chat_bot_b
+msgid "Show chat Bot in backend"
+msgstr "إظهار روبوت المحادثة في لوحة التحكم"
+
+#. module: odoo_gpt_chat
+#: model:ir.ui.view,arch_db:odoo_gpt_chat.res_config_settings_view_form
+msgid "Add AI powered chatbot to your odoo software."
+msgstr "أضف روبوت محادثة بالذكاء الاصطناعي إلى نظام أودو."
+
+#. module: odoo_gpt_chat
+#: model:ir.ui.view,arch_db:odoo_gpt_chat.res_config_settings_view_form
+msgid "Generate chatbot ID"
+msgstr "إنشاء معرّف روبوت المحادثة"
+
+#. module: odoo_gpt_chat
+#: model:ir.ui.view,arch_db:odoo_gpt_chat.res_config_settings_view_form
+msgid "Select this checkbox if you want to show your chatbot in frontend"
+msgstr "حدّد هذا الخيار إذا أردت إظهار روبوت المحادثة في الواجهة"
+
+#. module: odoo_gpt_chat
+#: model:ir.ui.view,arch_db:odoo_gpt_chat.res_config_settings_view_form
+msgid "Select this checkbox if you want to show your chatbot in backend"
+msgstr "حدّد هذا الخيار إذا أردت إظهار روبوت المحادثة في لوحة التحكم"
+
+#. module: odoo_gpt_chat
+#: model:ir.ui.view,arch_db:odoo_gpt_chat.view_whisperchat_users_form
+msgid "Access Rights"
+msgstr "صلاحيات الوصول"
+
+#. module: odoo_gpt_chat
+#: model:ir.ui.view,arch_db:odoo_gpt_chat.view_whisperchat_users_form
+msgid "Bot User Access"
+msgstr "صلاحية مستخدم الروبوت"
+
+#. module: odoo_gpt_chat
+#: model:ir.ui.view,arch_db:odoo_gpt_chat.whis_crm_lead_inherit_form_view_bits
+msgid "Fetch chat"
+msgstr "جلب المحادثة"

@@ -348,3 +348,100 @@
     font-size: calc(1em + 2px) !important;
   }
 }
+
+/* FlousFlow accounting reports: white "paper" inside dark mode.
+   This lives in web.assets_backend (always loaded), so it applies even
+   when the dark bundle is cached. Forces dark text on everything inside
+   the report paper (filters, dropdowns, date inputs, table, footer).
+   The teal header keeps white text; buttons keep their own colours. */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters *,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-table-wrap,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-table-wrap *,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-loading,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-footer,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-footer * {
+    color: #16242e !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-control,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-select {
+    background-color: #ffffff !important;
+    border-color: #cbd5d1 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-control::placeholder {
+    color: #5b6b76 !important;
+    opacity: 1;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-filters .form-select option {
+    color: #16242e !important;
+    background-color: #ffffff !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_flousflow_owl .ff-report-table thead th {
+    background-color: #f6f8f7 !important;
+    color: #16242e !important;
+}
+
+/* =========================================================
+   FlousFlow report FORM VIEW in dark mode (ALL reports):
+   the form keeps its light "paper" (white group cards +
+   light sheet), so force dark text on every field, label,
+   input and list line inside the paper. The teal banner +
+   title keep their white text; header buttons keep their
+   own colours. Covers ALL reports (GL, trial balance, P&L,
+   balance sheet, aged rec/pay, partner/customer/vendor
+   statements, tax, ...) because they all share
+   flousflow_account_report_view_form /
+   flousflow_partner_statement_view_form (class
+   o_flousflow_accounting). NOTE: this is the FORM VIEW,
+   not the OWL .o_flousflow_owl component (which has its
+   own separate rule above/below).
+   ========================================================= */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet_bg,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_sheet {
+    background-color: #f6f8f7 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group *,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list * {
+    color: #16242e !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_group .o_horizontal_separator {
+    color: #0e7c66 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget .o_input,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget input,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget select,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget textarea,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-control,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .form-select {
+    background-color: #ffffff !important;
+    color: #16242e !important;
+    border-color: #cbd5d1 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_widget .o_input {
+    border: 1px solid #cbd5d1 !important;
+    border-radius: 6px !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting input::placeholder,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting textarea::placeholder {
+    color: #5b6b76 !important;
+    opacity: 1 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting select option {
+    color: #16242e !important;
+    background-color: #ffffff !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .flousflow-report-list thead th {
+    background-color: #d9efe8 !important;
+    color: #0f2a43 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_many2many_tags .badge,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_tag {
+    color: #16242e !important;
+    background-color: #d9efe8 !important;
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_invalid .o_form_label,
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_label.text-danger {
+    color: #c0394b !important;
+}

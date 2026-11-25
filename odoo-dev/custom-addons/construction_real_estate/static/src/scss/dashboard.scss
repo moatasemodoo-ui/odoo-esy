@@ -20,3 +20,23 @@
     @media (max-width:1000px) { .o_construction_kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .o_construction_panels { grid-template-columns:1fr; } }
     @media (max-width:600px) { padding:16px; .o_construction_dashboard_header,.o_construction_progress_panel { align-items:flex-start; gap:14px; flex-direction:column; } .o_construction_kpis { grid-template-columns:1fr; } }
 }
+
+/* Readable text in every theme mode (light/dark): the Minimalism theme sets
+   --min-ink (white in dark mode) with higher specificity than this
+   dashboard's own color rules, so inherited text turned white-on-white.
+   These selectors outrank the theme and force the dark text this light
+   dashboard was designed with. */
+.o_web_client.o_min_theme .o_construction_dashboard,
+.o_web_client.o_min_theme .o_construction_dashboard h1,
+.o_web_client.o_min_theme .o_construction_dashboard h2,
+.o_web_client.o_min_theme .o_construction_dashboard .o_construction_queue,
+.o_web_client.o_min_theme .o_construction_dashboard .o_construction_queue span,
+.o_web_client.o_min_theme .o_construction_dashboard .o_construction_shortcuts button {
+    color: #182b3a;
+}
+.o_web_client.o_min_theme .o_construction_dashboard h2 {
+    color: #213847;
+}
+.o_web_client.o_min_theme .o_construction_dashboard .o_construction_panel_heading {
+    color: #068f87;
+}

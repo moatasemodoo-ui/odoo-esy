@@ -156,7 +156,7 @@ export class FlousflowEnterpriseReports extends Component {
                 "action_open_move",
                 [[line.id]]
             );
-            await this.action.doAction(result);
+            if (result) await this.action.doAction(result);
         } catch (error) {
             this.notifyError(error);
         }
@@ -169,7 +169,7 @@ export class FlousflowEnterpriseReports extends Component {
                 "action_open_entries",
                 [[line.id]]
             );
-            await this.action.doAction(result);
+            if (result) await this.action.doAction(result);
         } catch (error) {
             this.notifyError(error);
         }
