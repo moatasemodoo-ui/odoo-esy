@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Multi-company: each user sees only tickets of their allowed companies. -->
+    <record id="rule_esy_helpdesk_ticket_company" model="ir.rule">
+        <field name="name">Helpdesk tickets by allowed companies</field>
+        <field name="model_id" ref="model_esy_helpdesk_ticket"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

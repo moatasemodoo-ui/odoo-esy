@@ -1,0 +1,245 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esy_helpdesk
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: esy_helpdesk
+#. odoo-python
+#: code:addons/esy_helpdesk/models/esy_helpdesk_ticket.py:0
+#: model:ir.model,name:esy_helpdesk.model_esy_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "تذكرة دعم"
+
+#. module: esy_helpdesk
+#: model:ir.actions.act_window,name:esy_helpdesk.action_esy_helpdesk_ticket
+#: model:ir.ui.menu,name:esy_helpdesk.menu_esy_helpdesk_root
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_list
+msgid "Helpdesk Tickets"
+msgstr "تذاكر الدعم"
+
+#. module: esy_helpdesk
+#: model:ir.ui.menu,name:esy_helpdesk.menu_esy_helpdesk_root
+msgid "Helpdesk"
+msgstr "الدعم الفني"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__name
+msgid "Ticket Number"
+msgstr "رقم التذكرة"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__subject
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__user_id
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "Assignee"
+msgstr "المسؤول"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__channel
+msgid "Channel"
+msgstr "القناة"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,channel:whatsapp
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,channel:email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,channel:phone
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,channel:website
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__priority
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,priority:0
+msgid "Low"
+msgstr "منخفضة"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,priority:1
+msgid "Normal"
+msgstr "عادية"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,priority:2
+msgid "High"
+msgstr "عالية"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,priority:3
+msgid "Urgent"
+msgstr "عاجلة"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__stage
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,stage:new
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "New"
+msgstr "جديدة"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,stage:in_progress
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "In Progress"
+msgstr "قيد المعالجة"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,stage:waiting_customer
+msgid "Waiting for Customer"
+msgstr "بانتظار العميل"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,stage:resolved
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "Resolved"
+msgstr "تم حلها"
+
+#. module: esy_helpdesk
+#: selection:esy.helpdesk.ticket,stage:closed
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "Closed"
+msgstr "مغلقة"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__order_id
+msgid "Sale Order"
+msgstr "أمر البيع"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__conversation_id
+msgid "WhatsApp Conversation"
+msgstr "محادثة واتساب"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__response_deadline
+msgid "Response Deadline"
+msgstr "الموعد النهائي للرد"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__first_response_at
+msgid "First Response At"
+msgstr "وقت أول رد"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__response_time_hours
+msgid "First Response Time (hours)"
+msgstr "زمن أول رد (ساعات)"
+
+#. module: esy_helpdesk
+#: model:ir.model.fields,field_description:esy_helpdesk.field_esy_helpdesk_ticket__is_overdue
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "Overdue"
+msgstr "متأخرة"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Start Work"
+msgstr "ابدأ العمل"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Wait for Customer"
+msgstr "انتظر العميل"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Record First Response"
+msgstr "سجّل أول رد"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Mark Resolved"
+msgstr "حدّد كمُحلولة"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Reopen"
+msgstr "أعد فتحها"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "What is the problem?"
+msgstr "ما هي المشكلة؟"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Response"
+msgstr "الرد"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_form
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "Search Helpdesk Tickets"
+msgstr "ابحث في تذاكر الدعم"
+
+#. module: esy_helpdesk
+#: model_terms:ir.ui.view,arch_db:esy_helpdesk.view_esy_helpdesk_ticket_search
+msgid "My Tickets"
+msgstr "تذاكري"
+
+#. module: esy_helpdesk
+#. odoo-python
+#: code:addons/esy_helpdesk/models/esy_helpdesk_ticket.py:0
+msgid "First response recorded by %s."
+msgstr "تم تسجيل أول رد بواسطة %s."
+
+#. module: esy_helpdesk
+#. odoo-python
+#: code:addons/esy_helpdesk/models/esy_helpdesk_ticket.py:0
+msgid "Ticket number must be unique per company."
+msgstr "يجب أن يكون رقم التذكرة فريداً لكل شركة."

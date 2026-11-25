@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_esy_helpdesk_ticket_list" model="ir.ui.view">
+        <field name="name">esy.helpdesk.ticket.list</field>
+        <field name="model">esy.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Helpdesk Tickets" decoration-danger="is_overdue">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="channel"/>
+                <field name="priority" widget="badge"/>
+                <field name="stage" widget="badge"/>
+                <field name="response_deadline"/>
+                <field name="is_overdue" invisible="1"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esy_helpdesk_ticket_kanban" model="ir.ui.view">
+        <field name="name">esy.helpdesk.ticket.kanban</field>
+        <field name="model">esy.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" default_group_by="stage">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="priority"/>
+                <field name="response_deadline"/>
+                <field name="is_overdue"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <strong><field name="subject"/></strong>
+                                <div><field name="partner_id"/></div>
+                                <div>
+                                    <field name="priority"/> -
+                                    <field name="user_id"/>
+                                </div>
+                                <div t-if="record.is_overdue.raw_value">
+                                    <span class="badge text-bg-danger">Overdue</span>
+                                </div>
+                                <div>
+                                    <field name="response_deadline"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_esy_helpdesk_ticket_search" model="ir.ui.view">
+        <field name="name">esy.helpdesk.ticket.search</field>
+        <field name="model">esy.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Search Helpdesk Tickets">
+                <field name="subject"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="order_id"/>
+                <filter name="my_tickets" string="My Tickets" domain="[('user_id', '=', uid)]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter name="new" string="New" domain="[('stage', '=', 'new')]"/>
+                <filter name="in_progress" string="In Progress" domain="[('stage', '=', 'in_progress')]"/>
+                <filter name="resolved" string="Resolved" domain="[('stage', '=', 'resolved')]"/>
+                <filter name="closed" string="Closed" domain="[('stage', '=', 'closed')]"/>
+                <group>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage'}"/>
+                    <filter name="group_priority" string="Priority" context="{'group_by': 'priority'}"/>
+                    <filter name="group_user" string="Assignee" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_esy_helpdesk_ticket_form" model="ir.ui.view">
+        <field name="name">esy.helpdesk.ticket.form</field>
+        <field name="model">esy.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Helpdesk Ticket">
+                <header>
+                    <button name="action_start" type="object" string="Start Work" class="btn-primary" invisible="stage not in ('new', 'waiting_customer')"/>
+                    <button name="action_wait_customer" type="object" string="Wait for Customer" invisible="stage not in ('new', 'in_progress')"/>
+                    <button name="action_record_first_response" type="object" string="Record First Response" invisible="first_response_at"/>
+                    <button name="action_resolve" type="object" string="Mark Resolved" invisible="stage not in ('new', 'in_progress', 'waiting_customer')"/>
+                    <button name="action_close" type="object" string="Close" invisible="stage != 'resolved'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="stage not in ('resolved', 'closed')"/>
+                    <field name="stage" widget="statusbar" statusbar_visible="new,in_progress,waiting_customer,resolved,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="subject" placeholder="What is the problem?"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="channel"/>
+                            <field name="priority"/>
+                            <field name="order_id"/>
+                            <field name="conversation_id"/>
+                        </group>
+                    </group>
+                    <group string="Response">
+                        <field name="response_deadline"/>
+                        <field name="first_response_at"/>
+                        <field name="response_time_hours"/>
+                        <field name="is_overdue"/>
+                    </group>
+                    <group string="Details">
+                        <field name="description"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esy_helpdesk_ticket" model="ir.actions.act_window">
+        <field name="name">Helpdesk Tickets</field>
+        <field name="res_model">esy.helpdesk.ticket</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_esy_helpdesk_ticket_search"/>
+        <field name="context">{'default_channel': 'whatsapp'}</field>
+    </record>
+
+    <menuitem id="menu_esy_helpdesk_root" name="Helpdesk" action="action_esy_helpdesk_ticket" sequence="10"/>
+</odoo>
