@@ -134,10 +134,20 @@ class CarpentryOrder(models.Model):
 
     def action_start(self):
         for order in self:
+            if order.state != 'confirmed':
+                raise UserError('لا يمكن بدء الإنتاج إلا بعد تأكيد الطلب.')
             if not order.task_ids:
                 order.action_generate_plan()
         self._consume_materials()
         self.write({'state': 'in_production'})
+
+    @api.model
+    def _cron_refresh_late(self):
+        """تحديث يومي لحقل المتأخر: التاريخ يمر دون تعديل الطلب،
+        والحقل المخزّن لا يعيد حساب نفسه وحده."""
+        orders = self.search([('state', 'not in', ('delivered', 'cancel'))])
+        if orders:
+            orders._compute_is_late()
 
     def action_ready(self):
         for order in self:

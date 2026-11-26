@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_carpentry_root" name="المنجرة" sequence="30"/>
-    <!-- Hide the app tile: detach the action from the root menu.
-         To show the app again, re-add action="carpentry_order_action"
-         to menu_carpentry_root above and delete this record. -->
-    <record id="menu_carpentry_root" model="ir.ui.menu">
-        <field name="action" eval="False"/>
-    </record>
+    <menuitem id="menu_carpentry_root" name="المنجرة" sequence="30"
+              action="carpentry_order_action"/>
     <menuitem id="menu_carpentry_orders" name="الطلبات" parent="menu_carpentry_root"
               action="carpentry_order_action" sequence="10"/>
     <menuitem id="menu_carpentry_bookings" name="الحجوزات" parent="menu_carpentry_root"

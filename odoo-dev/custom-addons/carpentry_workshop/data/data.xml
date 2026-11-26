@@ -36,4 +36,15 @@
     <record id="off_day_friday" model="carpentry.off.day">
         <field name="weekday">4</field>
     </record>
+
+    <record id="ir_cron_refresh_late" model="ir.cron">
+        <field name="name">المنجرة: تحديث الطلبات المتأخرة يومياً</field>
+        <field name="model_id" ref="model_carpentry_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh_late()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
 </odoo>
