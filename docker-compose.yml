@@ -36,8 +36,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    ports:
-      - "${ODOO_HTTP_PORT:-8069}:8069"
     environment:
       HOST: db
       PORT: "5432"
@@ -122,6 +120,25 @@ services:
     # `docker compose logs connector` (startup + session reads, no errors)
     # and via the number status in Odoo turning to Connected after QR scan.
     # Expected state after a healthy start is `running`, not `healthy`.
+
+
+  proxy:
+    # Maintenance-mode reverse proxy: serves the static "under development"
+    # page (503) to everyone except browsers with the developer bypass cookie.
+    # Odoo itself is untouched and reachable through the proxy with the bypass.
+    # To reopen the site, restore the pre-maintenance compose file (see
+    # maintenance/REOPEN.md) and run `docker compose up -d`.
+    image: nginx:1.27-alpine
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./maintenance/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./maintenance/token.conf:/etc/nginx/maintenance-token.conf:ro
+      - ./maintenance/maintenance.html:/usr/share/nginx/html/maintenance.html:ro
+    restart: unless-stopped
 
 volumes:
   odoo_data:
