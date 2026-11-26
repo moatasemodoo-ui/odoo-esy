@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- مجموعات المنجرة: المدير يرث صلاحيات الموظف -->
+    <record id="group_carpentry_user" model="res.groups">
+        <field name="name">موظف المنجرة</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_carpentry_manager" model="res.groups">
+        <field name="name">مدير المنجرة</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="implied_ids" eval="[(4, ref('group_carpentry_user'))]"/>
+    </record>
+
+    <!-- فصل الشركات: كل شركة ترى طلباتها فقط (قواعد عامة تسري على كل المستخدمين) -->
+    <record id="rule_carpentry_order_company" model="ir.rule">
+        <field name="name">طلبات المنجرة: الشركة فقط</field>
+        <field name="model_id" ref="model_carpentry_order"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_carpentry_order_line_company" model="ir.rule">
+        <field name="name">بنود طلبات المنجرة: الشركة فقط</field>
+        <field name="model_id" ref="model_carpentry_order_line"/>
+        <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_carpentry_order_material_company" model="ir.rule">
+        <field name="name">خامات طلبات المنجرة: الشركة فقط</field>
+        <field name="model_id" ref="model_carpentry_order_material"/>
+        <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_carpentry_payment_company" model="ir.rule">
+        <field name="name">دفعات المنجرة: الشركة فقط</field>
+        <field name="model_id" ref="model_carpentry_payment"/>
+        <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_carpentry_task_company" model="ir.rule">
+        <field name="name">مهام المنجرة: الشركة فقط</field>
+        <field name="model_id" ref="model_carpentry_task"/>
+        <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
