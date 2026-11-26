@@ -18,6 +18,6 @@
         'views/calendar_views.xml',
         'views/menu.xml',
     ],
-    'application': True,
+    'application': False,
     'installable': True,
 }
