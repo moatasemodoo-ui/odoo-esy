@@ -19,25 +19,41 @@ msgstr "المقاولات والعقارات"
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_construction_projects
 #: model:ir.actions.act_window,name:construction_real_estate.action_construction_projects
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_list
 msgid "Projects"
 msgstr "المشاريع"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__project_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__project_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__project_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__project_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__project_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_search
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_search
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Project"
 msgstr "مشروع"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_real_estate_units
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_list
 msgid "Property Units"
 msgstr "الوحدات العقارية"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_real_estate_contracts
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__contract_ids
+#: model:ir.actions.act_window,name:construction_real_estate.action_real_estate_contracts
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_list
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_form
 msgid "Contracts"
 msgstr "العقود"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_report_maintenance
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_unit__state__maintenance
+#: model:ir.actions.act_window,name:construction_real_estate.action_property_maintenance
 msgid "Maintenance"
 msgstr "الصيانة"
 
@@ -47,6 +63,9 @@ msgstr "إدخالات التكاليف"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_construction_costs
+#: model:ir.actions.act_window,name:construction_real_estate.action_construction_cost_items
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_list
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_search
 msgid "Cost and Material Inputs"
 msgstr "إدخالات التكاليف والمواد"
 
@@ -62,11 +81,13 @@ msgstr "تكاليف المشاريع"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_report_contracts
+#: model:ir.actions.act_window,name:construction_real_estate.action_contract_report
 msgid "Contracts and Revenue"
 msgstr "العقود والإيرادات"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_report_units
+#: model:ir.actions.act_window,name:construction_real_estate.action_unit_report
 msgid "Unit Inventory"
 msgstr "مخزون الوحدات"
 
@@ -77,21 +98,25 @@ msgstr "التهيئة"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_setup_project_types
+#: model:ir.actions.act_window,name:construction_real_estate.action_project_types
 msgid "Project Types"
 msgstr "أنواع المشاريع"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_setup_unit_types
+#: model:ir.actions.act_window,name:construction_real_estate.action_unit_types
 msgid "Property Unit Types"
 msgstr "أنواع الوحدات العقارية"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_setup_cost_categories
+#: model:ir.actions.act_window,name:construction_real_estate.action_cost_categories
 msgid "Cost Categories"
 msgstr "فئات التكاليف"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_setup_maintenance_categories
+#: model:ir.actions.act_window,name:construction_real_estate.action_maintenance_categories
 msgid "Maintenance Categories"
 msgstr "فئات الصيانة"
 
@@ -117,6 +142,7 @@ msgstr "المكتب الفني"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_property_maintenance
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_list
 msgid "Maintenance Requests"
 msgstr "طلبات الصيانة"
 
@@ -137,58 +163,74 @@ msgstr "الأعمال والصيانة"
 
 #. module: construction_real_estate
 #: model:ir.ui.menu,name:construction_real_estate.menu_construction_guarantees
+#: model:ir.actions.act_window,name:construction_real_estate.action_construction_guarantee_letters
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_list
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_search
 msgid "Guarantee Letters"
 msgstr "خطابات الضمان"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_form
 msgid "Guarantee Letter"
 msgstr "خطاب ضمان"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__direction__outgoing
 msgid "Issued by Our Company"
 msgstr "صادر من شركتنا"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__direction__incoming
 msgid "Received from Supplier"
 msgstr "وارد من مورد"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__guarantee_type__bid
 msgid "Bid Bond"
 msgstr "ضمان دخول مناقصة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__guarantee_type__performance
 msgid "Performance Bond"
 msgstr "ضمان حسن التنفيذ"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__guarantee_type__advance
 msgid "Advance Payment Guarantee"
 msgstr "ضمان دفعة مقدمة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__guarantee_type__retention
 msgid "Retention Guarantee"
 msgstr "ضمان استقطاع"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_form
 msgid "Activate Guarantee"
 msgstr "تفعيل الضمان"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_form
 msgid "Release Guarantee"
 msgstr "إخلاء الضمان"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__bank_reference
 msgid "Bank Reference"
 msgstr "مرجع البنك"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__days_remaining
 msgid "Days Remaining"
 msgstr "الأيام المتبقية"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_form
 msgid "Guarantee Details"
 msgstr "بيانات الضمان"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_form
 msgid "Project and Validity"
 msgstr "المشروع والصلاحية"
 
@@ -209,92 +251,122 @@ msgid "Only active guarantee letters can be released."
 msgstr "يمكن إخلاء خطابات الضمان السارية فقط."
 
 #. module: construction_real_estate
+#: model:ir.actions.act_window,name:construction_real_estate.action_construction_cost_report
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_cost_report_pivot
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_cost_report_graph
 msgid "Project Cost Analysis"
 msgstr "تحليل تكاليف المشاريع"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_contract_report_pivot
 msgid "Contract and Revenue Analysis"
 msgstr "تحليل العقود والإيرادات"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_unit_report_pivot
 msgid "Unit Inventory Analysis"
 msgstr "تحليل مخزون الوحدات"
 
 #. module: construction_real_estate
+#: model:ir.actions.act_window,name:construction_real_estate.action_maintenance_report
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_maintenance_report_pivot
 msgid "Maintenance Analysis"
 msgstr "تحليل الصيانة"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_maintenance_report_graph
 msgid "Maintenance Requests by Category"
 msgstr "طلبات الصيانة حسب الفئة"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_contract_report_graph
 msgid "Contract Amounts by Month"
 msgstr "مبالغ العقود حسب الشهر"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_unit_report_graph
 msgid "Units by Project and Status"
 msgstr "الوحدات حسب المشروع والحالة"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Construction Project"
 msgstr "مشروع مقاولات"
 
 #. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_real_estate_contract
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
 msgid "Property / Construction Contract"
 msgstr "عقد عقاري / مقاولات"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_form
 msgid "Property Unit"
 msgstr "وحدة عقارية"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_form
 msgid "Maintenance Request"
 msgstr "طلب صيانة"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_form
 msgid "Budget / Cost Input"
 msgstr "إدخال موازنة / تكلفة"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Start Construction"
 msgstr "بدء التنفيذ"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Mark Handover"
 msgstr "تسجيل التسليم"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Close Project"
 msgstr "إغلاق المشروع"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Project Tasks"
 msgstr "مهام المشروع"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Budget and Costs"
 msgstr "الموازنة والتكاليف"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Schedule and Progress"
 msgstr "الجدول الزمني والإنجاز"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__unit_ids
+#: model:ir.actions.act_window,name:construction_real_estate.action_real_estate_units
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Units"
 msgstr "الوحدات"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__notes
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__notes
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__notes
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Notes"
 msgstr "ملاحظات"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Project name"
 msgstr "اسم المشروع"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__project_type_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_search
 msgid "Project Type"
 msgstr "نوع المشروع"
 
@@ -305,6 +377,7 @@ msgstr "المالك / العميل"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__manager_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_search
 msgid "Project Manager"
 msgstr "مدير المشروع"
 
@@ -368,26 +441,39 @@ msgid "Infrastructure"
 msgstr "بنية تحتية"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__guarantee_type__other
 msgid "Other"
 msgstr "أخرى"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_project__stage__draft
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__state__draft
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__state__draft
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_unit__state__draft
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_search
 msgid "Draft"
 msgstr "مسودة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_project__stage__planning
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_search
 msgid "Planning"
 msgstr "تخطيط"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_project__stage__construction
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_search
 msgid "Under Construction"
 msgstr "قيد التنفيذ"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_project__stage__handover
 msgid "Handover"
 msgstr "تسليم"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_project__stage__closed
 msgid "Closed"
 msgstr "مغلق"
 
@@ -397,6 +483,10 @@ msgstr "يجب أن يكون رمز المشروع فريداً لكل شركة.
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__code
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project_type__code
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_category__code
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_category__code
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit_type__code
 msgid "Code"
 msgstr "الرمز"
 
@@ -417,6 +507,7 @@ msgstr "الدولة"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__start_date
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__start_date
 msgid "Start Date"
 msgstr "تاريخ البداية"
 
@@ -431,43 +522,80 @@ msgid "Budget Amount"
 msgstr "قيمة الموازنة"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_list
 msgid "Total Budget"
 msgstr "إجمالي الموازنة"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__stage
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_search
 msgid "Stage"
 msgstr "المرحلة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__building
 msgid "Building"
 msgstr "المبنى"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__floor
 msgid "Floor"
 msgstr "الطابق"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project_type__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_category__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_category__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__name
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit_type__name
 msgid "Name"
 msgstr "الاسم"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__sequence
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project_type__sequence
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_category__sequence
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_category__sequence
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit_type__sequence
 msgid "Sequence"
 msgstr "التسلسل"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__active
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project_type__active
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_category__active
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_category__active
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__active
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit_type__active
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__state__active
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_search
 msgid "Active"
 msgstr "نشط"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project_type__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_category__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_category__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__company_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit_type__company_id
 msgid "Company"
 msgstr "الشركة"
 
 #. module: construction_real_estate
 #: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__currency_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__currency_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__currency_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__currency_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -476,18 +604,22 @@ msgid "Order Date"
 msgstr "تاريخ الطلب"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__sale_order_id
 msgid "Sale Order"
 msgstr "أمر البيع"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__deposit_amount
 msgid "Deposit Amount"
 msgstr "مبلغ العربون"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__recurring_period
 msgid "Recurring Period"
 msgstr "دورية الاستحقاق"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__invoice_count
 msgid "Invoice Count"
 msgstr "عدد الفواتير"
 
@@ -496,18 +628,22 @@ msgid "Customer / Tenant"
 msgstr "العميل / المستأجر"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_search
 msgid "Search Projects"
 msgstr "بحث في المشاريع"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Search Units"
 msgstr "بحث في الوحدات"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
 msgid "Search Contracts"
 msgstr "بحث في العقود"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_search
 msgid "Search Maintenance"
 msgstr "بحث في طلبات الصيانة"
 
@@ -516,10 +652,16 @@ msgid "Search Conversations"
 msgstr "بحث في المحادثات"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_search
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_search
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Status"
 msgstr "الحالة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__partner_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
 msgid "Customer"
 msgstr "العميل"
 
@@ -600,50 +742,64 @@ msgid "Select a product before creating a purchase order."
 msgstr "اختر منتجاً قبل إنشاء أمر الشراء."
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_form
 msgid "Describe the issue and work required..."
 msgstr "صف المشكلة والعمل المطلوب..."
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_form
 msgid "Create Project Task"
 msgstr "إنشاء مهمة مشروع"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_form
 msgid "Mark Available"
 msgstr "تحديد كمتاح"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_form
 msgid "Start Work"
 msgstr "بدء العمل"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_form
 msgid "Put On Hold"
 msgstr "تعليق مؤقت"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_form
 msgid "Create Purchase Order"
 msgstr "إنشاء أمر شراء"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
 msgid "Create Invoice"
 msgstr "إنشاء فاتورة"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
 msgid "Create Quotation"
 msgstr "إنشاء عرض سعر"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
 msgid "Confirm Contract"
 msgstr "تأكيد العقد"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__contract_type
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
 msgid "Contract Type"
 msgstr "نوع العقد"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__unit_type_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Unit Type"
 msgstr "نوع الوحدة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__category_id
 msgid "Cost Category"
 msgstr "فئة التكلفة"
 
@@ -652,34 +808,44 @@ msgid "Maintenance Category"
 msgstr "فئة الصيانة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__contract_type__sale
 msgid "Property Sale"
 msgstr "بيع عقار"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__contract_type__rent
 msgid "Property Rental"
 msgstr "تأجير عقار"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__contract_type__construction
 msgid "Construction Service"
 msgstr "خدمة مقاولات"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__contract_type__maintenance
 msgid "Maintenance Service"
 msgstr "خدمة صيانة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__state__confirmed
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
 msgid "Confirmed"
 msgstr "مؤكد"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__state__invoiced
 msgid "Invoiced"
 msgstr "تم إصدار فاتورة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__state__done
 msgid "Completed"
 msgstr "مكتمل"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__state__cancelled
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__state__cancelled
 msgid "Cancelled"
 msgstr "ملغي"
 
@@ -700,14 +866,18 @@ msgid "Confirm the contract before creating a quotation."
 msgstr "أكد العقد قبل إنشاء عرض السعر."
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_form
 msgid "Complete"
 msgstr "إنهاء"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
 msgid "Cancel"
 msgstr "إلغاء"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__revenue_product_id
 msgid "Invoice Product"
 msgstr "منتج الفاتورة"
 
@@ -732,6 +902,7 @@ msgid "Quotation"
 msgstr "عرض سعر"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__invoice_ids
 msgid "Invoices"
 msgstr "الفواتير"
 
@@ -740,50 +911,66 @@ msgid "Invoice count"
 msgstr "عدد الفواتير"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__recurring_period__month
 msgid "Monthly"
 msgstr "شهري"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__recurring_period__quarter
 msgid "Quarterly"
 msgstr "ربع سنوي"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_contract__recurring_period__year
 msgid "Yearly"
 msgstr "سنوي"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__area
 msgid "Area (m²)"
 msgstr "المساحة (م²)"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__bedrooms
 msgid "Bedrooms"
 msgstr "غرف النوم"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__bathrooms
 msgid "Bathrooms"
 msgstr "الحمامات"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__sale_price
 msgid "Sale Price"
 msgstr "سعر البيع"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__monthly_rent
 msgid "Monthly Rent"
 msgstr "الإيجار الشهري"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_unit__state__available
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Available"
 msgstr "متاح"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_unit__state__reserved
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Reserved"
 msgstr "محجوز"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_unit__state__sold
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Sold"
 msgstr "مباع"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__real_estate_unit__state__rented
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_search
 msgid "Rented"
 msgstr "مؤجر"
 
@@ -804,6 +991,7 @@ msgid "This unit is not available for a new sale or rental contract."
 msgstr "هذه الوحدة غير متاحة لعقد بيع أو إيجار جديد."
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__partner_id
 msgid "Current Customer / Tenant"
 msgstr "العميل / المستأجر الحالي"
 
@@ -812,94 +1000,128 @@ msgid "Unit Contracts"
 msgstr "عقود الوحدة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__product_id
 msgid "Material / Service"
 msgstr "مادة / خدمة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__supplier_id
 msgid "Supplier / Contractor"
 msgstr "المورد / المقاول"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__uom_id
 msgid "Unit of Measure"
 msgstr "وحدة القياس"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__unit_cost
 msgid "Unit Cost"
 msgstr "تكلفة الوحدة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__total_cost
 msgid "Total Cost"
 msgstr "إجمالي التكلفة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_cost_line__state__planned
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_search
 msgid "Planned"
 msgstr "مخطط"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_cost_line__state__ordered
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_search
 msgid "Ordered"
 msgstr "تم الطلب"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_cost_line__state__done
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__state__done
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_search
 msgid "Done"
 msgstr "منجز"
 
 #. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_list
 msgid "Create PO"
 msgstr "إنشاء أمر شراء"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__purchase_order_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
 msgid "Purchase Order"
 msgstr "أمر شراء"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__state__new
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_search
 msgid "New"
 msgstr "جديد"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__state__in_progress
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_search
 msgid "In Progress"
 msgstr "قيد التنفيذ"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__state__waiting
 msgid "Waiting"
 msgstr "قيد الانتظار"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__request_date
 msgid "Request Date"
 msgstr "تاريخ الطلب"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__scheduled_date
 msgid "Scheduled Date"
 msgstr "التاريخ المجدول"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__assigned_user_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_search
 msgid "Assigned To"
 msgstr "مسند إلى"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__partner_id
 msgid "Requester"
 msgstr "مقدم الطلب"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__category_id
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_search
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_search
 msgid "Category"
 msgstr "الفئة"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__priority
 msgid "Priority"
 msgstr "الأولوية"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__priority__0
 msgid "Normal"
 msgstr "عادي"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__priority__1
 msgid "High"
 msgstr "مرتفع"
 
 #. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__property_maintenance_request__priority__2
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_property_maintenance_search
 msgid "Urgent"
 msgstr "عاجل"
 
 #. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__project_task_id
 msgid "Related Task"
 msgstr "المهمة المرتبطة"
 
@@ -908,21 +1130,263 @@ msgid "Data Inputs"
 msgstr "إدخالات البيانات"
 
 #. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_construction_project_company
 msgid "Construction projects by allowed companies"
 msgstr "مشاريع المقاولات حسب الشركات المسموح بها"
 
 #. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_construction_cost_company
 msgid "Construction cost items by allowed companies"
 msgstr "بنود تكاليف المقاولات حسب الشركات المسموح بها"
 
 #. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_property_unit_company
 msgid "Property units by allowed companies"
 msgstr "الوحدات العقارية حسب الشركات المسموح بها"
 
 #. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_property_contract_company
 msgid "Property contracts by allowed companies"
 msgstr "العقود العقارية حسب الشركات المسموح بها"
 
 #. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_property_maintenance_company
 msgid "Maintenance requests by allowed companies"
 msgstr "طلبات الصيانة حسب الشركات المسموح بها"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__available_unit_count
+msgid "Available Unit Count"
+msgstr "عدد الوحدات المتاحة"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__description
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_project__unit_count
+msgid "Unit Count"
+msgstr "عدد الوحدات"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_cost_line__state
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__state
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__state
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__state
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__state
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_search
+msgid "State"
+msgstr "الحالة"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__amount
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__bank_name
+msgid "Bank Name"
+msgstr "اسم البنك"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__contract_id
+msgid "Related Contract"
+msgstr "العقد المرتبط"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__direction
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__expiry_date
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__guarantee_type
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_search
+msgid "Guarantee Type"
+msgstr "نوع الضمان"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__is_expired
+msgid "Is Expired"
+msgstr "منتهي الصلاحية"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__issue_date
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_construction_guarantee_letter__partner_id
+msgid "Beneficiary / Supplier"
+msgstr "المستفيد / المورد"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_property_maintenance_request__unit_id
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__unit_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_contract__end_date
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit__contract_count
+msgid "Contract Count"
+msgstr "عدد العقود"
+
+#. module: construction_real_estate
+#: model:ir.model.fields,field_description:construction_real_estate.field_real_estate_unit_type__is_residential
+msgid "Is Residential"
+msgstr "سكني"
+
+#. module: construction_real_estate
+#: model:ir.model.fields.selection,name:construction_real_estate.selection__construction_guarantee_letter__state__released
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_search
+msgid "Released"
+msgstr "مُخلى"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_construction_project
+msgid "Construction / Real Estate Project"
+msgstr "مشروع مقاولات / عقارات"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_construction_cost_line
+msgid "Construction Budget / Cost Item"
+msgstr "بند موازنة / تكلفة مقاولات"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_construction_guarantee_letter
+msgid "Construction Guarantee Letter"
+msgstr "خطاب ضمان مقاولات"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_property_maintenance_request
+msgid "Property Maintenance Request"
+msgstr "طلب صيانة عقار"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_real_estate_unit
+msgid "Real Estate Unit"
+msgstr "وحدة عقارية"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_construction_project_type
+msgid "Construction Project Type"
+msgstr "نوع مشروع المقاولات"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_real_estate_unit_type
+msgid "Real Estate Unit Type"
+msgstr "نوع الوحدة العقارية"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_construction_cost_category
+msgid "Construction Cost Category"
+msgstr "فئة تكلفة المقاولات"
+
+#. module: construction_real_estate
+#: model:ir.model,name:construction_real_estate.model_property_maintenance_category
+msgid "Property Maintenance Category"
+msgstr "فئة صيانة العقارات"
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_cost_line_list
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_project_form
+msgid "Project scope, assumptions, risks..."
+msgstr "نطاق المشروع والافتراضات والمخاطر..."
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
+msgid "Rentals"
+msgstr "إيجارات"
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_search
+msgid "Sales"
+msgstr "مبيعات"
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
+msgid "Sales and Billing"
+msgstr "المبيعات والفوترة"
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
+msgid "Terms and Notes"
+msgstr "الشروط والملاحظات"
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_contract_form
+msgid "Add contract terms..."
+msgstr "أضف شروط العقد..."
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_list
+msgid "Total Amount"
+msgstr "إجمالي المبلغ"
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_construction_guarantee_letter_form
+msgid "Notes and conditions..."
+msgstr "ملاحظات وشروط..."
+
+#. module: construction_real_estate
+#: model_terms:ir.ui.view,arch_db:construction_real_estate.view_real_estate_unit_form
+msgid "Pricing"
+msgstr "التسعير"
+
+#. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_construction_guarantee_company
+msgid "Guarantee letters by allowed companies"
+msgstr "خطابات الضمان حسب الشركات المسموح بها"
+
+#. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_project_type_company
+msgid "Project types by allowed companies"
+msgstr "أنواع المشاريع حسب الشركات المسموح بها"
+
+#. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_unit_type_company
+msgid "Unit types by allowed companies"
+msgstr "أنواع الوحدات حسب الشركات المسموح بها"
+
+#. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_cost_category_company
+msgid "Cost categories by allowed companies"
+msgstr "فئات التكاليف حسب الشركات المسموح بها"
+
+#. module: construction_real_estate
+#: model:ir.rule,name:construction_real_estate.rule_maintenance_category_company
+msgid "Maintenance categories by allowed companies"
+msgstr "فئات الصيانة حسب الشركات المسموح بها"

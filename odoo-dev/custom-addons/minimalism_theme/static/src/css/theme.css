@@ -7,19 +7,25 @@
     body.o_web_client.o_min_theme:lang(ar) { direction: rtl; }
     body.o_web_client.o_min_theme:lang(ar) :is(.o_control_panel, .o_action_manager, .o_content, .o_form_view, .o_list_view, .o_kanban_view) { direction: rtl; }
     .o_web_client.o_min_theme {
-        --min-accent: #2563eb;
+        --min-accent: #0e7c66;
+        --min-purple: #a855f7;
+        --min-purple-dark: #9333ea;
+        --min-teal: #0e7c66;
+        --min-navy: #0f2a43;
+        --min-gold: #e9a426;
+        --min-success: #22c55e;
         --min-accent-ink: #ffffff;
-        --min-accent-soft: #dee8fc;
-        --min-bg: #fafafa;
+        --min-accent-soft: #d9efe8;
+        --min-bg: #f0f2f5;
         --min-surface: #ffffff;
-        --min-subtle: #f4f4f5;
-        --min-ink: #18181b;
-        --min-muted: #65656f;
-        --min-border: #e4e4e7;
-        --min-line: #e4e4e7;
-        --min-input: #8b8b95;
-        --min-link: #1d4ed8;
-        --min-ring: #52525b;
+        --min-subtle: #f8fafc;
+        --min-ink: #0f172a;
+        --min-muted: #64748b;
+        --min-border: #e2e8f0;
+        --min-line: #e2e8f0;
+        --min-input: #94a3b8;
+        --min-link: #0e7c66;
+        --min-ring: #0e7c66;
         --min-danger: #b91c1c;
         --min-radius: 0.5rem;
         --min-shadow-small: 0 1px 2px #00000008;
@@ -32,16 +38,22 @@
         accent-color: var(--min-accent);
     }
     .o_web_client.o_min_theme[data-min-mode="dark"] {
-        --min-bg: #252a36;
-        --min-surface: #252a36;
-        --min-subtle: #303746;
-        --min-ink: #fdfdff;
-        --min-muted: #b0b7c6;
-        --min-border: #414958;
-        --min-line: #414958;
-        --min-input: #626d7e;
-        --min-link: #20c9bd;
-        --min-ring: #20c9bd;
+        --min-bg: #141926;
+        --min-purple: #a855f7;
+        --min-purple-dark: #9333ea;
+        --min-teal: #2dd4bf;
+        --min-navy: #0f2a43;
+        --min-gold: #e9a426;
+        --min-success: #22c55e;
+        --min-surface: #1e2637;
+        --min-subtle: #27324a;
+        --min-ink: #f1f5f9;
+        --min-muted: #94a3b8;
+        --min-border: #2e3a52;
+        --min-line: #2e3a52;
+        --min-input: #64748b;
+        --min-link: #2dd4bf;
+        --min-ring: #2dd4bf;
         --min-danger: #ff7777;
         --min-shadow-small: 0 1px 2px #00000033;
         --min-shadow: 0 8px 24px #00000040, 0 1px 3px #00000033;
@@ -294,9 +306,9 @@
         white-space: normal; background: transparent; color: #f1f3fa; text-align: center; text-decoration: none;
     }
     .o_web_client.o_min_theme .o_min_app_grid_menu .o_min_app_grid_item:is(:hover, :focus-visible) {
-        background: #303746; border-color: #414958; color: #20c9bd; outline: none;
+        background: #27324a; border-color: #2e3a52; color: #2dd4bf; outline: none;
     }
-    .o_web_client.o_min_theme .o_min_app_grid_menu .o_min_app_grid_item.focus { background: #303746; border-color: #20c9bd; color: #20c9bd; }
+    .o_web_client.o_min_theme .o_min_app_grid_menu .o_min_app_grid_item.focus { background: #27324a; border-color: #2dd4bf; color: #2dd4bf; }
     body.o_min_theme .o_min_app_grid_card {
         width: 4rem; min-height: 5.9rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
         gap: 0.5rem; padding: 0;
@@ -304,7 +316,7 @@
     body.o_min_theme .o_min_app_grid_icon { width: 4rem; height: 4rem; padding: 0.45rem; object-fit: contain; border-radius: 0.35rem; background: #ffffff08; border: 1px solid #ffffff18; }
     body.o_min_theme .o_min_app_grid_icon_fallback {
         display: grid; place-items: center; color: #fff; font-size: 1.3rem; font-weight: 700;
-        background: linear-gradient(145deg, #20c9bd, #b64b96);
+        background: linear-gradient(145deg, #2dd4bf, #a855f7);
     }
     body.o_min_theme .o_min_app_grid_label {
         display: block; width: 6.3rem; overflow: hidden; color: #f4f1ff; font-size: 0.82rem; line-height: 1.25;
@@ -317,7 +329,7 @@
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding-inline: 0.75rem;
     }
     .o_web_client.o_min_theme .o_app_menu_sidebar .o_burger_menu_content.o_burger_menu_app li.o_app {
-        padding: 0.5rem !important; border: 1px solid #414958; border-radius: 0.6rem; background: #252a36; color: #f1f3fa;
+        padding: 0.5rem !important; border: 1px solid #2e3a52; border-radius: 0.6rem; background: #1e2637; color: #f1f3fa;
     }
     .o_web_client.o_min_theme .o_app_menu_sidebar .o_burger_menu_content.o_burger_menu_app li.o_app > div {
         min-height: 5.75rem; flex-direction: column; justify-content: center; gap: 0.35rem; text-align: center;
@@ -445,4 +457,329 @@
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_field_invalid .o_form_label,
 .o_web_client.o_min_theme[data-min-mode="dark"] .o_form_view.o_flousflow_accounting .o_form_label.text-danger {
     color: #f08a94 !important;
+}
+
+/* ============================================================
+   WORDPRESS ARRANGEMENT + ODOO.COM POLISH (2026-11-26)
+   Layout follows WordPress admin: a dark sidebar on the
+   inline-start side (right in Arabic RTL, left in English
+   LTR), a clean top header over the content, and content
+   arranged in white/dark cards on a calm page background.
+   Visual polish follows the Odoo.com reference screenshots:
+   deep-navy dark mode, teal titles, purple primary buttons,
+   green status badges, colourful app icons.
+   Brand tokens kept: emerald #0e7c66, navy #0f2a43, gold #e9a426.
+   Report pages (.o_flousflow_accounting / .o_flousflow_owl)
+   are NOT touched here; their dual-theme rules (above) stay
+   intact and win by specificity + !important.
+   ============================================================ */
+@media screen and (min-width: 768px) {
+    .o_web_client.o_min_theme {
+        --min-sidebar-width: 224px;
+        --min-sidebar-bg: #0f2a43;
+        --min-sidebar-ink: #e2e8f0;
+        --min-sidebar-muted: #94a3b8;
+        --min-sidebar-active-bg: #0e7c6633;
+        --min-sidebar-active-border: #2dd4bf;
+    }
+    .o_web_client.o_min_theme[data-min-mode="dark"] {
+        --min-sidebar-bg: #0b1f31;
+    }
+    /* Sidebar shell: the top navbar becomes a fixed vertical rail. */
+    .o_web_client.o_min_theme header.o_navbar {
+        position: fixed;
+        inset-inline-start: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--min-sidebar-width);
+        z-index: 1030;
+        background: var(--min-sidebar-bg);
+    }
+    .o_web_client.o_min_theme header.o_navbar .o_main_navbar {
+        height: 100%;
+        width: 100%;
+        min-height: 0;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 0;
+        background: var(--min-sidebar-bg);
+        color: var(--min-sidebar-ink);
+        border: 0;
+        border-inline-end: 1px solid #ffffff14;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    /* Content area moves aside (only when the navbar is present). */
+    .o_web_client.o_min_theme:has(> header.o_navbar) .o_action_manager {
+        margin-inline-start: var(--min-sidebar-width);
+        min-height: 100vh;
+        min-height: 100dvh;
+        background-color: var(--min-bg);
+    }
+    /* Brand at the top of the sidebar. */
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_brand {
+        color: #ffffff;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        padding: 1rem 1.1rem;
+        border-bottom: 1px solid #ffffff14;
+        width: 100%;
+        justify-content: flex-start;
+        flex: 0 0 auto;
+    }
+    /* App switcher (grid icon) as a sidebar item. */
+    .o_web_client.o_min_theme .o_main_navbar .o_navbar_apps_menu {
+        width: 100%;
+        flex: 0 0 auto;
+        padding: 0.5rem 1rem 0;
+    }
+    .o_web_client.o_min_theme .o_main_navbar .o_navbar_apps_menu > button {
+        width: 100%;
+        justify-content: flex-start;
+        color: var(--min-sidebar-ink);
+        border-radius: 0.375rem;
+    }
+    .o_web_client.o_min_theme .o_main_navbar .o_navbar_apps_menu > button:is(:hover, :focus-visible) {
+        background: #ffffff12;
+        color: #ffffff;
+    }
+    /* Current-app sections become the vertical sidebar menu. */
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_sections {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        flex: 0 0 auto;
+        padding: 0.75rem 0;
+        gap: 0.125rem;
+    }
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_sections :is(.o_nav_entry, .dropdown-toggle) {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: start;
+        padding: 0.6rem 1.1rem;
+        border-radius: 0;
+        color: var(--min-sidebar-ink);
+        font-weight: 500;
+        border-inline-start: 3px solid transparent;
+    }
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_sections :is(.o_nav_entry, .dropdown-toggle):is(:hover, :focus-visible) {
+        background: #ffffff12;
+        color: #ffffff;
+        outline: none;
+    }
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_sections :is(.o_nav_entry.active, .dropdown-toggle.active, .o_nav_entry[aria-expanded="true"], .dropdown-toggle[aria-expanded="true"]) {
+        background: var(--min-sidebar-active-bg);
+        border-inline-start-color: var(--min-sidebar-active-border);
+        color: #ffffff;
+    }
+    /* Systray (user, mode toggle, discuss) pinned to the sidebar bottom. */
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_systray {
+        margin-top: auto;
+        margin-inline-start: 0 !important;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border-top: 1px solid #ffffff14;
+        gap: 0.25rem;
+        flex: 0 0 auto;
+    }
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_systray :is(button, a) {
+        color: var(--min-sidebar-ink);
+    }
+    .o_web_client.o_min_theme .o_main_navbar .o_menu_systray :is(button, a):is(:hover, :focus-visible) {
+        color: #ffffff;
+    }
+    /* App launcher fills the content area next to the sidebar. */
+    .o_web_client.o_min_theme .o_min_app_grid_menu {
+        top: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        right: auto !important;
+        inset-inline-start: var(--min-sidebar-width) !important;
+        inset-inline-end: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+    /* Keep the sidebar visible while the app grid is open (WordPress: menu stays). */
+    .o_web_client.o_min_theme:has(.o_min_app_grid_menu) .o_main_navbar :is(.o_menu_brand, .o_menu_sections, .o_navbar_breadcrumbs) {
+        display: flex !important;
+    }
+    .o_web_client.o_min_theme:has(.o_min_app_grid_menu) .o_main_navbar .o_menu_sections {
+        display: flex !important;
+    }
+}
+@media screen {
+    /* Content top bar (WordPress: clean header over the content). */
+    .o_web_client.o_min_theme .o_control_panel {
+        background: var(--min-surface);
+        border-bottom: 1px solid var(--min-border);
+        padding: 0.75rem 1.25rem;
+    }
+    .o_web_client.o_min_theme .o_control_panel .breadcrumb-item.active {
+        color: var(--min-ink);
+        font-weight: 600;
+    }
+    /* Primary actions: purple (Odoo.com reference). */
+    .o_web_client.o_min_theme .btn-primary:not(.o_arrow_button) {
+        --btn-bg: #a855f7;
+        --btn-color: #ffffff;
+        --btn-border-color: #a855f7;
+        --btn-hover-bg: #9333ea;
+        --btn-hover-color: #ffffff;
+        --btn-hover-border-color: #9333ea;
+        --btn-active-bg: #7e22ce;
+        --btn-active-color: #ffffff;
+        --btn-active-border-color: #7e22ce;
+        background-color: #a855f7;
+        color: #ffffff;
+        border-color: #a855f7;
+    }
+    .o_web_client.o_min_theme .btn-primary:not(.o_arrow_button):not(:disabled):hover {
+        background-color: #9333ea;
+        border-color: #9333ea;
+    }
+    .o_web_client.o_min_theme .btn-primary:not(.o_arrow_button):not(:disabled):active,
+    .o_web_client.o_min_theme .btn-primary:not(.o_arrow_button).active {
+        background-color: #7e22ce;
+        border-color: #7e22ce;
+    }
+    /* Status badges: bright green "Posted" (reference). */
+    .o_web_client.o_min_theme .badge.text-bg-success {
+        background-color: #22c55e !important;
+        color: #ffffff !important;
+    }
+    /* Dashboard card titles in teal (reference: bank names). */
+    .o_web_client.o_min_theme .o_kanban_renderer .o_kanban_record :is(.o_kanban_record_title, h3) {
+        color: var(--min-link);
+    }
+    /* App launcher: light gradient in light mode (reference). */
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_min_app_grid_menu {
+        background: linear-gradient(118deg, #eef2f7 0%, #e0e7ff 45%, #f3e8ff 100%);
+    }
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_min_app_grid_menu .o_min_app_grid_item {
+        color: #0f172a;
+    }
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_min_app_grid_menu .o_min_app_grid_item:is(:hover, :focus-visible),
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_min_app_grid_menu .o_min_app_grid_item.focus {
+        background: #ffffff;
+        border-color: #cbd5e1;
+        color: #0e7c66;
+    }
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_min_app_grid_label {
+        color: #0f172a;
+    }
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_min_app_grid_icon {
+        background: #ffffff;
+        border-color: #e2e8f0;
+        box-shadow: 0 1px 2px #00000008;
+    }
+    .o_web_client.o_min_theme:not([data-min-mode="dark"]) .o_min_app_grid_icon_fallback {
+        background: linear-gradient(145deg, #0e7c66, #a855f7);
+    }
+}
+
+/* =========================================================
+   CURVES + ANALYTICS (2026-11-26)
+   - Dashboard curves: the Accounting bank/cash cards render a
+     Chart.js line (dashboard_graph widget) from the journal's
+     REAL kanban_dashboard_graph data. The widget's own colours
+     are repainted by dashboard_graph.js (brand accent); this CSS
+     keeps the graph AREA clean so the curve stays visible and
+     never clashes with the card background, in both modes.
+     The canvas itself is a bitmap — its line/fill/grid colours
+     come from JS, not from CSS; do not try to recolour it here.
+   - Analytics: pivot + graph views share the same card style,
+     accent colours and readable axes/labels/legends in both
+     modes and in RTL Arabic. Graph-view axes/legends are painted
+     by graph_renderer.js (theme ink/line); this CSS styles the
+     containers. Pivot is an HTML table, so CSS styles it fully.
+   ========================================================= */
+@media screen {
+  /* --- Accounting dashboard: the curve area --- */
+  .o_web_client.o_min_theme .o_dashboard_graph {
+    background: transparent;
+    border: 0;
+  }
+  .o_web_client.o_min_theme .o_dashboard_graph canvas {
+    /* Never put a white box behind the curve in dark mode. */
+    background: transparent;
+  }
+  /* Sample-data cards: keep the faded curve readable, not greyed out. */
+  .o_web_client.o_min_theme .o_sample_data .o_dashboard_graph {
+    opacity: 1;
+  }
+
+  /* --- Pivot view: full table styling (light + dark) --- */
+  .o_web_client.o_min_theme .o_pivot_view {
+    background: var(--min-bg);
+  }
+  .o_web_client.o_min_theme .o_pivot {
+    background: var(--min-surface);
+    border: 1px solid var(--min-border);
+    border-radius: 8px;
+  }
+  .o_web_client.o_min_theme .o_pivot table {
+    color: var(--min-ink);
+    background: var(--min-surface);
+  }
+  .o_web_client.o_min_theme .o_pivot table :is(th, td) {
+    border-color: var(--min-border);
+  }
+  .o_web_client.o_min_theme .o_pivot .o_pivot_cell_value {
+    color: var(--min-ink);
+  }
+  .o_web_client.o_min_theme .o_pivot .o_pivot_cell_value:hover,
+  .o_web_client.o_min_theme .o_pivot .o_pivot_cell_value.o_cell_hover {
+    background: var(--min-subtle);
+    color: var(--min-ink);
+  }
+  /* Measure / origin (totals) rows: bold on the subtle surface. */
+  .o_web_client.o_min_theme .o_pivot :is(.o_pivot_measure_row, .o_pivot_origin_row) {
+    background: var(--min-subtle);
+    color: var(--min-ink);
+    font-weight: 600;
+  }
+  .o_web_client.o_min_theme .o_pivot :is(.o_pivot_measure_row, .o_pivot_origin_row):hover {
+    background: var(--min-subtle);
+  }
+  /* Totals column/row numbers in the accent, so they stand out. */
+  .o_web_client.o_min_theme .o_pivot .o_pivot_cell_value.o_pivot_total {
+    color: var(--min-link);
+    font-weight: 600;
+  }
+
+  /* --- Graph view: container (axes/legends painted by graph_renderer.js) --- */
+  .o_web_client.o_min_theme .o_graph_view {
+    background: var(--min-bg);
+  }
+  .o_web_client.o_min_theme .o_graph_view .o_graph_canvas_container {
+    background: var(--min-surface);
+    border: 1px solid var(--min-border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .o_web_client.o_min_theme .o_graph_view .o_graph_canvas_container canvas {
+    background: transparent;
+  }
+  /* Graph-view measure / group-by labels in the control panel. */
+  .o_web_client.o_min_theme .o_graph_view .o_cp_bottom_left {
+    color: var(--min-muted);
+  }
+
+  /* --- Dark mode: same surfaces, dark values (variables already flip) --- */
+  .o_web_client.o_min_theme[data-min-mode="dark"] .o_pivot table {
+    background: var(--min-surface);
+  }
+  .o_web_client.o_min_theme[data-min-mode="dark"] .o_graph_view .o_graph_canvas_container {
+    background: var(--min-surface);
+    border-color: var(--min-border);
+  }
+  .o_web_client.o_min_theme[data-min-mode="dark"] .o_dashboard_graph canvas {
+    background: transparent;
+  }
 }

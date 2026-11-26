@@ -128,3 +128,46 @@
         }
     }
 }
+
+// WordPress arrangement mirror (2026-11-26): the sidebar is navy in
+// both modes; the dark bundle pins the deeper navy + the dark app
+// grid gradient. The main rules live in theme.css (always loaded).
+@media screen and (min-width: 768px) {
+    .o_web_client.o_min_theme[data-min-mode="dark"] {
+        --min-sidebar-bg: #0b1f31;
+        header.o_navbar {
+            background: #0b1f31;
+        }
+        header.o_navbar .o_main_navbar {
+            background: #0b1f31;
+        }
+        .o_min_app_grid_menu {
+            background: linear-gradient(118deg, #062e38 0%, #0c1a28 43%, #17152b 100%);
+        }
+    }
+}
+
+/* CURVES + ANALYTICS — dark-bundle mirror (2026-11-26).
+   theme.css already carries the same rules (always loaded); this
+   repeats the dark-mode essentials inside the dark-only bundle so
+   the pivot/graph/dashboard surfaces stay readable even if the
+   always-loaded file is cached from before. */
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_pivot {
+  background: var(--min-surface);
+  border-color: var(--min-border);
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_pivot table {
+  color: var(--min-ink);
+  background: var(--min-surface);
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_pivot :is(.o_pivot_measure_row, .o_pivot_origin_row) {
+  background: var(--min-subtle);
+  color: var(--min-ink);
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_graph_view .o_graph_canvas_container {
+  background: var(--min-surface);
+  border-color: var(--min-border);
+}
+.o_web_client.o_min_theme[data-min-mode="dark"] .o_dashboard_graph canvas {
+  background: transparent;
+}

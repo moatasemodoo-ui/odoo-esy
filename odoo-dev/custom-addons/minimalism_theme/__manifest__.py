@@ -1,7 +1,7 @@
 {
     "name": "Minimalism Backend Theme",
     "summary": "Odoo 19 Community backend theme with dark mode and an teal and plum Enterprise-inspired night palette",
-    "version": "19.0.1.7.0",
+    "version": "19.0.1.11.0",
     "category": "Themes/Backend",
     "author": "RivetFox",
     "website": "https://rivetfox.pro",
@@ -47,6 +47,7 @@ third-party themes are not verified. Not compatible with Odoo Online.
             "minimalism_theme/static/src/js/mode_toggle.js",
             "minimalism_theme/static/src/js/navbar.js",
             "minimalism_theme/static/src/js/appearance_dialog.js",
+            "minimalism_theme/static/src/js/dashboard_graph.js",
             "minimalism_theme/static/src/xml/appearance_dialog.xml",
             "minimalism_theme/static/src/xml/mode_toggle.xml",
             "minimalism_theme/static/src/xml/app_menu_grid.xml",
