@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- Esy Global Search: invisible component. It only wires the
+         type-anywhere-to-search behaviour (opens Odoo's command palette
+         with the typed letter); it renders nothing visible. -->
+    <t t-name="esy_home_search.EsyGlobalSearch">
+        <div class="o_esy_global_search" style="display: none;" />
+    </t>
+</templates>
