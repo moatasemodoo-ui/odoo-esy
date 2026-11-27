@@ -1,9 +1,22 @@
 /* Esy Fixed Applications Page — a REAL, STANDALONE page at /odoo/index.
  *
- * The user rejected the old HomeMenu overlay ("a page on top of a page":
- * «لا تخليها صفحه فوق صفحه اريدها ثابته»). The Applications page is now
- * a real client action (apps_page.js, static path "index"), so it IS the
- * page at /odoo/index — there is no underlying app page beneath it.
+ * DESIGN: WordPress admin. The page matches the WordPress-style theme
+ * (minimalism_theme: WordPress-style layout + palette) already used in
+ * this system — same palette tokens, same typography, same clean top
+ * bar and tile style — so the page looks like it belongs to that
+ * theme, consistent with the icons. Tokens (from the theme):
+ *   accent/brand emerald #0e7c66, deep #0a5f4f, navy #0f2a43,
+ *   gold #e9a426, bg #f6f8f7, ink #16242e, muted #5b6b76,
+ *   border #dee7e2; minimalism's own --min-ink / --min-surface /
+ *   --min-border variables are used wherever they exist, with these
+ *   tokens as fallbacks, so the page follows the theme when it is
+ *   installed and still looks right when it is not.
+ *
+ * The user rejected the old HomeMenu overlay ("a page on top of a
+ * page": «لا تخليها صفحه فوق صفحه اريدها ثابته»). The Applications
+ * page is now a real client action (apps_page.js, static path
+ * "index"), so it IS the page at /odoo/index — there is no underlying
+ * app page beneath it.
  *
  * How it works (proven from Odoo 19 core, no core change):
  * - KILL-SWITCH for the old overlay: the theme_light_dark HomeMenu
@@ -33,6 +46,39 @@
  *   margin-inline-start, which mirrors correctly. No colours are
  *   hardcoded for the page itself, so dark and light mode both keep
  *   their own backgrounds and text colours.
+ *
+ * ROOT CAUSES fixed by this version (all proven from the live served
+ * bundle / Odoo 19 core source, not guessed):
+ * - GIANT BRAND/AVATAR: the only <img> rendered in the top strip is
+ *   the user avatar (web.user_menu renders the user's avatar_128).
+ *   In the normal navbar core CSS constrains it
+ *   (.o_user_menu .dropdown-toggle .o_user_avatar { height:
+ *   navbar-height - 20px }), but in our custom strip that
+ *   navbar-scoped sizing does not take effect, so the image renders
+ *   at its natural large size and stretches the whole strip, throwing
+ *   the brand name and the other icons out of alignment. FIX: the
+ *   avatar (and any image in the strip) is explicitly constrained
+ *   here to a proper small navbar size (28px), so the strip is one
+ *   clean 48px row.
+ * - UNORGANISED STRIP: the five icons had no uniform size, spacing
+ *   or alignment. FIX: the strip is now a proper WordPress-style
+ *   admin bar — solid surface background with a bottom border,
+ *   brand name in the theme's brand typography, all icons the same
+ *   size with equal spacing, everything vertically centred.
+ * - NO SCROLL: core .o_action is a fixed-height flex column with
+ *   overflow:hidden, and our page root had min-height:100% with no
+ *   overflow of its own, so app tiles below the fold were clipped
+ *   and unreachable. FIX: the page root is now the scroll container
+ *   (height:100%, overflow-y:auto) and the strip is sticky at the
+ *   top, so the grid scrolls down when there are more apps than fit
+ *   on screen while the strip stays visible.
+ * - INVISIBLE APP NAMES (dark mode): the tile labels had no colour
+ *   of their own and did not follow the theme, so in dark mode they
+ *   rendered dark-on-dark and could not be read. FIX: the label
+ *   colour is theme-aware — the WordPress theme's ink token in light
+ *   mode and a light ink in dark mode (html[data-theme-mode="dark"],
+ *   the live dark-mode protocol) — so the names are clearly readable
+ *   in BOTH modes, in the theme's own typography.
  */
 
 /* Old overlay: never show it again. Its own rule sets display:flex
@@ -47,32 +93,53 @@ html.o_esy_apps_page .o_main_navbar {
     display: none !important;
 }
 
-/* --- The fixed Applications page itself --- */
-
+/* --- The fixed Applications page itself ---
+ * The root IS the scroll container: core .o_action is a fixed-height
+ * flex column with overflow:hidden, so the page must scroll itself.
+ * The strip sticks to the top while the grid scrolls beneath it. */
 .o_esy_apps_page_root {
+    height: 100%;
     min-height: 100%;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
-/* Slim top strip: only the five requested icons (account, brand,
- * activity, chat, clock — in the NavBar's own order, so in Arabic RTL
- * they read left-to-right as [account, brand, activity, chat, clock],
- * the same as the normal top bar; see apps_page.js for the proof).
- * Transparent, so the page background shows through; the icons inherit
- * the page text colour, which has the right contrast in both dark and
- * light mode. The systray sits at the inline end, exactly like the
+/* Slim top strip — WordPress admin bar: a solid bar with a bottom
+ * border, brand + five icons in one clean row. The strip is sticky
+ * (position:sticky + solid background) so it stays visible while the
+ * grid scrolls beneath it. Only the five requested icons (account,
+ * brand, activity, chat, clock — in the NavBar's own order, so in
+ * Arabic RTL they read left-to-right as [account, brand, activity,
+ * chat, clock], the same as the normal top bar; see apps_page.js for
+ * the proof). The systray sits at the inline end, exactly like the
  * normal top bar (left in RTL, right in LTR). */
 .o_esy_apps_topbar {
     display: flex;
     align-items: center;
     min-height: 48px;
+    height: 48px;
     padding: 0 16px;
     flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--min-surface, #ffffff);
+    border-bottom: 1px solid var(--min-border, #dee7e2);
+}
+
+html[data-theme-mode="dark"] .o_esy_apps_topbar {
+    background: var(--min-surface, #1a1e25);
+    border-bottom-color: var(--min-border, #313947);
+    color: #e7eaf0;
 }
 
 .o_esy_apps_topbar .o_menu_systray {
     margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 
 /* Systray buttons lose the top bar's entry styling outside the navbar,
@@ -83,6 +150,7 @@ html.o_esy_apps_page .o_main_navbar {
 .o_esy_apps_topbar .dropdown-toggle {
     display: flex;
     align-items: center;
+    justify-content: center;
     min-height: 40px;
     padding-left: 8px;
     padding-right: 8px;
@@ -91,10 +159,55 @@ html.o_esy_apps_page .o_main_navbar {
     border: 0;
 }
 
-/* --- Applications grid --- */
+/* The account avatar (the only <img> in the strip: web.user_menu
+ * renders the user's avatar_128). Constrain it to a proper small
+ * navbar size — without this it renders at its natural large size
+ * and stretches the whole strip (the giant-logo bug). The selector
+ * beats the core navbar rule (.o_user_menu .dropdown-toggle
+ * .o_user_avatar) and !important guarantees it. */
+.o_esy_apps_topbar .o_user_menu .dropdown-toggle .o_user_avatar,
+.o_esy_apps_topbar .o_user_menu .o_user_avatar {
+    height: 28px !important;
+    width: 28px !important;
+    object-fit: cover;
+}
+
+/* Guard for any other image in the strip (e.g. a brand logo): never
+ * let an image be taller than the strip. */
+.o_esy_apps_topbar img {
+    max-height: 32px;
+    max-width: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Brand name (company name, SwitchCompanyMenu): the WordPress theme's
+ * own brand typography (minimalism .o_menu_brand: 1.05rem, 600,
+ * -0.025em letter-spacing), so the name matches the theme. */
+.o_esy_apps_topbar .oe_topbar_name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: inherit;
+}
+
+/* Uniform icon size in the strip: chat + activity clock at 18px.
+ * The attendance status dot (fa-circle) stays small — it is a status
+ * indicator, not an icon. */
+.o_esy_apps_topbar .o_menu_systray .fa {
+    font-size: 18px;
+}
+
+.o_esy_apps_topbar .o_menu_systray .fa-circle {
+    font-size: 12px;
+}
+
+/* --- Applications grid ---
+ * The grid scrolls inside the page root (which is the scroll
+ * container); the sticky strip stays visible above it. */
 
 .o_esy_apps_grid {
-    flex: 1;
+    flex: 1 1 auto;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
     gap: 28px 16px;
@@ -124,10 +237,26 @@ html.o_esy_apps_page .o_main_navbar {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
+/* App-tile label: the WordPress theme's typography (its font stack,
+ * 14px, weight 500) and a THEME-AWARE ink colour, so the name is
+ * clearly readable in BOTH modes and matches the icons:
+ * - Light mode: the theme's ink token (--min-ink, #0f172a in the
+ *   theme) or the brand ink #16242e when the theme is not installed.
+ * - Dark mode (theme_light_dark protocol, html[data-theme-mode]):
+ *   the theme's light ink (--min-ink, #f1f5f9 in the theme's dark
+ *   mode) or the live dark stylesheet's body text colour #e7eaf0.
+ * Without this the labels render dark-on-dark in dark mode and
+ * cannot be read. */
 .o_esy_app_name {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 14px;
     font-weight: 500;
     line-height: 1.3;
     text-align: center;
     word-break: break-word;
+    color: var(--min-ink, #16242e);
+}
+
+html[data-theme-mode="dark"] .o_esy_app_name {
+    color: var(--min-ink, #e7eaf0);
 }

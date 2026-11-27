@@ -26,6 +26,19 @@ user: «لا تخليها صفحه فوق صفحه اريدها ثابته»).
   left-to-right as [account, brand, activity, chat, clock] — the same
   as the normal top bar. The rest of the top bar (app menus, theme
   switch) stays hidden on this page.
+- DESIGN: WordPress admin. The page matches the WordPress-style theme
+  (minimalism_theme) already used in this system — same palette
+  tokens, same typography, same clean top bar and tile style. The top
+  strip is a solid WordPress-style admin bar (surface background +
+  bottom border, sticky while the grid scrolls) with a small brand
+  (the account avatar is constrained to 28px, the brand name uses the
+  theme's brand typography) and all icons the same size, evenly
+  spaced and vertically centred. The app-tile labels use the theme's
+  typography and a theme-aware ink colour, so the names are clearly
+  readable in BOTH dark and light mode.
+- The page SCROLLS: the page root is the scroll container and the top
+  strip sticks to the top, so when there are more apps than fit on
+  screen the grid scrolls down and every app is reachable.
 - The app tiles below have a clear **72px gap from the top edge**
   (48px top strip + 24px grid padding), so they are not stuck to the
   top.
