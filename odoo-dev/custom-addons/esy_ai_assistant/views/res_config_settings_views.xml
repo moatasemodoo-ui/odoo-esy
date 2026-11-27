@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- IMPORTANT: priority MUST stay above the core settings view (16).
+         Odoo picks the default form view for res.config.settings by
+         (priority, name, id). This view is a second PRIMARY form view for
+         that model, and with the default priority 16 its name
+         ("esy...") sorts before the core view ("res..."), so it hijacked
+         the default view: every res.config.settings action without an
+         explicit view_id — including the core Settings app — opened the
+         AI Assistant form instead of the general Settings. Priority 100
+         keeps this dedicated page reachable ONLY through its own action
+         (which sets view_id explicitly) and never as the default. -->
     <record id="view_esy_ai_assistant_settings" model="ir.ui.view">
         <field name="name">esy.ai.assistant.settings</field>
         <field name="model">res.config.settings</field>
+        <field name="priority">100</field>
         <field name="arch" type="xml">
             <form string="AI Assistant Settings">
                 <header>
