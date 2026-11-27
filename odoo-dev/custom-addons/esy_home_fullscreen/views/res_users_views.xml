@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Applications page (Launcher, /odoo/index) size settings.
+         ONE clear location: the user's own Preferences — the Preferences
+         page of the res.users form — plus the Users form for admins.
+         Odoo 19 core has TWO separate res.users form views, so both are
+         extended with the same group:
+         - base.view_users_form (Users form, used by admins)
+         - base.view_users_form_simple_modif (My Preferences, used by
+           every user from the account menu)
+         Both contain the group "other_preferences", which core marks
+         "meant to be used in overrides" — that is the anchor.
+         These are view INHERITANCES (not new standalone views), so they
+         cannot hijack the default view: the esy_ai_assistant settings
+         bug (a second standalone res.config.settings view with priority
+         16 becoming the default) cannot happen here.
+         Dark / light mode is NOT duplicated here: it stays in the
+         account (user) menu, as before — the note below says so. -->
+    <record id="view_users_form_launcher" model="ir.ui.view">
+        <field name="name">res.users.form.esy.launcher</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='other_preferences']" position="inside">
+                <group string="Applications Page" name="esy_launcher_settings">
+                    <div class="text-muted" colspan="2">Tip: dark / light mode is switched from the account menu.</div>
+                    <field name="esy_launcher_icon_size" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_tile_size" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_font_size" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_spacing" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_columns" widget="radio" options="{'horizontal': true}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_form_simple_modif_launcher" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.esy.launcher</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='other_preferences']" position="inside">
+                <group string="Applications Page" name="esy_launcher_settings">
+                    <div class="text-muted" colspan="2">Tip: dark / light mode is switched from the account menu.</div>
+                    <field name="esy_launcher_icon_size" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_tile_size" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_font_size" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_spacing" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_columns" widget="radio" options="{'horizontal': true}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

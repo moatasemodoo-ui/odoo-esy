@@ -1,16 +1,44 @@
 /* Esy Fixed Applications Page — a REAL, STANDALONE page at /odoo/index.
  *
- * DESIGN: WordPress admin. The page matches the WordPress-style theme
- * (minimalism_theme: WordPress-style layout + palette) already used in
- * this system — same palette tokens, same typography, same clean top
- * bar and tile style — so the page looks like it belongs to that
- * theme, consistent with the icons. Tokens (from the theme):
- *   accent/brand emerald #0e7c66, deep #0a5f4f, navy #0f2a43,
- *   gold #e9a426, bg #f6f8f7, ink #16242e, muted #5b6b76,
- *   border #dee7e2; minimalism's own --min-ink / --min-surface /
- *   --min-border variables are used wherever they exist, with these
- *   tokens as fallbacks, so the page follows the theme when it is
- *   installed and still looks right when it is not.
+ * DESIGN: the page consumes the central --esy-* Design Tokens
+ * (esy_theme): launcher background, card surfaces, borders, text and
+ * accents come from tokens, so light and dark mode follow the same
+ * palette as the rest of the backend. No hard-coded colours are used
+ * for the page itself. The dead --min-* fallbacks (Minimalism tokens,
+ * undefined since Minimalism is uninstalled) are gone.
+ *
+ * Palettes (tokens, defined in esy_theme):
+ *   Light — launcher bg #D9D6E7 (--esy-bg-app-launcher), cards #FFFFFF
+ *     (--esy-card-bg), borders #E3E3E9 (--esy-border), primary text
+ *     #34343D (--esy-text), secondary text #707582
+ *     (--esy-text-secondary), Teal #398F8A (--esy-teal), Mauve #85466F.
+ *   Dark — launcher bg #252A36 (--esy-bg-app-launcher, decided in this
+ *     phase: the dark main background, so the page stays calm and the
+ *     cards stand out on it), cards #2A2F3B (--esy-card-bg), borders
+ *     #3A3F4B (--esy-border), primary text #E6E8ED (--esy-text),
+ *     secondary text #A7ADB9 (--esy-text-secondary), Teal #16B8A6
+ *     (--esy-teal), Mauve #85466F.
+ *
+ * Tiles are REAL cards: a card surface (--esy-card-bg) with a light
+ * border and a subtle shadow, the app's own icon untouched inside it
+ * (webIconData images are never recoloured or distorted), and the app
+ * name below it. Hover lifts the card (translateY + stronger shadow +
+ * Teal border); press settles it back (translateY 0 + slight scale);
+ * keyboard focus shows the Teal focus ring.
+ *
+ * PER-USER SIZES: the Launcher reads the current user's settings from
+ * res.users (fields esy_launcher_*_size / esy_launcher_columns,
+ * edited in My Preferences) and applies them as classes on the page
+ * root (see apps_page.js). Medium / Automatic is the default, and the
+ * base rules below ARE the Medium values, so the page looks right
+ * even before the settings load:
+ *   .o_esy_size_icon_s/m/l   — icon 64 / 88 / 112 px
+ *   .o_esy_size_tile_s/m/l   — tile padding + grid column width
+ *   .o_esy_size_font_s/m/l   — app-name font 12 / 14 / 16 px
+ *   .o_esy_size_gap_s/m/l    — grid gaps 16x10 / 28x16 / 40x24 px
+ *   .o_esy_cols_auto/4..8     — apps per row (auto = by screen width;
+ *     fixed counts only apply above 640px, so small screens never
+ *     squeeze the tiles)
  *
  * The user rejected the old HomeMenu overlay ("a page on top of a
  * page": «لا تخليها صفحه فوق صفحه اريدها ثابته»). The Applications
@@ -38,17 +66,19 @@
  *   sequence descending in the DOM), so in Arabic RTL the strip reads
  *   left-to-right as [account, brand, activity, chat, clock] — the
  *   same as the normal top bar (see apps_page.js for the proof).
+ * - A small gear button at the inline-start end of the strip opens
+ *   My Preferences, where the Launcher size settings live.
  * - Top spacing: the strip is 48px tall and the grid has 24px of top
- *   padding, so the first row of icons sits 72px below the top edge —
+ *   padding, so the first row of tiles sits 72px below the top edge —
  *   the same clear, comfortable gap the user asked for before.
  * - No directional properties are used, so the rules are identical in
  *   RTL (Arabic) and LTR (English) except for the logical
- *   margin-inline-start, which mirrors correctly. No colours are
- *   hardcoded for the page itself, so dark and light mode both keep
- *   their own backgrounds and text colours.
+ *   margin-inline-start, which mirrors correctly. The one
+ *   text-align rule (centred tile labels) is wrapped in rtl:ignore
+ *   per the odoo_19_development skill, so rtlcss leaves it alone.
  *
- * ROOT CAUSES fixed by this version (all proven from the live served
- * bundle / Odoo 19 core source, not guessed):
+ * ROOT CAUSES fixed by earlier versions (all proven from the live
+ * served bundle / Odoo 19 core source, not guessed):
  * - GIANT BRAND/AVATAR: the only <img> rendered in the top strip is
  *   the user avatar (web.user_menu renders the user's avatar_128).
  *   In the normal navbar core CSS constrains it
@@ -75,10 +105,8 @@
  * - INVISIBLE APP NAMES (dark mode): the tile labels had no colour
  *   of their own and did not follow the theme, so in dark mode they
  *   rendered dark-on-dark and could not be read. FIX: the label
- *   colour is theme-aware — the WordPress theme's ink token in light
- *   mode and a light ink in dark mode (html[data-theme-mode="dark"],
- *   the live dark-mode protocol) — so the names are clearly readable
- *   in BOTH modes, in the theme's own typography.
+ *   colour is the theme-aware text token, so the names are clearly
+ *   readable in BOTH modes, in the theme's own typography.
  */
 
 /* Old overlay: never show it again. Its own rule sets display:flex
@@ -96,7 +124,8 @@ html.o_esy_apps_page .o_main_navbar {
 /* --- The fixed Applications page itself ---
  * The root IS the scroll container: core .o_action is a fixed-height
  * flex column with overflow:hidden, so the page must scroll itself.
- * The strip sticks to the top while the grid scrolls beneath it. */
+ * The strip sticks to the top while the grid scrolls beneath it.
+ * Background is the Launcher token: light #D9D6E7, dark #252A36. */
 .o_esy_apps_page_root {
     height: 100%;
     min-height: 100%;
@@ -104,6 +133,7 @@ html.o_esy_apps_page .o_main_navbar {
     flex-direction: column;
     overflow-y: auto;
     overflow-x: hidden;
+    background: var(--esy-bg-app-launcher);
 }
 
 /* Slim top strip — WordPress admin bar: a solid bar with a bottom
@@ -114,7 +144,8 @@ html.o_esy_apps_page .o_main_navbar {
  * Arabic RTL they read left-to-right as [account, brand, activity,
  * chat, clock], the same as the normal top bar; see apps_page.js for
  * the proof). The systray sits at the inline end, exactly like the
- * normal top bar (left in RTL, right in LTR). */
+ * normal top bar (left in RTL, right in LTR). Colours are tokens, so
+ * the strip follows dark/light mode with no separate dark rule. */
 .o_esy_apps_topbar {
     display: flex;
     align-items: center;
@@ -125,14 +156,9 @@ html.o_esy_apps_page .o_main_navbar {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--min-surface, #ffffff);
-    border-bottom: 1px solid var(--min-border, #dee7e2);
-}
-
-html[data-theme-mode="dark"] .o_esy_apps_topbar {
-    background: var(--min-surface, #1a1e25);
-    border-bottom-color: var(--min-border, #313947);
-    color: #e7eaf0;
+    background: var(--esy-topbar-bg);
+    border-bottom: 1px solid var(--esy-border);
+    color: var(--esy-text);
 }
 
 .o_esy_apps_topbar .o_menu_systray {
@@ -145,9 +171,11 @@ html[data-theme-mode="dark"] .o_esy_apps_topbar {
 /* Systray buttons lose the top bar's entry styling outside the navbar,
  * so give them the essentials here: centred, comfortable tap target,
  * inherited colour, transparent background. Their own modules style the
- * icons, badges and dropdowns. */
+ * icons, badges and dropdowns. The Launcher settings gear button gets
+ * the same treatment, so it matches the strip. */
 .o_esy_apps_topbar .o_nav_entry,
-.o_esy_apps_topbar .dropdown-toggle {
+.o_esy_apps_topbar .dropdown-toggle,
+.o_esy_apps_topbar .o_esy_apps_settings_btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -157,6 +185,11 @@ html[data-theme-mode="dark"] .o_esy_apps_topbar {
     color: inherit;
     background: transparent;
     border: 0;
+    cursor: pointer;
+}
+
+.o_esy_apps_topbar .o_esy_apps_settings_btn:hover {
+    color: var(--esy-teal);
 }
 
 /* The account avatar (the only <img> in the strip: web.user_menu
@@ -191,10 +224,11 @@ html[data-theme-mode="dark"] .o_esy_apps_topbar {
     color: inherit;
 }
 
-/* Uniform icon size in the strip: chat + activity clock at 18px.
- * The attendance status dot (fa-circle) stays small — it is a status
- * indicator, not an icon. */
-.o_esy_apps_topbar .o_menu_systray .fa {
+/* Uniform icon size in the strip: chat + activity clock + settings
+ * gear at 18px. The attendance status dot (fa-circle) stays small —
+ * it is a status indicator, not an icon. */
+.o_esy_apps_topbar .o_menu_systray .fa,
+.o_esy_apps_topbar .o_esy_apps_settings_btn .fa {
     font-size: 18px;
 }
 
@@ -204,7 +238,10 @@ html[data-theme-mode="dark"] .o_esy_apps_topbar {
 
 /* --- Applications grid ---
  * The grid scrolls inside the page root (which is the scroll
- * container); the sticky strip stays visible above it. */
+ * container); the sticky strip stays visible above it.
+ * Base values ARE the Medium defaults (icon 88px, tile minmax 130px,
+ * label 14px, gaps 28px/16px, automatic columns): the per-user size
+ * classes below only override them. */
 
 .o_esy_apps_grid {
     flex: 1 1 auto;
@@ -218,15 +255,46 @@ html[data-theme-mode="dark"] .o_esy_apps_topbar {
     align-content: start;
 }
 
+/* --- App tiles: REAL cards ---
+ * Card surface + light border + subtle shadow (all tokens). The app's
+ * own icon is shown untouched inside the card — never recoloured or
+ * distorted (square webIconData image in a square box, object-fit
+ * cover). The name wraps in full below the icon: names are never
+ * truncated, so an important name stays readable. */
 .o_esy_app {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    background: transparent;
-    border: 0;
-    padding: 0;
+    background: var(--esy-card-bg);
+    border: 1px solid var(--esy-border);
+    border-radius: 16px;
+    box-shadow: var(--esy-shadow);
+    padding: 16px 8px 14px;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* Hover: the card lifts (translateY + stronger shadow) and its border
+ * turns Teal — the same lift language the rest of the backend uses. */
+.o_esy_app:hover {
+    transform: translateY(-2px);
+    border-color: var(--esy-teal);
+    box-shadow: var(--esy-shadow-hover);
+}
+
+/* Press: the card settles back with a slight squeeze, so a click has
+ * a simple, visible response. */
+.o_esy_app:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: var(--esy-shadow);
+}
+
+/* Keyboard focus: the Teal focus ring, so the tiles are usable
+ * without a mouse. */
+.o_esy_app:focus-visible {
+    outline: 2px solid var(--esy-focus);
+    outline-offset: 2px;
 }
 
 .o_esy_app_icon {
@@ -234,29 +302,102 @@ html[data-theme-mode="dark"] .o_esy_apps_topbar {
     height: 88px;
     border-radius: 18px;
     object-fit: cover;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
-/* App-tile label: the WordPress theme's typography (its font stack,
- * 14px, weight 500) and a THEME-AWARE ink colour, so the name is
- * clearly readable in BOTH modes and matches the icons:
- * - Light mode: the theme's ink token (--min-ink, #0f172a in the
- *   theme) or the brand ink #16242e when the theme is not installed.
- * - Dark mode (theme_light_dark protocol, html[data-theme-mode]):
- *   the theme's light ink (--min-ink, #f1f5f9 in the theme's dark
- *   mode) or the live dark stylesheet's body text colour #e7eaf0.
- * Without this the labels render dark-on-dark in dark mode and
- * cannot be read. */
+/* App-tile label: the theme's typography (its font stack, 14px,
+ * weight 500) and the theme-aware text token, so the name is clearly
+ * readable in BOTH modes and matches the icons. Names wrap in full
+ * (break-word) and are never cut off. */
 .o_esy_app_name {
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 14px;
     font-weight: 500;
     line-height: 1.3;
+    /*!rtl:begin:ignore*/
     text-align: center;
+    /*!rtl:end:ignore*/
     word-break: break-word;
-    color: var(--min-ink, #16242e);
+    overflow-wrap: break-word;
+    color: var(--esy-text);
 }
 
-html[data-theme-mode="dark"] .o_esy_app_name {
-    color: var(--min-ink, #e7eaf0);
+/* --- Per-user sizes (classes set by apps_page.js from the current
+ * user's res.users settings; Medium / Automatic = the base rules
+ * above, so these classes only change what differs). --- */
+
+/* Icon size: Small 64px / Medium 88px (base) / Large 112px. */
+.o_esy_size_icon_s .o_esy_app_icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+}
+
+.o_esy_size_icon_l .o_esy_app_icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 22px;
+}
+
+/* Tile size: width (grid column) + height (padding + icon/label gap),
+ * keeping the icon proportionate inside the tile. */
+.o_esy_size_tile_s .o_esy_apps_grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+}
+
+.o_esy_size_tile_s .o_esy_app {
+    padding: 10px 6px 10px;
+    gap: 8px;
+}
+
+.o_esy_size_tile_l .o_esy_apps_grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.o_esy_size_tile_l .o_esy_app {
+    padding: 20px 10px 18px;
+    gap: 12px;
+}
+
+/* App-name font size: Small 12px / Medium 14px (base) / Large 16px. */
+.o_esy_size_font_s .o_esy_app_name {
+    font-size: 12px;
+}
+
+.o_esy_size_font_l .o_esy_app_name {
+    font-size: 16px;
+}
+
+/* Spacing: horizontal + vertical gaps between tiles.
+ * Small (compact) 16px/10px / Medium 28px/16px (base) /
+ * Large (spacious) 40px/24px. */
+.o_esy_size_gap_s .o_esy_apps_grid {
+    gap: 16px 10px;
+}
+
+.o_esy_size_gap_l .o_esy_apps_grid {
+    gap: 40px 24px;
+}
+
+/* Columns: fixed apps-per-row. Only above 640px — on small screens
+ * the automatic distribution always wins, so tiles never squeeze. */
+@media (min-width: 641px) {
+    .o_esy_cols_4 .o_esy_apps_grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .o_esy_cols_5 .o_esy_apps_grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .o_esy_cols_6 .o_esy_apps_grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .o_esy_cols_7 .o_esy_apps_grid {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .o_esy_cols_8 .o_esy_apps_grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
 }

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Language: ar\n"
+"Language: ar_001\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -19,11 +19,95 @@ msgstr "صفحة التطبيقات الثابتة (صفحة مستقلة حقي
 
 #. module: esy_home_fullscreen
 #: model:ir.module.module,summary:base.module_esy_home_fullscreen
-msgid "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock and chat icons at the top and the app tiles below with a clear top gap; inner pages keep the normal top bar."
-msgstr "قائمة التطبيقات صفحة ثابتة مستقلة حقيقية في /odoo/index (وليست طبقة فوق صفحة): تفتح تلقائياً عند تسجيل الدخول، وزر التطبيقات يعود إليها دائماً، وتظهر أيقونات الشعار والساعة والمحادثة في الأعلى وأيقونات التطبيقات في الأسفل مع مساحة علوية واضحة؛ والصفحات الداخلية تحتفظ بالشريط العلوي العادي."
+msgid "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock, chat, activity and account icons in a WordPress-style top bar and the app tiles below with a clear top gap; the page scrolls when there are more apps than fit, and the tile labels are theme-aware (readable in dark and light mode); inner pages keep the normal top bar. Launcher redesign: real card tiles on the --esy-* tokens (light #D9D6E7 / dark #252A36 background), hover lift + Teal border and press effect, and per-user size settings (icon / tile / font / spacing / columns, Medium default) in My Preferences."
+msgstr "قائمة التطبيقات صفحة ثابتة مستقلة حقيقية في /odoo/index (وليست طبقة فوق صفحة): تفتح تلقائياً عند تسجيل الدخول، وزر التطبيقات يعود إليها دائماً، وتظهر أيقونات الشعار والساعة والمحادثة والنشاط والحساب في الأعلى وبطاقات التطبيقات في الأسفل مع مساحة علوية واضحة؛ والصفحة تتمرر عند وجود تطبيقات أكثر مما يتسع للشاشة، وأسماء التطبيقات تتبع ألوان النظام (مقروءة في الوضع الداكن والفاتح)؛ والصفحات الداخلية تحتفظ بالشريط العلوي العادي. تصميم جديد لصفحة التطبيقات: بطاقات حقيقية بألوان النظام (خلفية فاتحة #D9D6E7 / داكنة #252A36)، وتأثير رفع عند التحويم وحد بلون تركوازي وتأثير ضغط، وإعدادات حجم لكل مستخدم (الأيقونة / البطاقة / الخط / التباعد / الأعمدة، والمتوسط هو الافتراضي) في «تفضيلاتي»."
 
 #. module: esy_home_fullscreen
 #. odoo-javascript
 #: code:addons/esy_home_fullscreen/static/src/js/apps_page.js:0
 msgid "Applications"
 msgstr "التطبيقات"
+
+#. module: esy_home_fullscreen
+#. odoo-javascript
+#: code:addons/esy_home_fullscreen/static/src/js/apps_page.js:0
+msgid "Launcher settings"
+msgstr "إعدادات صفحة التطبيقات"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_icon_size
+msgid "App Icon Size"
+msgstr "حجم أيقونة التطبيق"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_tile_size
+msgid "App Tile Size"
+msgstr "حجم بطاقة التطبيق"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_font_size
+msgid "App Name Size"
+msgstr "حجم اسم التطبيق"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_spacing
+msgid "App Spacing"
+msgstr "التباعد بين التطبيقات"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_columns
+msgid "Apps per Row"
+msgstr "عدد التطبيقات في الصف"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_icon_size__small
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_tile_size__small
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_font_size__small
+msgid "Small"
+msgstr "صغير"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_icon_size__medium
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_tile_size__medium
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_font_size__medium
+msgid "Medium"
+msgstr "متوسط"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_icon_size__large
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_tile_size__large
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_font_size__large
+msgid "Large"
+msgstr "كبير"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_spacing__small
+msgid "Compact"
+msgstr "مضغوط"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_spacing__medium
+msgid "Comfortable"
+msgstr "مريح"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_spacing__large
+msgid "Spacious"
+msgstr "واسع"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_columns__auto
+msgid "Automatic"
+msgstr "تلقائي"
+
+#. module: esy_home_fullscreen
+#: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_launcher
+#: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_simple_modif_launcher
+msgid "Applications Page"
+msgstr "صفحة التطبيقات"
+
+#. module: esy_home_fullscreen
+#: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_launcher
+#: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_simple_modif_launcher
+msgid "Tip: dark / light mode is switched from the account menu."
+msgstr "تلميح: يتم التبديل بين الوضع الداكن والفاتح من قائمة الحساب."

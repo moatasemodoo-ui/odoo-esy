@@ -74,6 +74,7 @@
     --esy-hover-bg: #f0f0f5;
     --esy-selected-bg: rgba(57, 143, 138, 0.14);
     --esy-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --esy-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.16); /* lifted card (e.g. Launcher tile hover) */
     /* --- Brand tokens (mode-independent hues) --- */
     --esy-brand-emerald: #0e7c66;
     --esy-brand-deep: #0a5f4f;
@@ -91,6 +92,12 @@
 html[data-theme-mode="dark"] {
     /* --- Surfaces (dark) --- */
     --esy-bg: #252a36;               /* main background */
+    --esy-bg-app-launcher: #252a36; /* Applications page background (dark).
+       DECIDED in the Launcher phase (Phase 4/5): the dark launcher uses
+       the dark main background #252a36 — the same surface the rest of
+       the backend sits on — so the page stays calm and the cards
+       (#2a2f3b) stand out on it. The light launcher keeps its own
+       tinted background #d9d6e7 (see :root above). */
     --esy-topbar-bg: #1a1d25;        /* top bar */
     --esy-sidebar-bg: #1a1d25;       /* sidebar */
     --esy-card-bg: #2a2f3b;          /* cards */
@@ -120,16 +127,15 @@ html[data-theme-mode="dark"] {
     --esy-hover-bg: #2e3442;
     --esy-selected-bg: rgba(22, 184, 166, 0.20);
     --esy-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --esy-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.55); /* lifted card (e.g. Launcher tile hover) */
     /* --- Brand tokens that follow the mode (dark values here) --- */
     --esy-brand-soft: #2a2f3b;
     --esy-brand-ink: #e6e8ed;
     --esy-brand-muted: #a7adb9;
     --esy-brand-bg: #252a36;
     --esy-brand-border: #3a3f4b;
-    /* Note: --esy-bg-app-launcher has no dark target value yet; it keeps
-       the light value (#d9d6e7) until a dark launcher background is
-       decided in Phase 5. The hue tokens (emerald/deep/bright/navy/gold)
-       are identical in both modes and are not redefined here. */
+    /* The hue tokens (emerald/deep/bright/navy/gold) are identical in
+       both modes and are not redefined here. */
 }
 
 /* =====================================================================

@@ -69,13 +69,33 @@
 //   `open` state CHANGES, and opening an app does not change it, so
 //   removing the class here sticks.
 
-import { Component, onMounted, onWillUnmount } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { ErrorHandler } from "@web/core/utils/components";
 import { _t } from "@web/core/l10n/translation";
+import { user } from "@web/core/user";
 
-// The five top icons, in DOM order = DESCENDING registry sequence
+// Per-user Launcher sizes (see home_fullscreen.css for the classes):
+// the page reads the CURRENT user's settings from res.users (fields
+// esy_launcher_*_size / esy_launcher_columns, edited in My Preferences
+// — the Preferences page of the res.users form) through the @api.model
+// method res.users.esy_get_launcher_settings (the same orm.call pattern
+// core res.users.action_get uses, which the user menu calls to open My
+// Preferences). The settings live on the user's own record, so changing
+// one user's sizes never affects another user. Medium / Automatic is
+// the default: if the call fails or returns nothing, the page keeps the
+// base (Medium) rules and still works. The gear button in the top strip
+// opens My Preferences, where the settings live; dark / light mode is
+// NOT duplicated here — it stays in the account (user) menu.
+const SIZE_DEFAULTS = {
+    icon_size: "medium",
+    tile_size: "medium",
+    font_size: "medium",
+    spacing: "medium",
+    columns: "auto",
+};
+const SIZE_LETTER = { small: "s", medium: "m", large: "l" };
 // (exactly like the NavBar: registry ascending, then reversed). In the
 // user's Arabic RTL interface the strip therefore reads left-to-right
 // as [account, brand, activity, chat, clock] — the same as the normal
@@ -97,6 +117,9 @@ export class EsyAppsPage extends Component {
 
     setup() {
         this.menuService = useService("menu");
+        this.ormService = useService("orm");
+        this.actionService = useService("action");
+        this.state = useState({ settings: null });
         this.systrayRegistry = registry.category("systray");
         this._onSystrayUpdate = () => this.render();
         this.systrayRegistry.addEventListener("UPDATE", this._onSystrayUpdate);
@@ -107,6 +130,10 @@ export class EsyAppsPage extends Component {
             document.documentElement.classList.add("o_esy_apps_page");
             // The old overlay must never leave its "open" class behind.
             document.documentElement.classList.remove("o_tld_home_open");
+            // Load the current user's Launcher sizes (Medium defaults
+            // until they arrive — the base CSS rules ARE the Medium
+            // values, so nothing flashes or shifts).
+            this._loadSettings();
         });
         onWillUnmount(() => {
             document.documentElement.classList.remove("o_esy_apps_page");
@@ -117,6 +144,63 @@ export class EsyAppsPage extends Component {
 
     get apps() {
         return this.menuService.getApps();
+    }
+
+    // CSS classes for the current user's sizes, applied to the page
+    // root (see home_fullscreen.css). Unknown values fall back to
+    // Medium / Automatic, so a stale or empty setting can never break
+    // the layout. The "m" and "auto" classes are emitted too, so the
+    // applied state is always explicit and provable in the DOM.
+    get sizeClasses() {
+        const s = { ...SIZE_DEFAULTS, ...(this.state.settings || {}) };
+        const size = (v) => SIZE_LETTER[v] || "m";
+        const cols = ["auto", "4", "5", "6", "7", "8"].includes(s.columns) ? s.columns : "auto";
+        return [
+            `o_esy_size_icon_${size(s.icon_size)}`,
+            `o_esy_size_tile_${size(s.tile_size)}`,
+            `o_esy_size_font_${size(s.font_size)}`,
+            `o_esy_size_gap_${size(s.spacing)}`,
+            `o_esy_cols_${cols}`,
+        ].join(" ");
+    }
+
+    get settingsTitle() {
+        return _t("Launcher settings");
+    }
+
+    async _loadSettings() {
+        try {
+            const settings = await this.ormService.call(
+                "res.users",
+                "esy_get_launcher_settings"
+            );
+            if (settings && typeof settings === "object") {
+                this.state.settings = settings;
+            }
+        } catch {
+            // No settings (old record, no access, offline): keep the
+            // Medium defaults. The page must never fail to render
+            // because a preference could not be read.
+            this.state.settings = null;
+        }
+    }
+
+    // Gear button in the top strip: open My Preferences (the same
+    // action the account menu opens — orm.call("res.users",
+    // "action_get") + current user id, exactly like user_menu_items.js
+    // preferencesItem). It opens as a dialog, so the Launcher stays
+    // behind it; when the dialog closes, re-read the settings so a
+    // change applies immediately without a reload.
+    async openPreferences() {
+        try {
+            const actionDescription = await this.ormService.call("res.users", "action_get");
+            actionDescription.res_id = user.userId;
+            await this.actionService.doAction(actionDescription);
+            await this._loadSettings();
+        } catch {
+            // Preferences could not be opened: stay on the Launcher.
+            console.warn("EsyAppsPage: could not open My Preferences");
+        }
     }
 
     get topItems() {

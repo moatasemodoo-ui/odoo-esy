@@ -13,8 +13,13 @@
          components, so they behave exactly like the top bar.
          Below it, the grid of all applications. -->
     <t t-name="esy_home_fullscreen.AppsPage">
-        <div class="o_esy_apps_page_root">
+        <div class="o_esy_apps_page_root" t-att-class="sizeClasses">
             <div class="o_esy_apps_topbar">
+                <!-- Launcher settings: opens My Preferences, where the
+                     per-user size settings live (see apps_page.js). -->
+                <button type="button" class="o_esy_apps_settings_btn" t-on-click="() => this.openPreferences()" t-att-title="settingsTitle" t-att-aria-label="settingsTitle">
+                    <i class="fa fa-cog"/>
+                </button>
                 <div class="o_menu_systray d-flex" role="menu">
                     <t t-foreach="topItems" t-as="item" t-key="item.key">
                         <div t-att-data-index="item.index"/>
