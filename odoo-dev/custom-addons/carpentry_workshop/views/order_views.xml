@@ -116,7 +116,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="الدفعات والتحويلات" name="payments">
+                        <page string="الدفعات" name="payments">
                             <group>
                                 <field name="deposit_required"/>
                             </group>
@@ -125,7 +125,6 @@
                                     <field name="date" readonly="state == 'posted'"/>
                                     <field name="amount" sum="المدفوع" readonly="state == 'posted'"/>
                                     <field name="payment_method" readonly="state == 'posted'"/>
-                                    <field name="wallet_name" readonly="state == 'posted'"/>
                                     <field name="reference" readonly="state == 'posted'"/>
                                     <field name="state" widget="badge"/>
                                     <field name="journal_entry_id" readonly="1"/>
@@ -134,7 +133,8 @@
                                             string="ترحيل" invisible="state != 'draft'"/>
                                 </list>
                             </field>
-                            <div class="o_horizontal_separator">تحويلات المحفظة</div>
+                        </page>
+                        <page string="تحويلات المحفظة" name="transfers">
                             <field name="transfer_ids">
                                 <list editable="bottom">
                                     <field name="date" readonly="state == 'posted'"/>

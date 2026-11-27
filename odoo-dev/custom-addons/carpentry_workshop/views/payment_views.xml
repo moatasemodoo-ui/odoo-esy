@@ -22,7 +22,6 @@
                             <field name="date" readonly="state != 'draft'"/>
                             <field name="amount" readonly="state != 'draft'"/>
                             <field name="payment_method" readonly="state != 'draft'"/>
-                            <field name="wallet_name" readonly="state != 'draft'"/>
                         </group>
                         <group>
                             <field name="reference" readonly="state != 'draft'"/>
@@ -57,7 +56,6 @@
                 <field name="date"/>
                 <field name="amount" sum="المجموع"/>
                 <field name="payment_method"/>
-                <field name="wallet_name"/>
                 <field name="reference"/>
                 <field name="state" widget="badge"/>
                 <field name="journal_entry_id"/>
@@ -75,7 +73,6 @@
             <search>
                 <field name="order_id"/>
                 <field name="reference"/>
-                <field name="wallet_name"/>
                 <filter name="draft" string="مسودة" domain="[('state', '=', 'draft')]"/>
                 <filter name="posted" string="مرحّلة" domain="[('state', '=', 'posted')]"/>
                 <filter name="cancel" string="ملغاة" domain="[('state', '=', 'cancel')]"/>

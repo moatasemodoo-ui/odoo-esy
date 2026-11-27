@@ -54,16 +54,10 @@ class CarpentryOrderPayment(models.Model):
     amount = fields.Monetary('المبلغ', required=True)
     payment_method = fields.Selection([
         ('cash', 'نقداً'),
+        ('transfer', 'تحويل بنكي'),
+        ('card', 'بطاقة'),
         ('wallet', 'محفظة'),
-    ], 'طريقة الدفع', default='cash', required=True,
-        help='طريقة الدفع للدفعات الجديدة: نقداً أو محفظة فقط. '
-             'الدفعات القديمة بطريقتي التحويل البنكي والبطاقة تبقى '
-             'صحيحة في قاعدة البيانات ولا تُحذف.')
-    wallet_name = fields.Char(
-        'اسم المحفظة',
-        help='اسم المحفظة الإلكترونية التي دُفع بها (مثال: STC Pay) — '
-             'يُعبأ عندما تكون طريقة الدفع محفظة، ويبقى فارغاً '
-             'عندما تكون نقداً.')
+    ], 'طريقة الدفع', default='cash', required=True)
     reference = fields.Char('المرجع')
     note = fields.Char('ملاحظة')
     state = fields.Selection([
