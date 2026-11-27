@@ -1,7 +1,10 @@
 /* Esy Full-Screen Apps Page — the Applications list opens as one clean
- * full-screen page with NO top bar.
+ * full-screen page with NO top bar, and it is the FIXED HOME PAGE:
+ * it opens automatically on a fresh login, and the grid (Applications)
+ * button always returns to it.
  *
- * How it works (proven from the served bundle, no core change):
+ * How it works (proven from the served bundle and Odoo 19 core, no core
+ * change):
  * - The Apps page is the theme_light_dark HomeMenu, a main_components
  *   overlay (.o_tld_home) that already covers the whole viewport
  *   (position: fixed; top/right/bottom/left: 0). But the top bar
@@ -17,14 +20,24 @@
  * - No directional properties are used, so the rules are identical in
  *   RTL (Arabic) and LTR (English), and no colours are changed, so dark
  *   and light mode both keep their own Apps-page background.
+ * - Top spacing: with the top bar gone the icons must NOT be stuck to
+ *   the very top edge of the page. The 72px top padding below gives a
+ *   clear, comfortable gap separating the first row of icons from the
+ *   top edge (user's words: «اعمل top: مساحه لازمه» — make top the
+ *   necessary space). It was 40px, which left the icons too close to
+ *   the top edge; 72px is a visibly sufficient separation.
+ * - Fixed home page: the companion JS (home_opener.js) opens the Apps
+ *   list automatically on a fresh login (see that file for why the
+ *   login landing page is done this way and not via a home action).
  */
 html.o_tld_home_open .o_main_navbar {
     display: none !important;
 }
 
-/* With the top bar gone, the 84px top padding that cleared it is no
- * longer needed — bring the grid up so the page reads as one full
- * screen. Horizontal padding stays symmetric (RTL-safe). */
+/* With the top bar gone, the icons need a clear gap from the top edge
+ * of the page — 72px separates the first row of icons from the top so
+ * they are not stuck to the edge. Horizontal padding stays symmetric
+ * (RTL-safe). */
 html.o_tld_home_open .o_tld_home {
-    padding-top: 40px !important;
+    padding-top: 72px !important;
 }

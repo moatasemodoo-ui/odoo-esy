@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- Esy Home Opener: invisible component. It only opens the
+         Applications list automatically on a fresh login (the fixed
+         home page); it renders nothing visible. -->
+    <t t-name="esy_home_fullscreen.HomeOpener">
+        <div class="o_esy_home_opener" style="display: none;" />
+    </t>
+</templates>
