@@ -1,43 +1,126 @@
-/* Esy Full-Screen Apps Page — the Applications list opens as one clean
- * full-screen page with NO top bar, and it is the FIXED HOME PAGE:
- * it opens automatically on a fresh login, and the grid (Applications)
- * button always returns to it.
+/* Esy Fixed Applications Page — a REAL, STANDALONE page at /odoo/index.
  *
- * How it works (proven from the served bundle and Odoo 19 core, no core
- * change):
- * - The Apps page is the theme_light_dark HomeMenu, a main_components
- *   overlay (.o_tld_home) that already covers the whole viewport
- *   (position: fixed; top/right/bottom/left: 0). But the top bar
- *   (.o_main_navbar) is kept ON TOP of it (z-index 1030, transparent
- *   background), so the user still sees the bar floating over the apps.
- * - While the menu is open the HomeMenu adds the class `o_tld_home_open`
- *   to <html>. These rules hide the whole top bar ONLY while that class
- *   is present. Inner pages never get the class, so they keep the normal
- *   top bar. Closing the menu (Escape, or clicking the empty background)
- *   removes the class and the top bar returns.
- * - The app tiles (.o_tld_app / .o_tld_icon) and the global search
- *   (esy_home_search: typing opens the command palette) are untouched.
+ * The user rejected the old HomeMenu overlay ("a page on top of a page":
+ * «لا تخليها صفحه فوق صفحه اريدها ثابته»). The Applications page is now
+ * a real client action (apps_page.js, static path "index"), so it IS the
+ * page at /odoo/index — there is no underlying app page beneath it.
+ *
+ * How it works (proven from Odoo 19 core, no core change):
+ * - KILL-SWITCH for the old overlay: the theme_light_dark HomeMenu
+ *   element (.o_tld_home) is forced display:none, so it can never be
+ *   seen again, whatever its state does. Its "open" class
+ *   (o_tld_home_open) is also removed by the JS whenever this page
+ *   mounts and whenever an app tile is clicked, because the orphaned
+ *   theme's own CSS makes the top bar transparent while that class is
+ *   present — leaving it on would leave inner app pages with a
+ *   transparent top bar.
+ * - While the real fixed page is active, this page adds the class
+ *   `o_esy_apps_page` to <html>; the rule below hides the normal top
+ *   bar ONLY then. Inner app pages never get the class, so they keep
+ *   the normal top bar (with the grid button that returns here).
+ * - The page renders its own slim top strip with the three icons the
+ *   user asked for (company brand, clock, chat) using the REAL systray
+ *   components, so they behave exactly like the top bar.
+ * - Top spacing: the strip is 48px tall and the grid has 24px of top
+ *   padding, so the first row of icons sits 72px below the top edge —
+ *   the same clear, comfortable gap the user asked for before.
  * - No directional properties are used, so the rules are identical in
- *   RTL (Arabic) and LTR (English), and no colours are changed, so dark
- *   and light mode both keep their own Apps-page background.
- * - Top spacing: with the top bar gone the icons must NOT be stuck to
- *   the very top edge of the page. The 72px top padding below gives a
- *   clear, comfortable gap separating the first row of icons from the
- *   top edge (user's words: «اعمل top: مساحه لازمه» — make top the
- *   necessary space). It was 40px, which left the icons too close to
- *   the top edge; 72px is a visibly sufficient separation.
- * - Fixed home page: the companion JS (home_opener.js) opens the Apps
- *   list automatically on a fresh login (see that file for why the
- *   login landing page is done this way and not via a home action).
+ *   RTL (Arabic) and LTR (English) except for the logical
+ *   margin-inline-start, which mirrors correctly. No colours are
+ *   hardcoded for the page itself, so dark and light mode both keep
+ *   their own backgrounds and text colours.
  */
-html.o_tld_home_open .o_main_navbar {
+
+/* Old overlay: never show it again. Its own rule sets display:flex
+ * (no !important), so this !important rule wins regardless of order. */
+.o_tld_home {
     display: none !important;
 }
 
-/* With the top bar gone, the icons need a clear gap from the top edge
- * of the page — 72px separates the first row of icons from the top so
- * they are not stuck to the edge. Horizontal padding stays symmetric
- * (RTL-safe). */
-html.o_tld_home_open .o_tld_home {
-    padding-top: 72px !important;
+/* Hide the normal top bar ONLY while the real fixed Applications page
+ * is active. Inner pages never get the class. */
+html.o_esy_apps_page .o_main_navbar {
+    display: none !important;
+}
+
+/* --- The fixed Applications page itself --- */
+
+.o_esy_apps_page_root {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Slim top strip: only the three requested icons (brand, clock, chat).
+ * Transparent, so the page background shows through; the icons inherit
+ * the page text colour, which has the right contrast in both dark and
+ * light mode. The systray sits at the inline end, exactly like the
+ * normal top bar (left in RTL, right in LTR). */
+.o_esy_apps_topbar {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+.o_esy_apps_topbar .o_menu_systray {
+    margin-inline-start: auto;
+}
+
+/* Systray buttons lose the top bar's entry styling outside the navbar,
+ * so give them the essentials here: centred, comfortable tap target,
+ * inherited colour, transparent background. Their own modules style the
+ * icons, badges and dropdowns. */
+.o_esy_apps_topbar .o_nav_entry,
+.o_esy_apps_topbar .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding-left: 8px;
+    padding-right: 8px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+}
+
+/* --- Applications grid --- */
+
+.o_esy_apps_grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 28px 16px;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+    align-content: start;
+}
+
+.o_esy_app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.o_esy_app_icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.o_esy_app_name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    word-break: break-word;
 }

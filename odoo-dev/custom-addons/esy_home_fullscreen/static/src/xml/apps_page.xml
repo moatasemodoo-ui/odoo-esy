@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- Esy Home Controller: invisible main component. It opens the real
+         fixed Applications page on a fresh login and makes the grid
+         button go to it (see home_controller.js). It renders nothing. -->
+    <t t-name="esy_home_fullscreen.HomeController">
+        <div class="o_esy_home_controller" style="display: none;" />
+    </t>
+
+    <!-- Esy Fixed Applications Page: a REAL page at /odoo/index.
+         Top strip with the brand (company logo + name), the clock
+         (attendance) and the chat (Discuss) — the real systray
+         components, so they behave exactly like the top bar.
+         Below it, the grid of all applications. -->
+    <t t-name="esy_home_fullscreen.AppsPage">
+        <div class="o_esy_apps_page_root">
+            <div class="o_esy_apps_topbar">
+                <div class="o_menu_systray d-flex" role="menu">
+                    <t t-foreach="topItems" t-as="item" t-key="item.key">
+                        <div t-att-data-index="item.index"/>
+                        <ErrorHandler onError="error => this.handleItemError(error, item)">
+                            <t t-component="item.Component" t-props="item.props"/>
+                        </ErrorHandler>
+                    </t>
+                </div>
+            </div>
+            <div class="o_esy_apps_grid">
+                <t t-foreach="apps" t-as="app" t-key="app.id">
+                    <button type="button" class="o_esy_app" t-on-click="() => this.openApp(app)" t-att-aria-label="app.name">
+                        <img t-if="app.webIconData" t-att-src="app.webIconData" class="o_esy_app_icon" alt=""/>
+                        <span class="o_esy_app_name"><t t-esc="app.name"/></span>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

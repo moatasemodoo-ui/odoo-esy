@@ -1,0 +1,29 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esy_home_fullscreen
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: esy_home_fullscreen
+#: model:ir.module.module,shortdesc:base.module_esy_home_fullscreen
+msgid "Esy Fixed Applications Page (real standalone page at /odoo/index)"
+msgstr "صفحة التطبيقات الثابتة (صفحة مستقلة حقيقية في /odoo/index)"
+
+#. module: esy_home_fullscreen
+#: model:ir.module.module,summary:base.module_esy_home_fullscreen
+msgid "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock and chat icons at the top and the app tiles below with a clear top gap; inner pages keep the normal top bar."
+msgstr "قائمة التطبيقات صفحة ثابتة مستقلة حقيقية في /odoo/index (وليست طبقة فوق صفحة): تفتح تلقائياً عند تسجيل الدخول، وزر التطبيقات يعود إليها دائماً، وتظهر أيقونات الشعار والساعة والمحادثة في الأعلى وأيقونات التطبيقات في الأسفل مع مساحة علوية واضحة؛ والصفحات الداخلية تحتفظ بالشريط العلوي العادي."
+
+#. module: esy_home_fullscreen
+#. odoo-javascript
+#: code:addons/esy_home_fullscreen/static/src/js/apps_page.js:0
+msgid "Applications"
+msgstr "التطبيقات"

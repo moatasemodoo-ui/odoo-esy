@@ -1,16 +1,17 @@
 {
-    "name": "Esy Full-Screen Apps Page (fixed home page, no top bar on the Applications list)",
-    "version": "19.0.1.1.0",
+    "name": "Esy Fixed Applications Page (real standalone page at /odoo/index)",
+    "version": "19.0.1.2.0",
     "category": "Hidden",
-    "summary": "The Applications list is the fixed home page: it opens automatically on a fresh login, the grid button always returns to it, it shows full screen with no top bar and a clear top gap; inner pages keep the normal top bar.",
+    "summary": "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock and chat icons at the top and the app tiles below with a clear top gap; inner pages keep the normal top bar.",
     "author": "Odoo.Esy",
     "license": "LGPL-3",
     "depends": ["web"],
     "assets": {
         "web.assets_backend": [
             "esy_home_fullscreen/static/src/css/home_fullscreen.css",
-            "esy_home_fullscreen/static/src/xml/home_opener.xml",
-            "esy_home_fullscreen/static/src/js/home_opener.js",
+            "esy_home_fullscreen/static/src/xml/apps_page.xml",
+            "esy_home_fullscreen/static/src/js/apps_page.js",
+            "esy_home_fullscreen/static/src/js/home_controller.js",
         ],
     },
     "installable": True,

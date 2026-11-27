@@ -1,39 +1,63 @@
-# Esy Full-Screen Apps Page — Fixed Home Page
+# Esy Fixed Applications Page — a REAL, standalone page at /odoo/index
 
-Makes the Applications list (the `theme_light_dark` HomeMenu grid) the
-**fixed home page** of Odoo.Esy:
+Makes the Applications list a **real, fixed page** of Odoo.Esy at the
+stable URL `/odoo/index` — NOT an overlay on top of another page (the
+user: «لا تخليها صفحه فوق صفحه اريدها ثابته»).
 
+- It is the page itself: a real client action (`esy_home_apps`, static
+  path `index`) whose content IS the Applications list. There is no
+  underlying app page beneath it.
 - It opens **automatically on a fresh login** (the landing page), via
-  `home_opener.js` (an invisible main component). On a refresh / deep
-  link to a specific app it does nothing, so it never yanks the user
-  out of an app they are working in.
-- The **grid (Applications) button always returns to it** — that is
-  the HomeMenu toggle itself, unchanged.
-- It shows as one clean full-screen page with **no top bar**, while
-  keeping the app tiles and the global search (`esy_home_search`).
-- The icons have a clear **72px gap from the top edge** of the page
-  (they are not stuck to the top now that the top bar is hidden).
+  `home_controller.js` (an invisible main component). On a refresh /
+  deep link to a specific app it does nothing, so it never yanks the
+  user out of an app they are working in. After login the user lands
+  on `/odoo/index` (see `esy_root_redirect`: `/` →
+  `/web/login?redirect=/odoo/index`).
+- The **grid (Applications) button always returns to it**: the
+  controller intercepts grid-button clicks and navigates to the real
+  page instead of opening the old overlay.
+- The top of the page shows the three icons the user asked for — the
+  company brand (logo + Odooplus name), the clock (attendance) and the
+  chat (Discuss) — rendered as the REAL systray components, so they
+  behave exactly like the top bar. The rest of the top bar (app menus,
+  user menu, theme switch) stays hidden on this page.
+- The app tiles below have a clear **72px gap from the top edge**
+  (48px top strip + 24px grid padding), so they are not stuck to the
+  top.
+- Clicking an app tile opens that app (normal navigation); the grid
+  button / `/odoo/index` returns to the fixed page.
+- The global search (`esy_home_search`: typing opens the command
+  palette) keeps working on this page.
 
-How it works (proven, no Odoo core change):
+How it works (proven from Odoo 19 core, no core change):
 
-- The HomeMenu overlay (`.o_tld_home`) already covers the viewport, but
-  the top bar (`.o_main_navbar`) was kept on top of it. While the menu
-  is open the HomeMenu adds `o_tld_home_open` to `<html>`; the CSS
-  hides the top bar only while that class is present.
-- Inner pages never get that class, so they keep the normal top bar.
-- Close the Apps page with Escape or by clicking the empty background —
-  the top bar returns.
-- Clicking an app tile opens that app (normal navigation); the Apps
-  home page stays the fixed home the grid button returns to.
-- The login landing page is done by clicking the grid button (the
-  public DOM interface the user clicks), NOT by importing
-  `homeMenuState` from the orphaned `theme_light_dark` and NOT by
-  setting a home action in the DB: Odoo 19's WebClient
-  (`loadRouterState` → `_loadDefaultApp`) loads the first root menu
-  on a fresh login and does not consult `res.users.action_id` on
-  startup, and there is no `ir.actions` record that opens the
-  HomeMenu overlay (it is a `main_components` overlay, not an
-  action), so a home action would have no effect on the landing
-  page. If the HomeMenu code ever vanishes, the click is a no-op
-  and nothing breaks.
+- `/odoo/index` IS a real route: core `Home.web_client` serves
+  `['/web', '/odoo', '/odoo/<path:subpath>', ...]`, so `/odoo/index`
+  serves the web client (subpath ignored by the controller).
+- The router parses `/odoo/index` as action `index` (router.js
+  `urlToState`), and the action service resolves it through this
+  component's static `path = "index"` (action_service.js
+  `_getActionParams` looks the actions registry up by `path`) —
+  exactly like Discuss resolves `/odoo/discuss` through its static
+  path `discuss`. So the URL stays `/odoo/index` while on the page.
+- The old HomeMenu overlay is killed, not reused: its element
+  (`.o_tld_home`) is forced `display: none` by CSS, so it can never
+  be seen again, and its "open" class (`o_tld_home_open`) is removed
+  whenever this page mounts and whenever an app tile is clicked —
+  the orphaned theme's own CSS makes the top bar transparent while
+  that class is present, so leaving it on would leave inner app
+  pages with a transparent top bar.
+- The grid button is intercepted in the capture phase. That is safe
+  against the overlay's own capture listener: it calls
+  `stopPropagation()`, which does NOT stop other listeners on the
+  same node (document) — only `stopImmediatePropagation()` would —
+  so our listener still runs and navigates.
+- The login landing page is NOT done via a home action in the DB:
+  Odoo 19's WebClient (`loadRouterState` → `_loadDefaultApp`) loads
+  the first root menu on a fresh login and does not consult
+  `res.users.action_id` on startup, so a home action would have no
+  effect. Instead the root redirect carries `?redirect=/odoo/index`
+  into the login, and the controller opens the action after the web
+  client has loaded (its later `doAction` wins over the default-app
+  load, which the action service keeps only the last of).
 - Works in dark and light mode, Arabic (RTL) and English (LTR).
