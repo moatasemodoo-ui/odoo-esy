@@ -1,6 +1,24 @@
 from odoo import models, fields, api, _
-import html2text
+import html as html_lib
+import re
 import urllib.parse as parse
+
+try:
+    import html2text
+except ImportError:  # html2text is missing from old odoo:19.0 images
+    html2text = None
+
+
+def _html_to_text(body_html):
+    """Convert template HTML to plain text (WhatsApp wizard).
+
+    Uses html2text when installed; otherwise strips tags with the
+    standard library so the module still loads on old images.
+    """
+    if html2text is not None:
+        return html2text.html2text(body_html or '')
+    text = re.sub(r'<[^>]+>', ' ', body_html or '')
+    return html_lib.unescape(re.sub(r'\s+', ' ', text)).strip()
 
 class MessageError(models.TransientModel):
     _name = 'display.error.message'
@@ -32,7 +50,7 @@ class SendMessage(models.TransientModel):
         template = self.template_id
         rendered_body = template._render_field('body_html', [res_id])
         body_html = rendered_body.get(res_id, '')
-        self.message = html2text.html2text(body_html)
+        self.message = _html_to_text(body_html)
 
     def send_custom_message(self):
         if self.message and self.mobile_number:
