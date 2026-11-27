@@ -243,6 +243,19 @@ html.o_esy_apps_page .o_main_navbar {
     color: var(--esy-teal);
 }
 
+/* HIDE the Launcher settings gear button (user request 2026-11-28:
+ * «اخفي زر الاعداد هذه»). CSS hide only — the button stays in the
+ * template (apps_page.xml) and openPreferences() in apps_page.js stays
+ * intact, so this is fully reversible (delete this rule to show the
+ * gear again). The function is NOT removed: the same My Preferences
+ * action is still reachable from the account/user menu (account menu
+ * → My Preferences), which calls the same res.users action_get. The
+ * five systray icons, the AI button and the dark-mode switch are
+ * untouched — only this one gear is hidden. */
+.o_esy_apps_topbar .o_esy_apps_settings_btn {
+    display: none !important;
+}
+
 /* The account avatar (the only <img> in the strip: web.user_menu
  * renders the user's avatar_128). Constrain it to a proper small
  * navbar size — without this it renders at its natural large size
