@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_esy_ai_assistant_settings" model="ir.ui.view">
+        <field name="name">esy.ai.assistant.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="AI Assistant Settings">
+                <header>
+                    <button name="action_esy_ai_assistant_test_connection" type="object"
+                            string="Test Connection" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group string="Google Gemini">
+                        <field name="esy_ai_assistant_api_key" password="True"/>
+                        <field name="esy_ai_assistant_model"/>
+                    </group>
+                    <group string="How to get a free API key">
+                        <div class="alert alert-info" role="alert">
+                            <p>1. Open Google AI Studio and sign in with a Google account.</p>
+                            <p>2. Create a free API key and paste it in the field above, then save.</p>
+                            <p>3. Press "Test Connection" to check that the key works.</p>
+                            <p>The free plan has a daily usage limit; if the team needs more, the key can be upgraded later without changing the assistant.</p>
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

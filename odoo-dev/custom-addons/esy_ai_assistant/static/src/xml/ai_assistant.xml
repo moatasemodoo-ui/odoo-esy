@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- ESY AI Assistant: floating popup chat widget. All user-visible
+         strings come from the component (ui.*), translated with _t()
+         in the JavaScript, so the template itself holds structure only. -->
+    <t t-name="esy_ai_assistant.EsyAiAssistant">
+        <div class="esy-ai-widget">
+            <button t-if="!state.open"
+                    class="esy-ai-fab"
+                    t-on-click="toggleOpen"
+                    t-att-title="ui.title"
+                    t-att-aria-label="ui.title">
+                <span class="esy-ai-fab-icon">AI</span>
+            </button>
+            <div t-if="state.open" class="esy-ai-popup" t-att-class="{ 'esy-ai-minimized': state.minimized }">
+                <div class="esy-ai-popup-header">
+                    <div class="esy-ai-popup-heading">
+                        <span class="esy-ai-popup-dot" />
+                        <div>
+                            <div class="esy-ai-popup-title" t-esc="ui.title" />
+                            <div class="esy-ai-popup-subtitle" t-esc="ui.subtitle" />
+                        </div>
+                    </div>
+                    <div class="esy-ai-popup-actions">
+                        <button class="esy-ai-popup-btn"
+                                t-on-click="toggleMinimize"
+                                t-att-title="state.minimized ? ui.maximize : ui.minimize"
+                                t-att-aria-label="state.minimized ? ui.maximize : ui.minimize">
+                            <t t-if="state.minimized">▢</t>
+                            <t t-else="">–</t>
+                        </button>
+                        <button class="esy-ai-popup-btn"
+                                t-on-click="close"
+                                t-att-title="ui.close"
+                                t-att-aria-label="ui.close">×</button>
+                    </div>
+                </div>
+                <div t-if="!state.minimized" class="esy-ai-popup-body">
+                    <div t-if="state.statusLoaded and !state.hasKey" class="esy-ai-popup-warning">
+                        <span t-esc="ui.keyWarning" />
+                        <button t-if="state.isAdmin and state.settingsActionId"
+                                class="esy-ai-popup-settings"
+                                t-on-click="openSettings"
+                                t-esc="ui.settings" />
+                    </div>
+                    <div class="esy-ai-popup-messages" t-ref="messages">
+                        <div class="esy-ai-msg esy-ai-msg-assistant" t-esc="ui.welcome" />
+                        <t t-foreach="state.messages" t-as="msg" t-key="msg_index">
+                            <div t-att-class="'esy-ai-msg esy-ai-msg-' + msg.role" t-esc="msg.text" />
+                        </t>
+                        <div t-if="state.busy" class="esy-ai-msg esy-ai-msg-assistant esy-ai-typing">
+                            <span />
+                            <span />
+                            <span />
+                        </div>
+                    </div>
+                    <form class="esy-ai-popup-form" t-on-submit.prevent="sendMessage">
+                        <input t-ref="input" type="text" autocomplete="off"
+                               t-att-placeholder="ui.placeholder"
+                               t-att-disabled="state.busy" />
+                        <button type="submit" t-att-disabled="state.busy" t-esc="ui.send" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
