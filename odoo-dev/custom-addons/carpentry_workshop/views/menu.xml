@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_carpentry_root" name="المنجرة" sequence="30"
-              action="carpentry_order_action"/>
+              action="carpentry_order_action" web_icon="carpentry_workshop,static/description/icon.png"/>
     <menuitem id="menu_carpentry_orders" name="الطلبات" parent="menu_carpentry_root"
               action="carpentry_order_action" sequence="10"/>
     <menuitem id="menu_carpentry_bookings" name="الحجوزات" parent="menu_carpentry_root"

@@ -26,7 +26,7 @@
             </search>
         </field>
     </record>
-    <menuitem id="menu_whatsapp_root" name="WhatsApp" action="action_whatsapp_conversations" sequence="35" groups="base.group_user"/>
+    <menuitem id="menu_whatsapp_root" name="WhatsApp" action="action_whatsapp_conversations" sequence="35" groups="base.group_user" web_icon="whatsapp_connector,static/description/icon.png"/>
     <menuitem id="menu_whatsapp_conversations" name="Inbox" parent="menu_whatsapp_root" action="action_whatsapp_conversations" sequence="5"/>
     <menuitem id="menu_whatsapp_new_conversation" name="New Conversation" parent="menu_whatsapp_root" action="action_whatsapp_new_conversation" sequence="10"/>
     <menuitem id="menu_whatsapp_messages" name="Chats" parent="menu_whatsapp_root" action="action_whatsapp_messages" sequence="20"/>

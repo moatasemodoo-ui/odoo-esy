@@ -1,6 +1,6 @@
 <odoo>
     <record id="action_international_dashboard" model="ir.actions.client"><field name="name">International Procurement Dashboard</field><field name="tag">international_procurement.dashboard</field></record>
-    <menuitem id="menu_international_procurement_root" name="International Procurement" sequence="36" action="action_international_dashboard" groups="international_procurement.group_international_procurement_user"/>
+    <menuitem id="menu_international_procurement_root" name="International Procurement" sequence="36" action="action_international_dashboard" groups="international_procurement.group_international_procurement_user" web_icon="international_procurement,static/description/icon.png"/>
     <menuitem id="menu_international_dashboard" name="Dashboard" parent="menu_international_procurement_root" action="action_international_dashboard" sequence="1" groups="international_procurement.group_international_procurement_user"/>
     <menuitem id="menu_international_operations" name="Procurement Operations" parent="menu_international_procurement_root" sequence="10" groups="international_procurement.group_international_procurement_user"/>
     <menuitem id="menu_international_deals" name="Deals and Tenders" parent="menu_international_operations" action="action_international_deal" sequence="1" groups="international_procurement.group_international_procurement_user"/>

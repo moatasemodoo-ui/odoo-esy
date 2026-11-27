@@ -1,7 +1,7 @@
 <odoo>
     <record id="action_travel_dashboard" model="ir.actions.client"><field name="name">Travel Dashboard</field><field name="tag">travel_tourism.dashboard</field></record>
     <record id="action_travel_expiring_passports" model="ir.actions.act_window"><field name="name">Passport Expiry Review</field><field name="res_model">travel.booking.traveler</field><field name="view_mode">list,form</field><field name="domain">[('passport_expiry_date','!=',False)]</field></record>
-    <menuitem id="menu_travel_root" name="Travel &amp; Tourism" sequence="35" action="action_travel_dashboard" groups="travel_tourism.group_travel_user"/>
+    <menuitem id="menu_travel_root" name="Travel &amp; Tourism" sequence="35" action="action_travel_dashboard" groups="travel_tourism.group_travel_user" web_icon="travel_tourism,static/description/icon.png"/>
     <menuitem id="menu_travel_dashboard" name="Dashboard" parent="menu_travel_root" action="action_travel_dashboard" sequence="1" groups="travel_tourism.group_travel_user"/>
     <menuitem id="menu_travel_operations" name="Operations" parent="menu_travel_root" sequence="10" groups="travel_tourism.group_travel_user"/>
     <menuitem id="menu_travel_bookings" name="Bookings" parent="menu_travel_operations" action="action_travel_bookings" sequence="1" groups="travel_tourism.group_travel_user"/>
