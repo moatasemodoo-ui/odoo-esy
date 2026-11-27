@@ -122,10 +122,15 @@
                             </group>
                             <field name="payment_ids">
                                 <list editable="bottom">
-                                    <field name="date"/>
-                                    <field name="amount" sum="المدفوع"/>
-                                    <field name="method"/>
-                                    <field name="note"/>
+                                    <field name="date" readonly="state == 'posted'"/>
+                                    <field name="amount" sum="المدفوع" readonly="state == 'posted'"/>
+                                    <field name="payment_method" readonly="state == 'posted'"/>
+                                    <field name="reference" readonly="state == 'posted'"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="journal_entry_id" readonly="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <button name="action_post" type="object" icon="fa-check"
+                                            string="ترحيل" invisible="state != 'draft'"/>
                                 </list>
                             </field>
                         </page>

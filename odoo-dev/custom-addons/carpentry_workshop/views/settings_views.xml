@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_carpentry" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.carpentry</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="المنجرة" name="carpentry_workshop">
+                    <block title="المستودع واليومية">
+                        <setting string="مستودع المنجرة">
+                            <field name="carpentry_warehouse_id"/>
+                        </setting>
+                        <div class="text-muted">المستودع الواحد الذي تُصرف منه كل خامات المنجرة
+                        وتُنقَل إليه المنتجات الجاهزة وتُسلَّم منه للعميل
+                        (مواقعه: الخامات، الإنتاج، المعرض).</div>
+                        <setting string="يومية المنجرة">
+                            <field name="carpentry_journal_id"/>
+                            <button name="action_ensure_carpentry_journal" type="object"
+                                    string="التأكد من إنشاء اليومية" class="btn-secondary"/>
+                        </setting>
+                        <div class="text-muted">اليومية المحاسبية (بنك) التي تُرحَّل فيها دفعات
+                        عملاء المنجرة. تظهر في لوحة البنوك والصناديق في المحاسبة.</div>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="carpentry_settings_action" model="ir.actions.act_window">
+        <field name="name">إعدادات المنجرة</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

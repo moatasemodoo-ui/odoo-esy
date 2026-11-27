@@ -31,7 +31,7 @@
 
     <record id="rule_carpentry_payment_company" model="ir.rule">
         <field name="name">دفعات المنجرة: الشركة فقط</field>
-        <field name="model_id" ref="model_carpentry_payment"/>
+        <field name="model_id" ref="model_carpentry_order_payment"/>
         <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
     </record>
 

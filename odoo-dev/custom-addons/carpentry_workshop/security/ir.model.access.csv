@@ -5,8 +5,8 @@ access_carpentry_order_line,carpentry.order.line,model_carpentry_order_line,base
 access_carpentry_order_line_manager,carpentry.order.line (manager),model_carpentry_order_line,carpentry_workshop.group_carpentry_manager,1,1,1,1
 access_carpentry_order_material,carpentry.order.material,model_carpentry_order_material,base.group_user,1,1,1,0
 access_carpentry_order_material_manager,carpentry.order.material (manager),model_carpentry_order_material,carpentry_workshop.group_carpentry_manager,1,1,1,1
-access_carpentry_payment,carpentry.payment,model_carpentry_payment,base.group_user,1,1,1,0
-access_carpentry_payment_manager,carpentry.payment (manager),model_carpentry_payment,carpentry_workshop.group_carpentry_manager,1,1,1,1
+access_carpentry_payment,carpentry.order.payment,model_carpentry_order_payment,base.group_user,1,1,1,0
+access_carpentry_payment_manager,carpentry.order.payment (manager),model_carpentry_order_payment,carpentry_workshop.group_carpentry_manager,1,1,1,1
 access_carpentry_task,carpentry.task,model_carpentry_task,base.group_user,1,1,1,0
 access_carpentry_task_manager,carpentry.task (manager),model_carpentry_task,carpentry_workshop.group_carpentry_manager,1,1,1,1
 access_carpentry_stage,carpentry.stage,model_carpentry_stage,base.group_user,1,0,0,0

@@ -36,7 +36,8 @@ class CarpentryOrder(models.Model):
     line_ids = fields.One2many('carpentry.order.line', 'order_id', 'البنود', copy=True)
     material_ids = fields.One2many('carpentry.order.material', 'order_id', 'الخامات', copy=True)
     task_ids = fields.One2many('carpentry.task', 'order_id', 'خطة الإنتاج')
-    payment_ids = fields.One2many('carpentry.payment', 'order_id', 'الدفعات')
+    payment_ids = fields.One2many(
+        'carpentry.order.payment', 'order_id', 'الدفعات')
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
     currency_id = fields.Many2one(
         'res.currency', default=lambda s: s.env.company.currency_id)
@@ -59,11 +60,18 @@ class CarpentryOrder(models.Model):
         'stock.picking', 'تسليم المخزون', readonly=True, copy=False,
         help='حركة التسليم في المخزون التي أُنشئت عندما أصبح الطلب جاهزاً للتسليم.')
 
-    @api.depends('line_ids.subtotal', 'payment_ids.amount')
+    @api.depends('line_ids.subtotal', 'payment_ids.amount',
+                 'payment_ids.state', 'sale_order_id.amount_total')
     def _compute_amounts(self):
+        """الإجمالي من أمر البيع إن وُجد (فهو مصدر الحقيقة بعد إرسال
+        الطلب إلى المبيعات)، وإلا من بنود الطلب. المدفوع من الدفعات
+        المرحّلة محاسبياً فقط (state = posted) — لا من سجل داخلي."""
         for order in self:
-            total = sum(order.line_ids.mapped('subtotal'))
-            paid = sum(order.payment_ids.mapped('amount'))
+            total = order.sale_order_id.amount_total \
+                if order.sale_order_id \
+                else sum(order.line_ids.mapped('subtotal'))
+            paid = sum(order.payment_ids.filtered(
+                lambda p: p.state == 'posted').mapped('amount'))
             order.amount_total = total
             order.amount_paid = paid
             order.balance = total - paid
@@ -126,22 +134,57 @@ class CarpentryOrder(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('carpentry.order') or 'جديد'
         return super().create(vals_list)
 
-    # ----- أدوات الربط: مخزن الشركة وموقع الإنتاج -----
+    # ----- أدوات الربط: مستودع المنجرة الواحد ومواقعه -----
+    # كل حركات المنجرة موحّدة على مستودع واحد «مستودع المنجرة» (MNJ)
+    # بثلاثة مواقع داخلية تحته: الخامات والإنتاج والمعرض. لا يُستخدم
+    # المستودع الرئيسي WH في أي حركة منجرة.
     def _get_warehouse(self):
+        """مستودع المنجرة: من الإعدادات أولاً، ثم سجل بيانات المنجرة،
+        ثم مستودع الشركة (احتياطي فقط)."""
         self.ensure_one()
-        return self.env['stock.warehouse'].search(
-            [('company_id', '=', self.company_id.id)], limit=1)
+        raw = self.env['ir.config_parameter'].sudo().get_param(
+            'carpentry_workshop.warehouse_id')
+        wh = self.env['stock.warehouse']
+        if raw:
+            wh = wh.browse(int(raw)).exists()
+        if not wh:
+            wh = self.env.ref(
+                'carpentry_workshop.carpentry_warehouse',
+                raise_if_not_found=False) or wh
+        if not wh:
+            wh = self.env['stock.warehouse'].search(
+                [('company_id', '=', self.company_id.id)], limit=1)
+        return wh
+
+    def _get_location(self, xml_id, name):
+        """موقع من مواقع المنجرة الثلاثة: بالمعرّف الثابت أولاً،
+        ثم بالبحث بالاسم تحت مخزون مستودع المنجرة."""
+        loc = self.env.ref(
+            'carpentry_workshop.%s' % xml_id, raise_if_not_found=False)
+        if not loc:
+            wh = self._get_warehouse()
+            if wh:
+                loc = self.env['stock.location'].search([
+                    ('name', '=', name),
+                    ('location_id', '=', wh.lot_stock_id.id),
+                ], limit=1)
+        return loc
+
+    def _get_raw_location(self):
+        """موقع «الخامات»: المواد الخام (ألواح، دهان، ...)."""
+        self.ensure_one()
+        return self._get_location('loc_carpentry_raw', 'الخامات')
 
     def _get_production_location(self):
+        """موقع «الإنتاج»: ورشة التصنيع داخل مستودع المنجرة."""
         self.ensure_one()
-        loc = self.env['stock.location'].search([
-            ('usage', '=', 'production'),
-            ('company_id', '=', self.company_id.id),
-        ], limit=1)
-        if not loc:
-            loc = self.env['stock.location'].search(
-                [('usage', '=', 'production')], limit=1)
-        return loc
+        return self._get_location(
+            'loc_carpentry_production', 'الإنتاج')
+
+    def _get_showroom_location(self):
+        """موقع «المعرض»: المنتجات الجاهزة للعرض والبيع."""
+        self.ensure_one()
+        return self._get_location('loc_carpentry_showroom', 'المعرض')
 
     @api.model
     def _validate_picking(self, picking):
@@ -177,9 +220,11 @@ class CarpentryOrder(models.Model):
                 }))
             if not lines:
                 continue
+            wh = order._get_warehouse()
             so = SaleOrder.create({
                 'partner_id': order.partner_id.id,
                 'company_id': order.company_id.id,
+                'warehouse_id': wh.id if wh else False,
                 'user_id': order.env.user.id,
                 'origin': order.name,
                 'partner_invoice_id': addr['invoice'],
@@ -221,16 +266,30 @@ class CarpentryOrder(models.Model):
             'view_mode': 'form',
         }
 
-    # ----- الربط مع المخزون: تسليم المنتجات الجاهزة -----
+    # ----- الربط مع المخزون: تسليم المنتجات الجاهزة من المعرض -----
+    def _confirm_picking(self, picking):
+        """تأكيد حركة مخزنية وحجز كمياتها فقط (دون تنفيذ): تُستخدم
+        عند إنشاء حركة التسليم في مرحلة الجاهزية، فيبقى المنتج
+        في المعرض محجوزاً حتى التسليم الفعلي."""
+        picking.action_confirm()
+        picking.action_assign()
+
     def _create_delivery_picking(self):
-        """حركة تسليم (صادر) للمنتجات الجاهزة، مرة واحدة فقط.
+        """إنشاء حركة تسليم (صادر) للمنتجات الجاهزة من موقع «المعرض»
+        إلى العميل، مرة واحدة فقط — دون تنفيذها: تُنفَّذ عند التسليم
+        الفعلي (action_deliver) فيُفرَّغ المعرض حينها.
         إن كان لأمر البيع تسليم صادر مفتوح (أُنشئ عند تأكيد أمر البيع)
-        ننفذه هو بدل إنشاء واحد جديد، حتى لا يُخصم المخزون مرتين.
-        وإن كان التسليم منفذاً أصلاً نربط به فقط."""
+        يُعاد توجيه مصدره إلى المعرض ويُحجَز هو بدل إنشاء واحد جديد،
+        حتى لا يُخصم المخزون مرتين. وإن كان التسليم منفذاً أصلاً
+        نربط به فقط."""
         Picking = self.env['stock.picking'].sudo()
         customers_loc = self.env.ref('stock.stock_location_customers')
         for order in self:
             if order.delivery_picking_id:
+                continue
+            wh = order._get_warehouse()
+            show_loc = order._get_showroom_location()
+            if not wh or not show_loc:
                 continue
             if order.sale_order_id:
                 done_pick = order.sale_order_id.picking_ids.filtered(
@@ -243,12 +302,14 @@ class CarpentryOrder(models.Model):
                     lambda p: p.picking_type_id.code == 'outgoing'
                     and p.state not in ('done', 'cancel'))
                 if open_pick:
-                    self._validate_picking(open_pick[:1])
-                    order.delivery_picking_id = open_pick[:1].id
+                    pick = open_pick[:1]
+                    # التسليم من المعرض لا من مخزون المستودع الرئيسي
+                    pick.write({'location_id': show_loc.id})
+                    for mv in pick.move_ids:
+                        mv.write({'location_id': show_loc.id})
+                    self._confirm_picking(pick)
+                    order.delivery_picking_id = pick.id
                     continue
-            wh = order._get_warehouse()
-            if not wh:
-                continue
             so_lines = order.sale_order_id.order_line if order.sale_order_id else self.env['sale.order.line']
             moves = []
             for line in order.line_ids:
@@ -261,7 +322,7 @@ class CarpentryOrder(models.Model):
                     'product_id': product.id,
                     'product_uom_qty': line.qty,
                     'product_uom': product.uom_id.id,
-                    'location_id': wh.lot_stock_id.id,
+                    'location_id': show_loc.id,
                     'location_dest_id': customers_loc.id,
                     'picking_type_id': wh.out_type_id.id,
                     'company_id': order.company_id.id,
@@ -273,7 +334,7 @@ class CarpentryOrder(models.Model):
                 continue
             picking = Picking.create({
                 'picking_type_id': wh.out_type_id.id,
-                'location_id': wh.lot_stock_id.id,
+                'location_id': show_loc.id,
                 'location_dest_id': customers_loc.id,
                 'partner_id': order.partner_id.id,
                 'origin': order.sale_order_id.name
@@ -281,26 +342,69 @@ class CarpentryOrder(models.Model):
                 'company_id': order.company_id.id,
                 'move_ids': moves,
             })
-            self._validate_picking(picking)
+            # تأكيد وحجز فقط؛ التنفيذ عند التسليم الفعلي
+            self._confirm_picking(picking)
             order.delivery_picking_id = picking.id
         return self.delivery_picking_id
 
-    # ----- الربط مع المخزون: استهلاك الخامات وإرجاعها -----
-    def _create_material_stock_moves(self, direction):
-        """حركات مخزنية حقيقية للخامات المرتبطة بمنتج مخزون:
-        'out' = استهلاك (المخزون -> الإنتاج) عند بدء الإنتاج،
-        'in'  = إرجاع (الإنتاج -> المخزون) عند إلغاء الطلب.
-        الخامة بلا منتج مرتبط تكتفي بالحركة الداخلية للمنجرة."""
+    def _move_finished_to_showroom(self):
+        """نقل المنتجات الجاهزة من «الإنتاج» إلى «المعرض» عند جاهزية
+        الطلب (حركة داخلية في مستودع المنجرة)، حتى تكون في المعرض
+        قبل التسليم. المنتج الجاهز يُصنَّع في الورشة فلا رصيد سابق
+        له في الإنتاج؛ الحركة تُنفَّذ قسراً بنفس نمط باقي حركات
+        المنجرة (تحديد الكمية ثم تنفيذ)."""
         Picking = self.env['stock.picking'].sudo()
         for order in self:
             wh = order._get_warehouse()
             prod_loc = order._get_production_location()
-            if not wh or not prod_loc:
+            show_loc = order._get_showroom_location()
+            if not wh or not prod_loc or not show_loc:
+                continue
+            moves = []
+            for line in order.line_ids:
+                product = line.product_id
+                if not product or not product.is_storable or not line.qty:
+                    continue
+                moves.append((0, 0, {
+                    'product_id': product.id,
+                    'product_uom_qty': line.qty,
+                    'product_uom': product.uom_id.id,
+                    'location_id': prod_loc.id,
+                    'location_dest_id': show_loc.id,
+                    'picking_type_id': wh.int_type_id.id,
+                    'company_id': order.company_id.id,
+                    'origin': order.name,
+                }))
+            if not moves:
+                continue
+            picking = Picking.create({
+                'picking_type_id': wh.int_type_id.id,
+                'location_id': prod_loc.id,
+                'location_dest_id': show_loc.id,
+                'origin': order.name,
+                'company_id': order.company_id.id,
+                'move_ids': moves,
+            })
+            self._validate_picking(picking)
+
+    # ----- الربط مع المخزون: استهلاك الخامات وإرجاعها -----
+    def _create_material_stock_moves(self, direction):
+        """حركات مخزنية حقيقية للخامات المرتبطة بمنتج مخزون، كلها
+        داخل مستودع المنجرة:
+        'out' = استهلاك (الخامات -> الإنتاج) عند بدء الإنتاج،
+        'in'  = إرجاع (الإنتاج -> الخامات) عند إلغاء الطلب.
+        الخامة بلا منتج مرتبط تكتفي بالحركة الداخلية للمنجرة."""
+        Picking = self.env['stock.picking'].sudo()
+        for order in self:
+            wh = order._get_warehouse()
+            raw_loc = order._get_raw_location()
+            prod_loc = order._get_production_location()
+            if not wh or not raw_loc or not prod_loc:
                 continue
             if direction == 'out':
-                src, dst = wh.lot_stock_id, prod_loc
+                src, dst = raw_loc, prod_loc
             else:
-                src, dst = prod_loc, wh.lot_stock_id
+                src, dst = prod_loc, raw_loc
             moves = []
             for line in order.material_ids:
                 product = line.material_id.product_id
@@ -368,7 +472,8 @@ class CarpentryOrder(models.Model):
         for order in self:
             if order.state != 'in_production':
                 raise UserError('لا يمكن اعتبار الطلب جاهزاً إلا وهو قيد الإنتاج.')
-        # حركة تسليم مخزنية للمنتجات الجاهزة قبل تغيير الحالة
+        # المنتج الجاهز إلى المعرض أولاً، ثم حركة التسليم منه للعميل
+        self._move_finished_to_showroom()
         self._create_delivery_picking()
         self.write({'state': 'ready'})
 
@@ -376,6 +481,11 @@ class CarpentryOrder(models.Model):
         for order in self:
             if order.state != 'ready':
                 raise UserError('لا يمكن تسليم الطلب إلا بعد أن يصبح جاهزاً للتسليم.')
+        # تنفيذ حركة التسليم من المعرض إلى العميل (فيُفرَّغ المعرض)
+        for order in self:
+            pick = order.delivery_picking_id
+            if pick and pick.state not in ('done', 'cancel'):
+                self._validate_picking(pick)
         self.write({'state': 'delivered'})
 
     def action_cancel(self):
@@ -383,6 +493,11 @@ class CarpentryOrder(models.Model):
             if order.state in ('delivered', 'cancel'):
                 raise UserError('لا يمكن إلغاء طلب تم تسليمه أو ملغي أصلاً.')
         self._return_materials()
+        # إلغاء حركة التسليم المحجوزة (إن وُجدت ولم تُنفَّذ) لتحرير الحجز
+        for order in self:
+            pick = order.delivery_picking_id
+            if pick and pick.state not in ('done', 'cancel'):
+                pick.action_cancel()
         # إلغاء عرض السعر المرتبط إن كان ما زال مسودة ولم يُؤكد بيعاً
         for order in self:
             so = order.sale_order_id
@@ -526,31 +641,3 @@ class CarpentryOrderLine(models.Model):
         })
         self.product_id = product.id
         return product
-
-
-class CarpentryPayment(models.Model):
-    _name = 'carpentry.payment'
-    _description = 'دفعة'
-    _order = 'date desc, id desc'
-
-    order_id = fields.Many2one('carpentry.order', required=True, ondelete='cascade')
-    date = fields.Date('التاريخ', default=fields.Date.context_today, required=True)
-    amount = fields.Float('المبلغ', required=True)
-    method = fields.Selection([
-        ('cash', 'نقداً'),
-        ('transfer', 'حوالة'),
-        ('other', 'أخرى'),
-    ], 'الطريقة', default='cash')
-    note = fields.Char('ملاحظة')
-
-    @api.constrains('amount', 'order_id')
-    def _check_amount(self):
-        for payment in self:
-            if payment.amount <= 0:
-                raise ValidationError('مبلغ الدفعة يجب أن يكون أكبر من صفر.')
-            order = payment.order_id
-            paid = sum(order.payment_ids.mapped('amount'))
-            if paid > order.amount_total + 0.005:
-                raise ValidationError(
-                    'مجموع الدفعات (%s) يتجاوز إجمالي الطلب (%s).'
-                    % (paid, order.amount_total))

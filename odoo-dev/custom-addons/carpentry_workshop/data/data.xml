@@ -46,4 +46,33 @@
         <field name="interval_type">days</field>
         <field name="active" eval="True"/>
     </record>
+
+    <!-- مستودع المنجرة الواحد (MNJ): كل حركات المنجرة موحّدة عليه،
+         ولا يُستخدم المستودع الرئيسي WH في أي حركة منجرة.
+         إنشاء المستودع ينشئ تلقائياً مواقعه وأنواع حركاته. -->
+    <record id="carpentry_warehouse" model="stock.warehouse">
+        <field name="name">مستودع المنجرة</field>
+        <field name="code">MNJ</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- المواقع الثلاثة تحت مخزون مستودع المنجرة -->
+    <record id="loc_carpentry_raw" model="stock.location">
+        <field name="name">الخامات</field>
+        <field name="usage">internal</field>
+        <field name="location_id" model="stock.warehouse" eval="obj(ref('carpentry_warehouse')).lot_stock_id.id"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="loc_carpentry_production" model="stock.location">
+        <field name="name">الإنتاج</field>
+        <field name="usage">internal</field>
+        <field name="location_id" model="stock.warehouse" eval="obj(ref('carpentry_warehouse')).lot_stock_id.id"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="loc_carpentry_showroom" model="stock.location">
+        <field name="name">المعرض</field>
+        <field name="usage">internal</field>
+        <field name="location_id" model="stock.warehouse" eval="obj(ref('carpentry_warehouse')).lot_stock_id.id"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
 </odoo>

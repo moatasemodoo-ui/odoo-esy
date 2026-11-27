@@ -10,6 +10,8 @@
               action="carpentry_delivery_action" sequence="30"/>
     <menuitem id="menu_carpentry_plan" name="خطة الإنتاج" parent="menu_carpentry_root"
               action="carpentry_task_action" sequence="40"/>
+    <menuitem id="menu_carpentry_payments" name="الدفعات" parent="menu_carpentry_root"
+              action="carpentry_payment_action" sequence="45"/>
     <menuitem id="menu_carpentry_stock" name="المخزون" parent="menu_carpentry_root"
               action="carpentry_material_action" sequence="50"/>
     <menuitem id="menu_carpentry_workers" name="العمال" parent="menu_carpentry_root" sequence="60"/>
@@ -24,4 +26,6 @@
               action="carpentry_off_day_action" sequence="20"/>
     <menuitem id="menu_carpentry_holidays" name="العطل والإجازات" parent="menu_carpentry_config"
               action="carpentry_holiday_action" sequence="30"/>
+    <menuitem id="menu_carpentry_settings" name="إعدادات المنجرة" parent="menu_carpentry_config"
+              action="carpentry_settings_action" sequence="40"/>
 </odoo>
