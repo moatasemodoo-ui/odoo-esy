@@ -1,6 +1,6 @@
 {
     "name": "Mohammed HR - Employee & Payroll Management",
-    "version": "19.0.3.0.0",
+    "version": "19.0.3.0.1",
     "category": "Human Resources/Payroll",
     "summary": "Employee management, payroll, advances, rewards, penalties, attendance, time off, evaluations, dashboard and reports",
     "author": "Mohammed HR",

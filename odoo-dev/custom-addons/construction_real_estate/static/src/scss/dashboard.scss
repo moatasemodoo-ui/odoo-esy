@@ -1,64 +1,35 @@
-/* odoo-esy css v20261127-2 - cache-bust: forces a new bundle URL/checksum so browsers fetch the clean bundle after the unreadable-file fix (2026-11-27) */
-.o_construction_dashboard { min-height:100%; padding:28px; background:#f3f5f7; color:#182b3a;
+/* odoo-esy css v20261128-1 - Phase 5 (theme audit §5 row 8, §7.2):
+   dashboard migrated to the --esy-* tokens (light + dark via
+   html[data-theme-mode="dark"] in esy_theme), so it renders a real
+   dark design instead of white cards on a dark page. The two dead
+   Minimalism blocks (.o_min_theme colour forcing + its dark variant)
+   are DELETED: the tokens flip with the mode, so no forcing is needed.
+   RTL: accent bar is border-inline-start, icon is inset-inline-start;
+   text-align: start is wrapped in rtl:ignore per the skill (rtlcss
+   must not mirror it). No layout, DOM or behaviour change. */
+.o_construction_dashboard { min-height:100%; padding:28px; background:var(--esy-bg); color:var(--esy-text);
     .o_construction_dashboard_header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
-    h1 { margin:4px 0; font-size:26px; font-weight:700; } p { color:#667785; margin:0; }
-    .o_construction_eyebrow { color:#008f88; font-size:13px; font-weight:600; }
+    h1 { margin:4px 0; font-size:26px; font-weight:700; } p { color:var(--esy-text-secondary); margin:0; }
+    .o_construction_eyebrow { color:var(--esy-teal); font-size:13px; font-weight:600; }
     .o_construction_kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-    .o_construction_kpi { position:relative; min-height:112px; padding:18px 20px; border:1px solid #d8e0e5; border-right:4px solid; border-radius:10px; background:#fff; text-align:start; color:#263b4a; }
+    .o_construction_kpi { position:relative; min-height:112px; padding:18px 20px; border:1px solid var(--esy-border); border-inline-start:4px solid; border-radius:10px; background:var(--esy-card-bg); /*!rtl:begin:ignore*/ text-align:start; /*!rtl:end:ignore*/ color:var(--esy-text); box-shadow:var(--esy-shadow); }
     .o_construction_kpi span { display:block; font-size:14px; } .o_construction_kpi strong { display:block; margin-top:12px; font-size:28px; }
-    .o_construction_kpi > i { position:absolute; top:19px; left:20px; font-size:18px; opacity:.8; }
-    .teal { border-right-color:#25b79d; } .blue { border-right-color:#4d9eef; } .purple { border-right-color:#a27be4; } .orange { border-right-color:#e5a048; }
+    .o_construction_kpi > i { position:absolute; top:19px; inset-inline-start:20px; font-size:18px; opacity:.8; }
+    /* KPI accent hues mapped to the closest --esy-* token (same meaning):
+       teal -> --esy-teal, blue -> --esy-info, purple -> --esy-mauve,
+       orange -> --esy-warning. */
+    .teal { border-inline-start-color:var(--esy-teal); } .blue { border-inline-start-color:var(--esy-info); } .purple { border-inline-start-color:var(--esy-mauve); } .orange { border-inline-start-color:var(--esy-warning); }
     .o_construction_panels { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
-    .o_construction_panel,.o_construction_progress_panel { padding:20px; border:1px solid #d8e0e5; border-radius:10px; background:#fff; }
-    .o_construction_panel_heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; color:#068f87; }
-    h2 { margin:0; font-size:18px; font-weight:700; color:#213847; }
-    .o_construction_queue { display:flex; justify-content:space-between; width:100%; margin-top:8px; padding:12px 14px; border:0; border-radius:7px; background:#f4f6f8; text-align:start; color:#182b3a; }
-    .o_construction_queue span { color:#182b3a; }
-    .o_construction_queue b { color:#007f78; } .o_construction_shortcuts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-    .o_construction_shortcuts button { padding:12px; border:1px solid #e0e6ea; border-radius:7px; background:#fff; text-align:start; color:#182b3a; }
-    .o_construction_shortcuts i { width:22px; color:#168b85; }
+    .o_construction_panel,.o_construction_progress_panel { padding:20px; border:1px solid var(--esy-border); border-radius:10px; background:var(--esy-card-bg); box-shadow:var(--esy-shadow); }
+    .o_construction_panel_heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; color:var(--esy-teal); }
+    h2 { margin:0; font-size:18px; font-weight:700; color:var(--esy-text); }
+    .o_construction_queue { display:flex; justify-content:space-between; width:100%; margin-top:8px; padding:12px 14px; border:0; border-radius:7px; background:var(--esy-hover-bg); /*!rtl:begin:ignore*/ text-align:start; /*!rtl:end:ignore*/ color:var(--esy-text); }
+    .o_construction_queue span { color:var(--esy-text); }
+    .o_construction_queue b { color:var(--esy-teal); } .o_construction_shortcuts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .o_construction_shortcuts button { padding:12px; border:1px solid var(--esy-border); border-radius:7px; background:var(--esy-card-bg); /*!rtl:begin:ignore*/ text-align:start; /*!rtl:end:ignore*/ color:var(--esy-text); }
+    .o_construction_shortcuts i { width:22px; color:var(--esy-teal); }
     .o_construction_progress_panel { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
-    .o_construction_loading { padding:50px; text-align:center; color:#647582; }
+    .o_construction_loading { padding:50px; text-align:center; color:var(--esy-text-secondary); }
     @media (max-width:1000px) { .o_construction_kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .o_construction_panels { grid-template-columns:1fr; } }
     @media (max-width:600px) { padding:16px; .o_construction_dashboard_header,.o_construction_progress_panel { align-items:flex-start; gap:14px; flex-direction:column; } .o_construction_kpis { grid-template-columns:1fr; } }
-}
-
-/* Readable text in every theme mode (light/dark): the Minimalism theme sets
-   --min-ink (white in dark mode) with higher specificity than this
-   dashboard's own color rules, so inherited text turned white-on-white.
-   These selectors outrank the theme and force the dark text this light
-   dashboard was designed with. */
-.o_web_client.o_min_theme .o_construction_dashboard,
-.o_web_client.o_min_theme .o_construction_dashboard h1,
-.o_web_client.o_min_theme .o_construction_dashboard h2,
-.o_web_client.o_min_theme .o_construction_dashboard .o_construction_queue,
-.o_web_client.o_min_theme .o_construction_dashboard .o_construction_queue span,
-.o_web_client.o_min_theme .o_construction_dashboard .o_construction_shortcuts button {
-    color: #182b3a;
-}
-.o_web_client.o_min_theme .o_construction_dashboard h2 {
-    color: #213847;
-}
-.o_web_client.o_min_theme .o_construction_dashboard .o_construction_panel_heading {
-    color: #068f87;
-}
-
-/* Dark mode (Minimalism): the queue bars and shortcut buttons become dark
-   surfaces with light text, so they match the dark dashboard instead of
-   staying light stripes. The base rules above keep them readable (dark text
-   on a light bar) when the theme is not installed / in Odoo native dark,
-   where the bar background stays light. This block outranks the override
-   above (extra [data-min-mode="dark"] attribute) so it wins in dark mode. */
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_construction_dashboard .o_construction_queue,
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_construction_dashboard .o_construction_queue span {
-    background: #1e2637;
-    color: #f1f5f9;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_construction_dashboard .o_construction_queue b {
-    color: #2dd4bf;
-}
-.o_web_client.o_min_theme[data-min-mode="dark"] .o_construction_dashboard .o_construction_shortcuts button {
-    background: #1e2637;
-    border-color: #2e3a52;
-    color: #f1f5f9;
 }

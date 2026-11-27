@@ -1,6 +1,6 @@
 {
     'name': 'Construction & Real Estate Management',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Construction/Real Estate',
     'summary': 'Manage construction projects, properties, units, leases, sales and maintenance',
     'license': 'LGPL-3',

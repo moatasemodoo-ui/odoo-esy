@@ -1,6 +1,6 @@
 {
     "name": "Flous Flow WhatsApp",
-    "version": "19.0.1.6.0",
+    "version": "19.0.1.6.2",
     "category": "Sales/CRM",
     "summary": "Presence-aware shared WhatsApp inbox with CRM, Sales and Accounting bridges",
     "description": """

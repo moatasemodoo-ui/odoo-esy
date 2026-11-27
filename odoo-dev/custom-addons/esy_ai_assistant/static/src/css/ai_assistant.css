@@ -1,21 +1,35 @@
 /* ESY AI Assistant — floating popup chat widget.
  *
- * Brand tokens: emerald #0e7c66, deep #0a5f4f, navy #0f2a43,
- * gold #e9a426, soft #d9efe8, ink #16242e, bg #f6f8f7,
- * border #dee7e2. All rules are scoped under .esy-ai-widget so
- * nothing leaks into the rest of the backend. The widget is a
- * fixed overlay in the bottom-right corner; when closed only the
- * small floating button is visible and the page stays fully
- * usable. The popup has no backdrop, so the underlying page
- * remains interactive while the chat is open.
+ * Phase 5 (2026-11-28, theme audit §5 row 10, §7.2): all hard-coded
+ * brand colours replaced by --esy-* tokens (light + dark via
+ * html[data-theme-mode="dark"] in esy_theme), so the panel is themed
+ * in both modes instead of a white panel on a dark page. Mappings:
+ * emerald #0e7c66 -> --esy-brand-emerald, deep #0a5f4f ->
+ * --esy-brand-deep, navy #0f2a43 -> --esy-brand-navy, gold #e9a426 ->
+ * --esy-brand-gold, soft #d9efe8 -> --esy-brand-soft, ink #16242e ->
+ * --esy-brand-ink, bg #f6f8f7 -> --esy-brand-bg, border #dee7e2 ->
+ * --esy-brand-border; white text on brand surfaces ->
+ * --esy-on-brand; warning strip #fff7e0/#7a5b00 ->
+ * --esy-warning-soft/--esy-warning; error bubble #fdecea/#8f1d13 ->
+ * --esy-danger-soft/--esy-danger. Shadows stay rgba (no hex).
+ * All rules are scoped under .esy-ai-widget so nothing leaks into
+ * the rest of the backend. The widget is a fixed overlay; when
+ * closed only the small floating button is visible and the page
+ * stays fully usable. The popup has no backdrop, so the underlying
+ * page remains interactive while the chat is open.
+ * RTL: the widget is anchored with inset-inline-end (bottom-left in
+ * Arabic, bottom-right in English) — DECIDED: the button mirrors
+ * with the reading direction like the rest of the chrome. Message
+ * alignment (user flex-start / assistant flex-end) already mirrors
+ * automatically in a column flex container.
  */
 .esy-ai-widget {
     position: fixed;
-    right: 20px;
+    inset-inline-end: 20px;
     bottom: 20px;
     z-index: 1100;
     font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    color: #16242e;
+    color: var(--esy-brand-ink);
 }
 
 /* Floating action button */
@@ -23,9 +37,9 @@
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    border: 3px solid #e9a426;
-    background: #0e7c66;
-    color: #ffffff;
+    border: 3px solid var(--esy-brand-gold);
+    background: var(--esy-brand-emerald);
+    color: var(--esy-on-brand);
     cursor: pointer;
     box-shadow: 0 6px 20px rgba(15, 42, 67, 0.35);
     display: flex;
@@ -35,7 +49,7 @@
     overflow: hidden;
 }
 .esy-ai-fab:hover {
-    background: #0a5f4f;
+    background: var(--esy-brand-deep);
 }
 /* Robot icon only — no text on the button, so nothing can wrap
    or overflow. The SVG is a fixed 30px square, centered by the
@@ -54,8 +68,8 @@
     max-width: calc(100vw - 40px);
     height: 540px;
     max-height: calc(100vh - 110px);
-    background: #ffffff;
-    border: 1px solid #dee7e2;
+    background: var(--esy-card-bg);
+    border: 1px solid var(--esy-brand-border);
     border-radius: 14px;
     box-shadow: 0 12px 40px rgba(15, 42, 67, 0.35);
     display: flex;
@@ -67,8 +81,8 @@
 }
 
 .esy-ai-popup-header {
-    background: #0e7c66;
-    color: #ffffff;
+    background: var(--esy-brand-emerald);
+    color: var(--esy-on-brand);
     padding: 12px 14px;
     display: flex;
     align-items: center;
@@ -86,7 +100,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #e9a426;
+    background: var(--esy-brand-gold);
     flex-shrink: 0;
 }
 .esy-ai-popup-title {
@@ -110,7 +124,7 @@
     border: none;
     border-radius: 6px;
     background: transparent;
-    color: #ffffff;
+    color: var(--esy-on-brand);
     font-size: 17px;
     line-height: 1;
     cursor: pointer;
@@ -128,21 +142,21 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    background: #f6f8f7;
+    background: var(--esy-brand-bg);
 }
 
 .esy-ai-popup-warning {
-    background: #fff7e0;
-    border-bottom: 1px solid #e9a426;
-    color: #7a5b00;
+    background: var(--esy-warning-soft);
+    border-bottom: 1px solid var(--esy-brand-gold);
+    color: var(--esy-warning);
     padding: 10px 14px;
     font-size: 13px;
     line-height: 1.5;
 }
 .esy-ai-popup-settings {
     margin-top: 6px;
-    background: #0e7c66;
-    color: #ffffff;
+    background: var(--esy-brand-emerald);
+    color: var(--esy-on-brand);
     border: none;
     border-radius: 6px;
     padding: 5px 12px;
@@ -170,19 +184,19 @@
 }
 .esy-ai-msg-user {
     align-self: flex-start;
-    background: #0e7c66;
-    color: #ffffff;
+    background: var(--esy-brand-emerald);
+    color: var(--esy-on-brand);
 }
 .esy-ai-msg-assistant {
     align-self: flex-end;
-    background: #ffffff;
-    border: 1px solid #dee7e2;
+    background: var(--esy-card-bg);
+    border: 1px solid var(--esy-brand-border);
 }
 .esy-ai-msg-error {
     align-self: flex-end;
-    background: #fdecea;
-    border: 1px solid #f5c6c0;
-    color: #8f1d13;
+    background: var(--esy-danger-soft);
+    border: 1px solid var(--esy-danger);
+    color: var(--esy-danger);
 }
 .esy-ai-typing {
     display: flex;
@@ -193,7 +207,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #0e7c66;
+    background: var(--esy-brand-emerald);
     animation: esy-ai-blink 1.2s infinite;
 }
 .esy-ai-typing span:nth-child(2) {
@@ -211,8 +225,8 @@
     display: flex;
     gap: 8px;
     padding: 12px 14px;
-    border-top: 1px solid #dee7e2;
-    background: #ffffff;
+    border-top: 1px solid var(--esy-brand-border);
+    background: var(--esy-card-bg);
     flex-shrink: 0;
 }
 .esy-ai-popup-form input {
@@ -220,17 +234,18 @@
     min-width: 0;
     padding: 9px 12px;
     font-size: 14px;
-    border: 1px solid #dee7e2;
+    border: 1px solid var(--esy-brand-border);
     border-radius: 8px;
     outline: none;
-    color: #16242e;
+    background: var(--esy-input-bg);
+    color: var(--esy-brand-ink);
 }
 .esy-ai-popup-form input:focus {
-    border-color: #0e7c66;
+    border-color: var(--esy-brand-emerald);
 }
 .esy-ai-popup-form button {
-    background: #0e7c66;
-    color: #ffffff;
+    background: var(--esy-brand-emerald);
+    color: var(--esy-on-brand);
     border: none;
     border-radius: 8px;
     padding: 0 16px;
@@ -240,7 +255,7 @@
     flex-shrink: 0;
 }
 .esy-ai-popup-form button:hover {
-    background: #0a5f4f;
+    background: var(--esy-brand-deep);
 }
 .esy-ai-popup-form button:disabled,
 .esy-ai-popup-form input:disabled {

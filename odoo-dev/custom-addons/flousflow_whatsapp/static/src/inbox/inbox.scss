@@ -1,59 +1,84 @@
+/* Phase 5 (2026-11-28, theme audit §5 row 9, §7.2): the inbox used
+   Odoo SCSS variables ($o-main-text-color, $o-view-background-color,
+   $o-action, $o-gray-100/300, $o-danger) which follow Bootstrap
+   variables — but no dark variable bundle is served, so it rendered
+   light in dark mode. All colours now come from the --esy-* tokens
+   (light + dark via html[data-theme-mode="dark"] in esy_theme), so
+   the inbox is themed in both modes. The one hard-coded colour
+   (#53bdeb read-receipt blue) is now var(--esy-info). Bootstrap
+   radius/shadow SCSS variables ($border-radius, $box-shadow-sm) are
+   kept — they carry no colour. No layout, DOM or behaviour change.
+   RTL: .o_ff_wa_second_check margin-left -> margin-inline-start;
+   the active-conversation inset shadow mirrors via an
+   html[dir="rtl"] override (inset 3px 0 -> inset -3px 0). */
 .o_ff_wa_inbox {
     min-height: 0;
-    color: $o-main-text-color;
-    background: $o-view-background-color;
+    color: var(--esy-text);
+    background: var(--esy-card-bg);
 
     .o_ff_wa_sidebar {
         width: 360px;
         min-width: 300px;
-        background: $o-view-background-color;
+        background: var(--esy-card-bg);
     }
     .o_ff_wa_thread,
     .o_ff_wa_thread > header,
     .o_ff_wa_composer {
-        color: $o-main-text-color;
-        background: $o-view-background-color !important;
+        color: var(--esy-text);
+        background: var(--esy-card-bg) !important; /* (!) beats Odoo's own view/thread background on these elements, as before */
     }
     .o_ff_wa_conversation {
-        background: $o-view-background-color;
-        color: $o-main-text-color;
+        background: var(--esy-card-bg);
+        color: var(--esy-text);
         transition: background-color .15s ease;
     }
-    .o_ff_wa_conversation:hover { background: $o-gray-100; }
+    .o_ff_wa_conversation:hover { background: var(--esy-hover-bg); }
     .o_ff_wa_conversation.active {
-        background: rgba($o-action, .12);
-        box-shadow: inset 3px 0 $o-action;
+        background: var(--esy-selected-bg);
+        box-shadow: inset 3px 0 var(--esy-teal);
     }
-    .o_ff_wa_claim_banner { background: $o-gray-100; }
-    .o_ff_wa_messages { background: $o-webclient-background-color; }
+    .o_ff_wa_claim_banner { background: var(--esy-hover-bg); }
+    .o_ff_wa_messages { background: var(--esy-bg); }
     .o_ff_wa_bubble {
         width: fit-content;
         max-width: 70%;
-        color: $o-main-text-color;
-        background: $o-view-background-color;
-        border: 1px solid $o-gray-300;
+        color: var(--esy-text);
+        background: var(--esy-card-bg);
+        border: 1px solid var(--esy-border);
         border-radius: $border-radius-lg;
         box-shadow: $box-shadow-sm;
     }
     .o_ff_wa_bubble.outbound {
-        background: rgba($o-action, .12);
-        border-color: rgba($o-action, .2);
+        background: var(--esy-selected-bg);
+        border-color: var(--esy-teal);
     }
     .o_ff_wa_composer textarea { resize: none; }
     .o_ff_wa_audio { width: 65vw; max-width: 320px; height: 40px; }
     .o_ff_wa_audio_preview { max-width: 420px; height: 40px; }
     .o_ff_wa_image { display: block; max-width: 320px; max-height: 320px; border-radius: $border-radius; object-fit: contain; }
-    .o_ff_wa_document { min-width: 240px; border: 1px solid rgba($o-main-text-color, .15); border-radius: $border-radius; }
-    .o_ff_wa_receipt.read { color: #53bdeb; opacity: 1; }
-    .o_ff_wa_second_check { margin-left: -4px; }
+    .o_ff_wa_document { min-width: 240px; border: 1px solid var(--esy-border); border-radius: $border-radius; }
+    .o_ff_wa_receipt.read { color: var(--esy-info); opacity: 1; }
+    .o_ff_wa_second_check { margin-inline-start: -4px; }
     .o_ff_wa_recording_dot {
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: $o-danger;
+        background: var(--esy-danger);
         animation: o_ff_wa_recording_pulse 1s ease-in-out infinite;
     }
 }
+
+/* RTL: the active-conversation indicator must sit on the inline-start
+   edge (right in Arabic), so the inset shadow flips sign. Wrapped in
+   rtl:ignore: rtlcss ALSO mirrors box-shadow offsets, so without this
+   guard it would flip this override back to +3px and the higher-
+   specificity override would win with the WRONG side (proven live in
+   bundle 71687c6 before this guard was added). */
+ /*!rtl:begin:ignore*/
+html[dir="rtl"] .o_ff_wa_inbox .o_ff_wa_conversation.active {
+    box-shadow: inset -3px 0 var(--esy-teal);
+}
+/*!rtl:end:ignore*/
 
 @keyframes o_ff_wa_recording_pulse {
     0%, 100% { opacity: 1; transform: scale(1); }

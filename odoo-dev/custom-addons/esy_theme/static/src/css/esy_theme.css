@@ -80,7 +80,12 @@
     --esy-brand-deep: #0a5f4f;
     --esy-brand-bright: #2fbf8f;
     --esy-brand-navy: #0f2a43;
+    --esy-brand-navy-2: #163a5c; /* second navy for gradients (accounting thead) */
     --esy-brand-gold: #e9a426;
+    --esy-brand-gold-light: #f2bd45; /* lighter gold for gold-button hover */
+    --esy-on-brand: #ffffff; /* text on fixed brand surfaces (emerald/navy), both modes */
+    --esy-warning-soft: #fff7e0; /* soft amber tint (AI warning strip) */
+    --esy-danger-soft: #fdecea; /* soft red tint (AI error message) */
     /* --- Brand tokens that follow the mode (light values here) --- */
     --esy-brand-soft: #d9efe8;
     --esy-brand-ink: #16242e;
@@ -134,8 +139,11 @@ html[data-theme-mode="dark"] {
     --esy-brand-muted: #a7adb9;
     --esy-brand-bg: #252a36;
     --esy-brand-border: #3a3f4b;
-    /* The hue tokens (emerald/deep/bright/navy/gold) are identical in
-       both modes and are not redefined here. */
+    /* --- Soft tints that follow the mode (dark values here) --- */
+    --esy-warning-soft: #33291a; /* dark amber tint (AI warning strip) */
+    --esy-danger-soft: #3a1d20; /* dark red tint (AI error message) */
+    /* The hue tokens (emerald/deep/bright/navy/navy-2/gold/gold-light/
+       on-brand) are identical in both modes and are not redefined here. */
 }
 
 /* =====================================================================

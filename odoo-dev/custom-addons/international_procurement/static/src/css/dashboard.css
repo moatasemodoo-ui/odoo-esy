@@ -1,9 +1,16 @@
-.o_international_dashboard { background: #f5f7fb; min-height: 100%; color: #192434; }
+/* odoo-esy css v20261128-1 - Phase 5 (theme audit §5 row 8, §7.2):
+   KPI cards migrated to the --esy-* tokens (light + dark via
+   html[data-theme-mode="dark"] in esy_theme), so they render a real
+   dark design instead of white cards on a dark page.
+   RTL: text-align: left -> text-align: start, wrapped in rtl:ignore
+   per the skill (rtlcss must not mirror it). No layout, DOM or
+   behaviour change. */
+.o_international_dashboard { background: var(--esy-bg); min-height: 100%; color: var(--esy-text); }
 .o_international_dashboard h1 { font-weight: 700; margin-bottom: .25rem; }
-.procurement_kpi { border: 0; border-radius: 14px; text-align: left; background: #fff; padding: 22px; box-shadow: 0 4px 18px rgba(35,55,80,.07); color: #637083; }
-.procurement_kpi strong { display: block; color: #17263d; font-size: 2rem; margin-top: 8px; }
-.procurement_kpi:hover { box-shadow: 0 8px 24px rgba(35,55,80,.14); transform: translateY(-1px); }
-.procurement_alert strong { color: #b54708; }
-.procurement_panel { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 4px 18px rgba(35,55,80,.07); min-height: 230px; }
+.procurement_kpi { border: 0; border-radius: 14px; /*!rtl:begin:ignore*/ text-align: start; /*!rtl:end:ignore*/ background: var(--esy-card-bg); padding: 22px; box-shadow: var(--esy-shadow); color: var(--esy-text-secondary); }
+.procurement_kpi strong { display: block; color: var(--esy-text); font-size: 2rem; margin-top: 8px; }
+.procurement_kpi:hover { box-shadow: var(--esy-shadow-hover); transform: translateY(-1px); }
+.procurement_alert strong { color: var(--esy-warning); }
+.procurement_panel { background: var(--esy-card-bg); border-radius: 14px; padding: 22px; box-shadow: var(--esy-shadow); min-height: 230px; }
 .procurement_panel h3 { font-size: 1.1rem; font-weight: 650; margin: 0; }
-.procurement_deal { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 14px 2px; border-top: 1px solid #edf0f4; }
+.procurement_deal { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 14px 2px; border-top: 1px solid var(--esy-border); }

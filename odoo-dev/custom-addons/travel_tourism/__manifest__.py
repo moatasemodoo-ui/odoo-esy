@@ -1,6 +1,6 @@
 {
     'name': 'Travel & Tourism Management',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Services/Travel',
     'summary': 'Manage travel bookings, tours, travelers, visas, flights, hotels and payments',
     'license': 'LGPL-3',

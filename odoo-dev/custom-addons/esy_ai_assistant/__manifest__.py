@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ESY AI Assistant',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'category': 'Productivity',
     'summary': 'In-system AI assistant (Google Gemini): answers how-to questions and live company data (sales, stock, customers, invoices) in Arabic.',
     'description': """

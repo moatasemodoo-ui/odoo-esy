@@ -1,6 +1,6 @@
 {
     'name': 'International Procurement Management',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Purchases/Operations',
     'summary': 'Manage international sourcing, tenders, deals, letters of credit, guarantees and shipments',
     'license': 'LGPL-3',

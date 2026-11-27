@@ -6,14 +6,19 @@
 /*!rtl:begin:ignore*/
 html[dir="rtl"] .o_mhr_dashboard { direction: rtl; }
 /*!rtl:end:ignore*/
+/* Phase 5 (2026-11-28, theme audit §5 row 8): hard-coded hex and the
+   Odoo SCSS-variable fallbacks (#fff / #e5e7eb / #f7f7f8) replaced by
+   --esy-* tokens, so the dashboard renders a real dark design
+   (light + dark via html[data-theme-mode="dark"] in esy_theme).
+   No layout, DOM or behaviour change. Shadows stay rgba (no hex). */
 .o_mhr_dashboard h1 { font-size: 1.65rem; font-weight: 650; }
-.o_mhr_dashboard .o_mhr_kpi { min-height: 125px; display:flex; align-items:center; gap:16px; padding:20px; background:var(--o-view-background-color, #fff); border:1px solid var(--border-color, #e5e7eb); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.04); cursor:pointer; transition:transform .15s, box-shadow .15s; }
+.o_mhr_dashboard .o_mhr_kpi { min-height: 125px; display:flex; align-items:center; gap:16px; padding:20px; background:var(--esy-card-bg); border:1px solid var(--esy-border); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.04); cursor:pointer; transition:transform .15s, box-shadow .15s; }
 .o_mhr_dashboard .o_mhr_kpi:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.08); }
 .o_mhr_dashboard .o_mhr_kpi_icon { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; border-radius:12px; font-size:22px; }
 .o_mhr_dashboard .o_mhr_kpi strong { display:block; font-size:1.55rem; margin-top:4px; }
-.o_mhr_dashboard .o_mhr_kpi small { display:block; color:var(--o-muted-color); }
-.o_mhr_dashboard .o_mhr_panel { padding:22px; border:1px solid var(--border-color, #e5e7eb); border-radius:12px; background:var(--o-view-background-color, #fff); }
+.o_mhr_dashboard .o_mhr_kpi small { display:block; color:var(--esy-text-secondary); }
+.o_mhr_dashboard .o_mhr_panel { padding:22px; border:1px solid var(--esy-border); border-radius:12px; background:var(--esy-card-bg); }
 .o_mhr_dashboard .o_mhr_panel h3 { font-size:1.1rem; font-weight:600; margin:0; }
-.o_mhr_dashboard .o_mhr_status { padding:18px 8px; border-radius:10px; background:var(--o-list-row-hover-bg, #f7f7f8); }
+.o_mhr_dashboard .o_mhr_status { padding:18px 8px; border-radius:10px; background:var(--esy-hover-bg); }
 .o_mhr_dashboard .o_mhr_status strong { display:block; font-size:1.7rem; }
-.o_mhr_dashboard .o_mhr_status span { color:var(--o-muted-color); font-size:.9rem; }
+.o_mhr_dashboard .o_mhr_status span { color:var(--esy-text-secondary); font-size:.9rem; }
