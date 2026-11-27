@@ -3,6 +3,7 @@
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { registry } from "@web/core/registry";
+import { _t } from "@web/core/l10n/translation";
 
 export class InternationalProcurementDashboard extends Component {
     static template = "international_procurement.Dashboard";
@@ -29,9 +30,9 @@ export class InternationalProcurementDashboard extends Component {
         return this.action.doAction({ type: "ir.actions.act_window", name, res_model: model, views: [[false, "list"], [false, "form"]], domain, target: "current" });
     }
     openDeals() { return this.action.doAction("international_procurement.action_international_deal"); }
-    openLcs() { return this.open("international.purchase.lc", "Letters of Credit"); }
-    openGuarantees() { return this.open("international.purchase.guarantee", "Bank Guarantees"); }
-    openShipments() { return this.open("international.purchase.shipment", "Shipments and Customs"); }
+    openLcs() { return this.open("international.purchase.lc", _t("Letters of Credit")); }
+    openGuarantees() { return this.open("international.purchase.guarantee", _t("Bank Guarantees")); }
+    openShipments() { return this.open("international.purchase.shipment", _t("Shipments and Customs")); }
     openReports() { return this.action.doAction("international_procurement.action_international_deal_reports"); }
 }
 
