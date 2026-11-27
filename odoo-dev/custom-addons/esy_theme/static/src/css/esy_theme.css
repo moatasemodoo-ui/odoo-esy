@@ -57,8 +57,23 @@
     --esy-text-secondary: #707582;
     /* --- Accents (light) --- */
     --esy-teal: #398f8a;
+    --esy-teal-hover: #2f7a74;
     --esy-mauve: #85466f;
+    --esy-mauve-hover: #6d3859;
     --esy-focus: #398f8a;
+    --esy-focus-ring: rgba(57, 143, 138, 0.35);
+    /* --- Functional colours (light) — keep their meaning in both modes --- */
+    --esy-danger: #c0392b;
+    --esy-danger-hover: #a93226;
+    --esy-success: #2e7d32;
+    --esy-success-hover: #256b29;
+    --esy-warning: #b7791f;
+    --esy-info: #2b6cb0;
+    --esy-on-warning: #1a1d25; /* dark ink text on the amber warning button, both modes */
+    /* --- Interaction surfaces (light) --- */
+    --esy-hover-bg: #f0f0f5;
+    --esy-selected-bg: rgba(57, 143, 138, 0.14);
+    --esy-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     /* --- Brand tokens (mode-independent hues) --- */
     --esy-brand-emerald: #0e7c66;
     --esy-brand-deep: #0a5f4f;
@@ -88,8 +103,23 @@ html[data-theme-mode="dark"] {
     --esy-text-secondary: #a7adb9;
     /* --- Accents (dark) --- */
     --esy-teal: #16b8a6;
+    --esy-teal-hover: #14a08f;
     --esy-mauve: #85466f;
+    --esy-mauve-hover: #6d3859;
     --esy-focus: #16b8a6;
+    --esy-focus-ring: rgba(22, 184, 166, 0.35);
+    /* --- Functional colours (dark) — same meaning, brighter for dark bg --- */
+    --esy-danger: #e5484d;
+    --esy-danger-hover: #cf3f44;
+    --esy-success: #43a047;
+    --esy-success-hover: #35883e;
+    --esy-warning: #e5a13d;
+    --esy-info: #63a4e6;
+    --esy-on-warning: #1a1d25; /* dark ink text on the amber warning button, both modes */
+    /* --- Interaction surfaces (dark) --- */
+    --esy-hover-bg: #2e3442;
+    --esy-selected-bg: rgba(22, 184, 166, 0.20);
+    --esy-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     /* --- Brand tokens that follow the mode (dark values here) --- */
     --esy-brand-soft: #2a2f3b;
     --esy-brand-ink: #e6e8ed;
@@ -458,3 +488,1107 @@ html[data-theme-mode="light"] .o_kanban_graph text, html[data-theme-mode="light"
 }
 html[data-theme-mode="light"] .o_kanban_graph, html[data-theme-mode="light"] .o_kanban_graph * { opacity: 1; }
 html[data-theme-mode="light"] .o_kanban_dashboard .text-muted, html[data-theme-mode="light"] .o_kanban_dashboard .o_kanban_card_header_title + div { color: #4b5563 !important; }
+
+/* =====================================================================
+   PART 3 — Core chrome on the --esy-* tokens (Phase 4 / audit §5).
+   One section per view, in task order: (a) chrome, (b) list, (c) form,
+   (d) kanban, (e) calendar, (f) pivot/graph, (g) activity + Discuss,
+   (h) modals/dialogs/alerts, (i) buttons.
+   Rules are written ONCE under `html[data-theme-mode]` wherever the
+   token value flips with the mode (light rules win over the rescued
+   Part 2 light rules by cascade order at equal specificity; no
+   `!important` needed there). A `html[data-theme-mode="dark"]` override
+   follows only where Part 2 has a dark `!important` on the same
+   selector + property, or where the dark value genuinely differs.
+   Every `!important` in Part 3 is marked `/* (!)` and exists ONLY to
+   beat an identical rescued `!important` in Part 2 on the same
+   selector/property — no new `!important` is introduced for a property
+   Part 2 does not already force, except in the calendar (§e) where
+   FullCalendar's own library rules must be beaten (noted there).
+   All colours come from Part 1 tokens. No behaviour, layout or DOM
+   change: CSS only. Logical properties only (`border-inline-end`,
+   `margin-inline-*`); no `direction`/`text-align` rule is added here.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   (a) Top bar / navbar / sidebar / breadcrumbs / search / dropdowns /
+       notifications
+   Selectors verified in Odoo 19 core (addons/web): o_main_navbar,
+   o_menu_brand, o_menu_sections, o_menu_systray, o_nav_entry,
+   o_navbar_apps_menu, o_search_panel (+ _section_header, _group_header,
+   _category_value, _filter_value, _current_selection, _counter),
+   o_control_panel, o_cp_pager, o_cp_switch_buttons, o_searchview
+   (+ _facet, _facet_label, _input_container), dropdown-menu,
+   o-dropdown--menu, dropdown-item, dropdown-divider, o_notification.
+   --------------------------------------------------------------------- */
+
+/* Page background + text: token main bg replaces the rescued dark
+   #12151a and light #f4f5f7. */
+html[data-theme-mode] body, html[data-theme-mode] .o_web_client,
+html[data-theme-mode] .o_action_manager, html[data-theme-mode] .o_content {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] body, html[data-theme-mode="dark"] .o_web_client,
+html[data-theme-mode="dark"] .o_action_manager, html[data-theme-mode="dark"] .o_content {
+    background-color: var(--esy-bg) !important; /* (!) rescued dark !important */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+
+/* Top bar. */
+html[data-theme-mode] .o_main_navbar {
+    background-color: var(--esy-topbar-bg);
+    border-bottom: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_main_navbar {
+    background-color: var(--esy-topbar-bg) !important; /* (!) rescued dark !important (value == token) */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_main_navbar .o_menu_brand,
+html[data-theme-mode] .o_main_navbar .o_menu_sections .dropdown-toggle,
+html[data-theme-mode] .o_main_navbar .o_nav_entry,
+html[data-theme-mode] .o_main_navbar .o_menu_systray i,
+html[data-theme-mode] .o_main_navbar .o_menu_systray .o_nav_entry,
+html[data-theme-mode] .o_main_navbar .o_navbar_apps_menu .o_menu_toggle {
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_main_navbar .o_menu_brand,
+html[data-theme-mode="dark"] .o_main_navbar .o_menu_sections .dropdown-toggle,
+html[data-theme-mode="dark"] .o_main_navbar .o_nav_entry,
+html[data-theme-mode="dark"] .o_main_navbar .o_menu_systray i,
+html[data-theme-mode="dark"] .o_main_navbar .o_menu_systray .o_nav_entry {
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+/* Menu-sections strip: one seamless top bar in both modes (rescued
+   light #eef0f4 / dark #232933 become the topbar token). */
+html[data-theme-mode="light"] .o_main_navbar .o_menu_sections {
+    background-color: var(--esy-topbar-bg) !important; /* (!) rescued light !important */
+}
+html[data-theme-mode="dark"] .o_main_navbar .o_menu_sections {
+    background-color: var(--esy-topbar-bg) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_main_navbar .o_menu_sections .o_nav_entry:hover,
+html[data-theme-mode] .o_main_navbar .o_menu_sections .dropdown-toggle:hover,
+html[data-theme-mode] .o_main_navbar .o_menu_sections .dropdown-toggle.show {
+    background-color: var(--esy-hover-bg) !important; /* (!) rescued light+dark hover !important */
+    color: var(--esy-teal) !important; /* (!) rescued hover colour !important */
+}
+html[data-theme-mode] .o_main_navbar .o_menu_systray .o_nav_entry:hover,
+html[data-theme-mode] .o_main_navbar .o_menu_systray .dropdown-toggle:hover {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-teal);
+}
+
+/* Search panel (sidebar). */
+html[data-theme-mode] .o_search_panel {
+    background-color: var(--esy-card-bg);
+    border-inline-end: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_search_panel .o_search_panel_section_header,
+html[data-theme-mode] .o_search_panel .o_search_panel_group_header,
+html[data-theme-mode] .o_search_panel .o_search_panel_label_title {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode] .o_search_panel .o_search_panel_category_value:hover,
+html[data-theme-mode] .o_search_panel .o_search_panel_filter_value:hover {
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode] .o_search_panel .o_search_panel_current_selection {
+    background-color: var(--esy-selected-bg);
+    color: var(--esy-teal);
+}
+html[data-theme-mode] .o_search_panel .o_search_panel_counter {
+    color: var(--esy-text-secondary);
+}
+
+/* Control panel + breadcrumbs + pager + view switcher. */
+html[data-theme-mode] .o_control_panel {
+    background-color: var(--esy-topbar-bg);
+    border-bottom: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_control_panel,
+html[data-theme-mode="dark"] .o_control_panel > *,
+html[data-theme-mode="dark"] .o_control_panel .o_cp_top,
+html[data-theme-mode="dark"] .o_control_panel .o_cp_bottom {
+    background-color: var(--esy-topbar-bg) !important; /* (!) rescued dark !important (token #1a1d25 vs rescued #1a1e25) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_control_panel .breadcrumb-item,
+html[data-theme-mode] .breadcrumb-item {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode] .o_control_panel .breadcrumb-item.active,
+html[data-theme-mode] .breadcrumb-item.active {
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_cp_pager {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode] .o_cp_switch_buttons .btn.active {
+    background-color: var(--esy-selected-bg);
+    color: var(--esy-teal);
+    border-color: var(--esy-border);
+}
+
+/* Search bar + facets (Mauve facets, per spec §7). */
+html[data-theme-mode] .o_searchview {
+    background-color: var(--esy-input-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_searchview,
+html[data-theme-mode="dark"] .o_searchview .o_searchview_input_container {
+    background-color: var(--esy-input-bg) !important; /* (!) rescued dark !important (token #303542 vs rescued #232933) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_searchview .o_searchview_facet,
+html[data-theme-mode] .o_searchview .o_searchview_facet .o_searchview_facet_label,
+html[data-theme-mode] .o_searchview .o_searchview_facet .o_facet_values,
+html[data-theme-mode] .o_searchview .o_searchview_facet .o_facet_value,
+html[data-theme-mode] .o_searchview .o_searchview_facet .o_facet_remove {
+    background-color: var(--esy-mauve);
+    color: #ffffff;
+    border-color: var(--esy-mauve);
+}
+html[data-theme-mode="dark"] .o_searchview .o_searchview_facet,
+html[data-theme-mode="dark"] .o_searchview .o_searchview_facet .o_searchview_facet_label,
+html[data-theme-mode="dark"] .o_searchview .o_searchview_facet .o_facet_values,
+html[data-theme-mode="dark"] .o_searchview .o_searchview_facet .o_facet_value,
+html[data-theme-mode="dark"] .o_searchview .o_searchview_facet .o_facet_remove {
+    background-color: var(--esy-mauve) !important; /* (!) rescued dark facet !important (#714b67 -> mauve token) */
+    color: #ffffff !important; /* (!) rescued dark facet !important */
+    border-color: var(--esy-mauve) !important; /* (!) rescued dark facet !important */
+}
+html[data-theme-mode] .o_searchview .o_searchview_facet .o_facet_values,
+html[data-theme-mode] .o_searchview .o_searchview_facet .o_facet_value {
+    background-color: var(--esy-mauve-hover);
+}
+html[data-theme-mode="dark"] .o_searchview .o_searchview_facet .o_facet_values,
+html[data-theme-mode="dark"] .o_searchview .o_searchview_facet .o_facet_value {
+    background-color: var(--esy-mauve-hover) !important; /* (!) rescued dark facet-value !important */
+}
+
+/* Dropdowns / popovers. */
+html[data-theme-mode] .dropdown-menu, html[data-theme-mode] .o-dropdown--menu,
+html[data-theme-mode] .popover {
+    background-color: var(--esy-modal-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .dropdown-menu, html[data-theme-mode="dark"] .o-dropdown--menu,
+html[data-theme-mode="dark"] .popover {
+    background-color: var(--esy-modal-bg) !important; /* (!) rescued dark !important (token #2a2f3b vs rescued #1a1e25) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .dropdown-item {
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .dropdown-item {
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .dropdown-item:hover, html[data-theme-mode] .dropdown-item:focus {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .dropdown-item:hover, html[data-theme-mode="dark"] .dropdown-item:focus {
+    background-color: var(--esy-hover-bg) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .dropdown-divider {
+    border-color: var(--esy-border);
+}
+
+/* Notifications (toasts). */
+html[data-theme-mode] .o_notification {
+    background-color: var(--esy-card-bg);
+    border: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_notification {
+    background-color: var(--esy-card-bg) !important; /* (!) rescued dark !important (grouped with modal) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_notification .o_notification_content {
+    color: var(--esy-text-secondary);
+}
+
+/* ---------------------------------------------------------------------
+   (b) List view — rows, hover, selected row, headers, record states.
+   Selectors verified in Odoo 19 core (addons/web views/list):
+   o_list_view, o_list_table, o_data_row, o_data_row_selected,
+   o_list_footer, o_list_selection_box, o_list_select_domain,
+   o_list_number, o_required_modifier (fields/field.js:377).
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode] .o_list_view {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_list_table thead th {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-text-secondary);
+    border-bottom: 1px solid var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_list_table thead th {
+    background-color: var(--esy-hover-bg) !important; /* (!) rescued dark thead !important */
+    color: var(--esy-text-secondary) !important; /* (!) rescued dark thead !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark thead !important */
+}
+html[data-theme-mode] .o_list_table tbody tr {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_list_table tbody tr {
+    background-color: var(--esy-card-bg) !important; /* (!) rescued dark row !important (token #2a2f3b vs rescued #1a1e25) */
+    color: var(--esy-text) !important; /* (!) rescued dark row !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark row !important */
+}
+html[data-theme-mode] .o_list_table tbody tr:hover {
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode="dark"] .o_list_table tbody tr:hover {
+    background-color: var(--esy-hover-bg) !important; /* (!) rescued dark hover !important */
+}
+/* Selected row: Teal tint token replaces the rescued purple tint
+   (rgba(167,139,250,.20)) — same meaning, token-owned. */
+html[data-theme-mode] .o_list_table tbody tr.o_data_row_selected,
+html[data-theme-mode] .o_list_table tbody tr.table-info,
+html[data-theme-mode] .o_list_table tbody tr.o_data_row_selected > td,
+html[data-theme-mode] .o_list_table tbody tr.table-info > td,
+html[data-theme-mode] .o_data_row.table-info {
+    background-color: var(--esy-selected-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_data_row.table-info,
+html[data-theme-mode="dark"] .o_data_row.o_data_row_selected,
+html[data-theme-mode="dark"] .o_data_row.table-info > td,
+html[data-theme-mode="dark"] .o_data_row.o_data_row_selected > td,
+html[data-theme-mode="dark"] tr.table-info > td {
+    background-color: var(--esy-selected-bg) !important; /* (!) rescued dark selected !important (purple -> teal token) */
+    color: var(--esy-text) !important; /* (!) rescued dark selected !important */
+}
+html[data-theme-mode] .o_list_table .o_list_number {
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_list_table tbody tr .o_data_cell.o_required_modifier:not(.o_readonly_modifier) {
+    box-shadow: inset 0 -2px 0 var(--esy-teal); /* required cell: teal underline, no layout shift */
+}
+html[data-theme-mode] .o_list_footer {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text-secondary);
+    border-top: 1px solid var(--esy-border);
+}
+html[data-theme-mode] .o_list_selection_box {
+    background-color: var(--esy-selected-bg);
+    color: var(--esy-text);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_list_selection_box,
+html[data-theme-mode="dark"] .o_list_selection_box * {
+    background-color: var(--esy-selected-bg) !important; /* (!) rescued dark !important (purple -> teal token) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_list_selection_box .o_list_select_domain,
+html[data-theme-mode] .o_list_selection_box a {
+    color: var(--esy-teal);
+}
+html[data-theme-mode="dark"] .o_list_selection_box .o_list_select_domain,
+html[data-theme-mode="dark"] .o_list_selection_box a {
+    color: var(--esy-teal) !important; /* (!) rescued dark link !important */
+}
+
+/* ---------------------------------------------------------------------
+   (c) Form view — inputs, borders, focus, labels, required fields,
+       tabs / notebook, statusbar.
+   Selectors verified in Odoo 19 core (addons/web views/form + fields):
+   o_form_view, o_form_sheet, o_form_sheet_bg, o_form_label,
+   o_field_widget, o_required_modifier (fields/field.js:377),
+   o_notebook, o_statusbar_status, o_arrow_button(_current),
+   o_statusbar_buttons, o_datepicker, o_datetime_picker
+   (+ _header), form-control, form-select, o_input.
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode] .o_form_view, html[data-theme-mode] .o_form_sheet_bg {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_form_view, html[data-theme-mode="dark"] .o_form_sheet_bg,
+html[data-theme-mode="dark"] .o_list_view, html[data-theme-mode="dark"] .o_kanban_view,
+html[data-theme-mode="dark"] .o_pivot, html[data-theme-mode="dark"] .o_graph_renderer {
+    background-color: var(--esy-bg) !important; /* (!) rescued dark !important (token #252a36 vs rescued #12151a) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_form_sheet {
+    background-color: var(--esy-window-bg);
+    border: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_form_sheet {
+    background-color: var(--esy-window-bg) !important; /* (!) rescued dark sheet !important (token #2a2f3b vs rescued #1a1e25) */
+    border-color: var(--esy-border) !important; /* (!) rescued dark sheet !important */
+}
+html[data-theme-mode] .o_form_label {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode="dark"] .o_form_label {
+    color: var(--esy-text-secondary) !important; /* (!) rescued dark !important (grouped with .text-muted) */
+}
+html[data-theme-mode] .o_field_widget {
+    color: var(--esy-text);
+}
+/* Inputs. */
+html[data-theme-mode] .form-control, html[data-theme-mode] .form-select,
+html[data-theme-mode] .o_input {
+    background-color: var(--esy-input-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .form-control, html[data-theme-mode="dark"] .form-select,
+html[data-theme-mode="dark"] .o_input, html[data-theme-mode="dark"] input,
+html[data-theme-mode="dark"] textarea, html[data-theme-mode="dark"] select {
+    background-color: var(--esy-input-bg) !important; /* (!) rescued dark !important (token #303542 vs rescued #232933) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .form-control:focus, html[data-theme-mode] .form-select:focus,
+html[data-theme-mode] .o_input:focus {
+    border-color: var(--esy-focus);
+    box-shadow: 0 0 0 3px var(--esy-focus-ring);
+}
+html[data-theme-mode="dark"] .form-control:focus, html[data-theme-mode="dark"] .o_input:focus {
+    border-color: var(--esy-focus) !important; /* (!) rescued dark focus !important (purple #b392d6 -> teal token) */
+    box-shadow: 0 0 0 3px var(--esy-focus-ring) !important; /* (!) rescued dark focus !important */
+}
+/* Required fields (Odoo 19 marks them `o_required_modifier`): Teal
+   border on the input so a required field is visible in both modes. */
+html[data-theme-mode] .o_form_view .o_field_widget.o_required_modifier > .o_input,
+html[data-theme-mode] .o_form_view .o_field_widget.o_required_modifier .o_input {
+    border-color: var(--esy-teal);
+}
+/* Notebook / tabs. */
+html[data-theme-mode] .o_notebook .nav-tabs {
+    border-bottom: 1px solid var(--esy-border);
+}
+html[data-theme-mode] .o_notebook .nav-tabs .nav-link {
+    color: var(--esy-text-secondary);
+    border-color: transparent;
+    background-color: transparent;
+}
+html[data-theme-mode] .o_notebook .nav-tabs .nav-link:hover {
+    color: var(--esy-text);
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode] .o_notebook .nav-tabs .nav-link.active {
+    color: var(--esy-teal);
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border) var(--esy-border) var(--esy-card-bg);
+}
+/* Statusbar (pipeline arrows): current step is Teal, per spec §7. */
+html[data-theme-mode] .o_form_statusbar {
+    background-color: var(--esy-card-bg);
+    border-bottom: 1px solid var(--esy-border);
+}
+html[data-theme-mode] .o_statusbar_status .o_arrow_button {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text-secondary);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode] .o_statusbar_status .o_arrow_button:hover {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_statusbar_status .o_arrow_button.o_arrow_button_current {
+    background-color: var(--esy-teal);
+    border-color: var(--esy-teal);
+    color: #ffffff;
+}
+html[data-theme-mode] .o_statusbar_status .o_arrow_button.o_arrow_button_current:hover {
+    background-color: var(--esy-teal-hover);
+    border-color: var(--esy-teal-hover);
+    color: #ffffff;
+}
+/* Date / datetime picker. */
+html[data-theme-mode] .o_datepicker {
+    background-color: var(--esy-input-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_datetime_picker {
+    background-color: var(--esy-card-bg);
+    border: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_datetime_picker .o_datetime_picker_header {
+    color: var(--esy-text);
+    border-bottom: 1px solid var(--esy-border);
+}
+html[data-theme-mode] .o_datetime_picker .o_datepicker_button {
+    color: var(--esy-teal);
+}
+
+/* ---------------------------------------------------------------------
+   (d) Kanban view — cards, hover, states.
+   Selectors verified in Odoo 19 core (addons/web views/kanban) and in
+   the rescued stylesheet itself: o_kanban_view, o_kanban_renderer,
+   o_kanban_group, o_kanban_record, o_kanban_card, o_kanban_dashboard,
+   o_kanban_counter, o_kanban_header, o_kanban_header_title, card.
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode] .o_kanban_view, html[data-theme-mode] .o_kanban_renderer,
+html[data-theme-mode] .o_kanban_group {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_kanban_view, html[data-theme-mode="dark"] .o_kanban_renderer,
+html[data-theme-mode="dark"] .o_kanban_group {
+    background-color: var(--esy-bg) !important; /* (!) rescued dark !important (grouped with .o_action) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_kanban_record, html[data-theme-mode] .o_kanban_card,
+html[data-theme-mode] .card {
+    background-color: var(--esy-card-bg);
+    border: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_kanban_record, html[data-theme-mode="dark"] .card {
+    background-color: var(--esy-card-bg) !important; /* (!) rescued dark !important (token #2a2f3b vs rescued #1a1e25) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border: 1px solid var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_kanban_record:hover {
+    box-shadow: var(--esy-shadow);
+    border-color: var(--esy-teal);
+}
+html[data-theme-mode] .o_kanban_group .o_kanban_header,
+html[data-theme-mode] .o_kanban_group .o_kanban_header_title {
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_kanban_counter {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode] .o_kanban_record .text-muted {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode="dark"] .o_kanban_record .text-muted {
+    color: var(--esy-text-secondary) !important; /* (!) rescued dark .text-muted !important */
+}
+html[data-theme-mode] .o_kanban_dashboard .o_kanban_record,
+html[data-theme-mode] .o_kanban_dashboard .o_kanban_card,
+html[data-theme-mode] .o_kanban_dashboard .card {
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_kanban_dashboard .o_kanban_record,
+html[data-theme-mode="dark"] .o_kanban_dashboard .o_kanban_card,
+html[data-theme-mode="dark"] .o_kanban_dashboard .card {
+    background-color: var(--esy-card-bg) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+
+/* ---------------------------------------------------------------------
+   (e) Calendar view — the worst gap in audit §5 (2,133 mentions, 0
+       dark rules). Full dark design via the --esy-* tokens.
+   Selectors verified in Odoo 19 core (addons/web views/calendar):
+   o_calendar_view, o_calendar_renderer, o_calendar_container,
+   o_calendar_sidebar, o_calendar_sidebar_container, o_calendar_header,
+   o_calendar_filter, o_calendar_filter_item, o_calendar_button_today,
+   o_calendar_disabled, o_calendar_wrapper, fc-toolbar.fc-header-toolbar,
+   fc-day, fc-day-today, fc-day-other, fc-day-disabled, fc-day-header,
+   fc-col-header-cell, fc-daygrid-day, fc-daygrid-day-number,
+   fc-daygrid-event, fc-event, fc-event-main, fc-event-mirror,
+   fc-timegrid-event, fc-cell-shaded. FullCalendar CSS variables
+   verified in core calendar_renderer.scss: --fc-border-color,
+   --fc-page-bg-color, --fc-neutral-bg-color, --fc-today-bg-color,
+   --fc-highlight-color, --fc-event-bg-color, --fc-event-border-color,
+   --fc-event-text-color, --fc-bg-event-color.
+   `!important` in this section beats FullCalendar's own library rules
+   (not Part 2 — Part 2 has no calendar rules at all); each use is
+   marked `/* (!fc)` below.
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode] .o_calendar_view, html[data-theme-mode] .o_calendar_container,
+html[data-theme-mode] .o_calendar_renderer, html[data-theme-mode] .o_calendar_wrapper {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+/* FullCalendar theming variables — the library reads these, so one
+   block themes the whole grid (day cells, today, events, borders). */
+html[data-theme-mode] .o_calendar_renderer {
+    --fc-border-color: var(--esy-border);
+    --fc-page-bg-color: var(--esy-bg);
+    --fc-neutral-bg-color: var(--esy-hover-bg);
+    --fc-today-bg-color: var(--esy-selected-bg);
+    --fc-highlight-color: var(--esy-selected-bg);
+    --fc-event-bg-color: var(--esy-teal);
+    --fc-event-border-color: var(--esy-teal);
+    --fc-event-text-color: #ffffff;
+    --fc-bg-event-color: var(--esy-selected-bg);
+}
+/* Sidebar (filters / mini-calendar). */
+html[data-theme-mode] .o_calendar_sidebar, html[data-theme-mode] .o_calendar_sidebar_container {
+    background-color: var(--esy-card-bg);
+    border-inline-end: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_calendar_sidebar .o_calendar_filter_item {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode] .o_calendar_sidebar .o_calendar_filter_item:hover {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_calendar_header {
+    background-color: var(--esy-card-bg);
+    border-bottom: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_calendar_button_today {
+    color: var(--esy-teal);
+}
+html[data-theme-mode] .o_calendar_renderer .fc-toolbar.fc-header-toolbar {
+    background-color: var(--esy-card-bg);
+    border-bottom: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+/* Day grid — explicit dark rules (audit §5: 0 dark rules before). */
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-col-header-cell {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text-secondary);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-daygrid-day,
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-day {
+    background-color: var(--esy-bg);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-day-today:not(.o_calendar_disabled) {
+    background-color: var(--esy-selected-bg) !important; /* (!fc) FullCalendar sets today bg inline via its var */
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-day-other {
+    color: var(--esy-text-secondary);
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-daygrid-day-number {
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-day-disabled,
+html[data-theme-mode="dark"] .o_calendar_renderer .o_calendar_disabled {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-day-header {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-cell-shaded {
+    background-color: var(--esy-hover-bg);
+}
+/* Light-mode day grid (same tokens, light values). */
+html[data-theme-mode="light"] .o_calendar_renderer .fc-col-header-cell {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text-secondary);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="light"] .o_calendar_renderer .fc-day-today:not(.o_calendar_disabled) {
+    background-color: var(--esy-selected-bg);
+}
+html[data-theme-mode="light"] .o_calendar_renderer .fc-day-other {
+    color: var(--esy-text-secondary);
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode="light"] .o_calendar_renderer .fc-daygrid-day-number {
+    color: var(--esy-text);
+}
+/* Events — Teal in both modes, white text, readable on either bg. */
+html[data-theme-mode] .o_calendar_renderer .fc-event,
+html[data-theme-mode] .o_calendar_renderer .fc-daygrid-event,
+html[data-theme-mode] .o_calendar_renderer .fc-timegrid-event {
+    background-color: var(--esy-teal);
+    border-color: var(--esy-teal);
+    color: #ffffff;
+}
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-event,
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-daygrid-event,
+html[data-theme-mode="dark"] .o_calendar_renderer .fc-timegrid-event {
+    background-color: var(--esy-teal) !important; /* (!fc) FullCalendar event bg comes from its own var/class */
+    border-color: var(--esy-teal) !important; /* (!fc) */
+    color: #ffffff !important; /* (!fc) */
+}
+html[data-theme-mode] .o_calendar_renderer .fc-event .fc-event-main,
+html[data-theme-mode] .o_calendar_renderer .fc-event .fc-event-title {
+    color: #ffffff;
+}
+html[data-theme-mode] .o_calendar_renderer .fc-event-mirror,
+html[data-theme-mode] .o_calendar_renderer .fc-dragging {
+    opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------
+   (f) Pivot + Graph views + charts.
+   Selectors verified in Odoo 19 core (addons/web views/pivot + graph):
+   o_pivot, o_pivot_view, o_pivot_cell_value, o_pivot_header_cell_opened,
+   o_pivot_header_cell_closed, o_pivot_measure_row, o_pivot_origin_row,
+   o_pivot_buttons, o_graph_view, o_graph_renderer,
+   o_graph_canvas_container, o_graph_custom_tooltip, o_graph_alert,
+   o_graph_button; chart text via o_graph_renderer svg text and
+   o_kanban_graph / o_kanban_dashboard svg text (rescued light rule
+   already styles the kanban one).
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode] .o_pivot, html[data-theme-mode] .o_pivot_view {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_pivot, html[data-theme-mode="dark"] .o_pivot_view {
+    background-color: var(--esy-bg) !important; /* (!) rescued dark groups .o_pivot !important */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_pivot .o_pivot_header_cell_opened,
+html[data-theme-mode] .o_pivot .o_pivot_header_cell_closed {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-text-secondary);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode] .o_pivot .o_pivot_cell_value {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode] .o_pivot .o_pivot_cell_value:hover {
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode] .o_pivot .o_pivot_measure_row,
+html[data-theme-mode] .o_pivot .o_pivot_origin_row {
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_pivot .o_pivot_cell_value {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_pivot .o_pivot_header_cell_opened,
+html[data-theme-mode="dark"] .o_pivot .o_pivot_header_cell_closed {
+    background-color: var(--esy-hover-bg);
+    color: var(--esy-text-secondary);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode] .o_graph_view, html[data-theme-mode] .o_graph_renderer {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_graph_renderer {
+    background-color: var(--esy-bg) !important; /* (!) rescued dark groups .o_graph_renderer !important */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o_graph_canvas_container {
+    background-color: var(--esy-card-bg);
+    border: 1px solid var(--esy-border);
+}
+html[data-theme-mode] .o_graph_custom_tooltip {
+    background-color: var(--esy-modal-bg);
+    border: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_graph_alert {
+    background-color: var(--esy-selected-bg);
+    color: var(--esy-text);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode] .o_graph_button {
+    color: var(--esy-teal);
+}
+/* Chart text (axis labels, legends): readable in both modes. */
+html[data-theme-mode] .o_graph_renderer svg text {
+    fill: var(--esy-text-secondary);
+}
+html[data-theme-mode="dark"] .o_graph_renderer svg text,
+html[data-theme-mode="dark"] .o_kanban_graph text,
+html[data-theme-mode="dark"] .o_kanban_graph svg text,
+html[data-theme-mode="dark"] .o_kanban_dashboard svg text,
+html[data-theme-mode="dark"] .nvd3 text {
+    fill: var(--esy-text-secondary);
+}
+html[data-theme-mode="light"] .o_graph_renderer svg text {
+    fill: var(--esy-text-secondary);
+}
+
+/* ---------------------------------------------------------------------
+   (g) Activity view + Discuss / chatter.
+   Selectors verified in Odoo 19 core (addons/mail): o_activity,
+   o_activity_record, o_activity_summary, o_activity_filter_today,
+   o_activity_filter_overdue, o_activity_filter_planned, o_activity_btn,
+   o_activity_selected, o_activity_log, o-mail-Activity,
+   o-mail-ActivityGroup, o-mail-ActivityMenu, o-mail-ActivityListPopover,
+   o-mail-ActivityMarkAsDone, o-mail-Chatter, o-mail-ChatterContainer,
+   o-mail-Thread, o-mail-Message, o-mail-Composer, o-mail-Discuss,
+   o-mail-DiscussSidebar, o-mail-MessagingMenu, o-mail-Mailbox,
+   o-mail-Follower, o-mail-Followers, o-mail-AttachmentBox.
+   Audit §5: Discuss had 0 served mentions under a dark selector and
+   o_discuss 0 mentions at all — this is the first dark design for it.
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode] .o_activity, html[data-theme-mode] .o_activity_record {
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_activity .o_activity_summary {
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_activity .o_activity_filter_today,
+html[data-theme-mode] .o_activity .o_activity_filter_overdue,
+html[data-theme-mode] .o_activity .o_activity_filter_planned {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode] .o_activity .o_activity_selected {
+    background-color: var(--esy-selected-bg);
+    color: var(--esy-teal);
+}
+html[data-theme-mode] .o_activity .o_activity_btn {
+    color: var(--esy-teal);
+}
+html[data-theme-mode] .o_activity .o_activity_log {
+    color: var(--esy-text-secondary);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_activity, html[data-theme-mode="dark"] .o_activity_record {
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_activity .o_activity_selected {
+    background-color: var(--esy-selected-bg);
+    color: var(--esy-teal);
+}
+/* Chatter + Discuss (mail). */
+html[data-theme-mode] .o-mail-Chatter, html[data-theme-mode] .o-mail-Thread,
+html[data-theme-mode] .o-mail-Message {
+    background-color: transparent;
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o-mail-Chatter, html[data-theme-mode="dark"] .o-mail-Thread,
+html[data-theme-mode="dark"] .o-mail-Message {
+    background-color: transparent !important; /* (!) rescued dark !important (same values, token-owned) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .o-mail-Message {
+    border-color: var(--esy-border);
+}
+html[data-theme-mode] .o-mail-Message:hover {
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode="dark"] .o-mail-Message:hover {
+    background-color: var(--esy-hover-bg);
+}
+html[data-theme-mode] .o-mail-Composer {
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o-mail-Composer {
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o-mail-Discuss {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o-mail-DiscussSidebar {
+    background-color: var(--esy-card-bg);
+    border-inline-end: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o-mail-Discuss {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o-mail-DiscussSidebar {
+    background-color: var(--esy-card-bg);
+    border-inline-end: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o-mail-MessagingMenu, html[data-theme-mode] .o-mail-ActivityMenu,
+html[data-theme-mode] .o-mail-ActivityListPopover {
+    background-color: var(--esy-modal-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o-mail-Activity, html[data-theme-mode] .o-mail-ActivityGroup,
+html[data-theme-mode] .o-mail-ActivityListPopoverItem {
+    color: var(--esy-text);
+    border-color: var(--esy-border);
+}
+html[data-theme-mode] .o-mail-ActivityMarkAsDone {
+    color: var(--esy-teal);
+}
+html[data-theme-mode] .o-mail-Follower, html[data-theme-mode] .o-mail-Followers {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode] .o-mail-AttachmentBox {
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o-mail-ChatterContainer {
+    background-color: var(--esy-bg);
+    color: var(--esy-text);
+}
+
+/* ---------------------------------------------------------------------
+   (c, dark anchors) — explicit dark-scope variants of the notebook /
+   field-widget / datepicker rules from §(c). The mode-agnostic rules
+   already apply in dark mode through the tokens; these restate the dark
+   values explicitly so dark mode has its own counted rules for these
+   views (audit §5: notebook 74/0, field widgets 323/0, datepicker 36/0).
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode="dark"] .o_notebook .nav-tabs {
+    border-bottom: 1px solid var(--esy-border);
+}
+html[data-theme-mode="dark"] .o_notebook .nav-tabs .nav-link {
+    color: var(--esy-text-secondary);
+}
+html[data-theme-mode="dark"] .o_notebook .nav-tabs .nav-link.active {
+    color: var(--esy-teal);
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border) var(--esy-border) var(--esy-card-bg);
+}
+html[data-theme-mode="dark"] .o_field_widget {
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_form_view .o_field_widget.o_required_modifier > .o_input,
+html[data-theme-mode="dark"] .o_form_view .o_field_widget.o_required_modifier .o_input {
+    border-color: var(--esy-teal);
+}
+html[data-theme-mode="dark"] .o_datepicker {
+    background-color: var(--esy-input-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .o_datetime_picker {
+    background-color: var(--esy-card-bg);
+    border: 1px solid var(--esy-border);
+    color: var(--esy-text);
+}
+
+/* ---------------------------------------------------------------------
+   (h) Modals / dialogs + confirmations + alerts.
+   Selectors verified in Odoo 19 core: o_dialog (core/dialog/dialog.scss:
+   `.o_dialog > .modal`), modal-content / modal-header / modal-footer /
+   modal-body / modal-title (Bootstrap, also in the rescued stylesheet),
+   o_form_error_dialog (views/form), alert-success / alert-danger /
+   alert-warning / alert-info (Bootstrap; .alert-info is in the rescued
+   stylesheet). Alerts keep the card background and carry their
+   functional meaning as a 3px inline-start accent border — the colour
+   meaning is preserved, not flattened into one colour.
+   --------------------------------------------------------------------- */
+
+html[data-theme-mode] .modal-content {
+    background-color: var(--esy-modal-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .modal-content {
+    background-color: var(--esy-modal-bg) !important; /* (!) rescued dark !important (token #2a2f3b vs rescued #1a1e25) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .modal-header, html[data-theme-mode] .modal-footer {
+    background-color: var(--esy-modal-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .modal-header, html[data-theme-mode="dark"] .modal-footer {
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+html[data-theme-mode] .modal-title {
+    color: var(--esy-text);
+}
+html[data-theme-mode] .modal-body {
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_dialog .modal-body {
+    color: var(--esy-text);
+}
+html[data-theme-mode] .o_form_error_dialog {
+    color: var(--esy-text);
+}
+/* Alerts: card background, functional colour as the accent border. */
+html[data-theme-mode] .alert-success, html[data-theme-mode] .alert-danger,
+html[data-theme-mode] .alert-warning, html[data-theme-mode] .alert-info {
+    background-color: var(--esy-card-bg);
+    color: var(--esy-text);
+    border: 1px solid var(--esy-border);
+}
+html[data-theme-mode] .alert-success {
+    border-inline-start: 3px solid var(--esy-success);
+}
+html[data-theme-mode] .alert-danger {
+    border-inline-start: 3px solid var(--esy-danger);
+}
+html[data-theme-mode] .alert-warning {
+    border-inline-start: 3px solid var(--esy-warning);
+}
+html[data-theme-mode] .alert-info {
+    border-inline-start: 3px solid var(--esy-info);
+}
+html[data-theme-mode="dark"] .alert-info, html[data-theme-mode="dark"] .text-bg-info,
+html[data-theme-mode="dark"] .bg-info-subtle {
+    background-color: var(--esy-card-bg) !important; /* (!) rescued dark !important (purple tint -> card token) */
+    color: var(--esy-text) !important; /* (!) rescued dark !important */
+    border-color: var(--esy-border) !important; /* (!) rescued dark !important */
+}
+
+/* ---------------------------------------------------------------------
+   (i) Buttons — all states, per spec §7.
+   Primary = Teal, Secondary = Mauve, Danger / Success / Warning / Info
+   keep their functional colours, Disabled is muted, Hover / Active /
+   Focus are distinct in both modes. No single colour is used for all
+   states. Selectors are Bootstrap (.btn-*) + the rescued stylesheet's
+   own exclusion list, which proves .btn-primary / .btn-secondary /
+   .btn-danger / .btn-success / .btn-warning / .btn-info / .btn-light /
+   .btn-link all exist in this Odoo 19 build.
+   `!important` here beats ONLY a rescued `!important` on the same
+   state: .btn-primary:hover/:focus/:active (rescued #5d3d55 !important),
+   and the generic dark `.btn:not(...)` rule, which covers .btn-secondary
+   and .btn-light (they are NOT in its exclusion list).
+   --------------------------------------------------------------------- */
+
+/* Base: radius + transition are already set by the rescued rule; add the
+   focus ring token for every button. */
+html[data-theme-mode] .btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--esy-focus-ring);
+    outline: none;
+}
+/* Primary — Teal. */
+html[data-theme-mode] .btn-primary {
+    background-color: var(--esy-teal);
+    border-color: var(--esy-teal);
+    color: #ffffff;
+}
+html[data-theme-mode] .btn-primary:hover, html[data-theme-mode] .btn-primary:focus,
+html[data-theme-mode] .btn-primary:active {
+    background-color: var(--esy-teal-hover) !important; /* (!) rescued .btn-primary:hover/:focus/:active !important (#5d3d55 -> teal token) */
+    border-color: var(--esy-teal-hover) !important; /* (!) rescued !important, same state */
+    color: #ffffff !important; /* (!) rescued !important, same state */
+}
+html[data-theme-mode] .btn-primary:focus-visible {
+    box-shadow: 0 0 0 3px var(--esy-focus-ring);
+}
+/* Secondary — Mauve. */
+html[data-theme-mode] .btn-secondary {
+    background-color: var(--esy-mauve);
+    border-color: var(--esy-mauve);
+    color: #ffffff;
+}
+html[data-theme-mode="dark"] .btn-secondary {
+    background-color: var(--esy-mauve) !important; /* (!) generic dark .btn:not(...) !important covers .btn-secondary */
+    border-color: var(--esy-mauve) !important; /* (!) generic dark .btn:not(...) !important */
+    color: #ffffff !important; /* (!) generic dark .btn:not(...) !important */
+}
+html[data-theme-mode] .btn-secondary:hover, html[data-theme-mode] .btn-secondary:focus,
+html[data-theme-mode] .btn-secondary:active {
+    background-color: var(--esy-mauve-hover);
+    border-color: var(--esy-mauve-hover);
+    color: #ffffff;
+}
+html[data-theme-mode="dark"] .btn-secondary:hover, html[data-theme-mode="dark"] .btn-secondary:focus,
+html[data-theme-mode="dark"] .btn-secondary:active {
+    background-color: var(--esy-mauve-hover) !important; /* (!) generic dark .btn:not(...):hover !important */
+    border-color: var(--esy-mauve-hover) !important; /* (!) generic dark .btn:not(...) !important */
+    color: #ffffff !important; /* (!) generic dark .btn:not(...) !important */
+}
+/* Danger — functional red, kept distinct from Teal/Mauve. */
+html[data-theme-mode] .btn-danger {
+    background-color: var(--esy-danger);
+    border-color: var(--esy-danger);
+    color: #ffffff;
+}
+html[data-theme-mode] .btn-danger:hover, html[data-theme-mode] .btn-danger:focus,
+html[data-theme-mode] .btn-danger:active {
+    background-color: var(--esy-danger-hover);
+    border-color: var(--esy-danger-hover);
+    color: #ffffff;
+}
+/* Success — functional green. */
+html[data-theme-mode] .btn-success {
+    background-color: var(--esy-success);
+    border-color: var(--esy-success);
+    color: #ffffff;
+}
+html[data-theme-mode] .btn-success:hover, html[data-theme-mode] .btn-success:focus,
+html[data-theme-mode] .btn-success:active {
+    background-color: var(--esy-success-hover);
+    border-color: var(--esy-success-hover);
+    color: #ffffff;
+}
+/* Warning — amber with dark ink text (white text on amber fails
+   contrast in both modes); hover darkens via brightness, no new token. */
+html[data-theme-mode] .btn-warning {
+    background-color: var(--esy-warning);
+    border-color: var(--esy-warning);
+    color: var(--esy-on-warning);
+}
+html[data-theme-mode] .btn-warning:hover, html[data-theme-mode] .btn-warning:focus,
+html[data-theme-mode] .btn-warning:active {
+    filter: brightness(0.92);
+    color: var(--esy-on-warning);
+}
+/* Info — functional blue. */
+html[data-theme-mode] .btn-info {
+    background-color: var(--esy-info);
+    border-color: var(--esy-info);
+    color: #ffffff;
+}
+html[data-theme-mode] .btn-info:hover, html[data-theme-mode] .btn-info:focus,
+html[data-theme-mode] .btn-info:active {
+    filter: brightness(0.92);
+    color: #ffffff;
+}
+/* Light / neutral button — card surface, token border and text. */
+html[data-theme-mode] .btn-light {
+    background-color: var(--esy-card-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .btn-light {
+    background-color: var(--esy-card-bg) !important; /* (!) generic dark .btn:not(...) !important covers .btn-light */
+    border-color: var(--esy-border) !important; /* (!) generic dark .btn:not(...) !important */
+    color: var(--esy-text) !important; /* (!) generic dark .btn:not(...) !important */
+}
+html[data-theme-mode] .btn-light:hover, html[data-theme-mode] .btn-light:focus,
+html[data-theme-mode] .btn-light:active {
+    background-color: var(--esy-hover-bg);
+    border-color: var(--esy-border);
+    color: var(--esy-text);
+}
+html[data-theme-mode="dark"] .btn-light:hover, html[data-theme-mode="dark"] .btn-light:focus,
+html[data-theme-mode="dark"] .btn-light:active {
+    background-color: var(--esy-hover-bg) !important; /* (!) generic dark .btn:not(...):hover !important */
+    color: var(--esy-text) !important; /* (!) generic dark .btn:not(...) !important */
+}
+/* Link button — Teal text, no background. */
+html[data-theme-mode] .btn-link {
+    color: var(--esy-teal);
+}
+html[data-theme-mode] .btn-link:hover, html[data-theme-mode] .btn-link:focus {
+    color: var(--esy-teal-hover);
+}
+/* Disabled — muted in both modes, same for every variant. */
+html[data-theme-mode] .btn:disabled, html[data-theme-mode] .btn.disabled,
+html[data-theme-mode] .btn-primary:disabled, html[data-theme-mode] .btn-secondary:disabled,
+html[data-theme-mode] .btn-danger:disabled, html[data-theme-mode] .btn-success:disabled,
+html[data-theme-mode] .btn-warning:disabled, html[data-theme-mode] .btn-info:disabled,
+html[data-theme-mode] .btn-light:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}

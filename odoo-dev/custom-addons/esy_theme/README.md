@@ -101,6 +101,42 @@ so they win whenever dark mode is on).
 | `--esy-brand-bg` | `#f6f8f7` | `#252a36` |
 | `--esy-brand-border` | `#dee7e2` | `#3a3f4b` |
 
+## Phase 4 — Core chrome consumes the tokens (v19.0.1.1.0 + v19.0.1.2.0)
+
+Part 3 of `esy_theme.css` converts the generic backend to the tokens,
+view by view: (a) top bar / navbar / search panel / control panel /
+breadcrumbs / search bar / dropdowns / notifications; (b) list view
+(rows, hover, selected row, headers, footer, selection box, required
+cells); (c) form view (inputs, focus, labels, required fields via the
+Odoo 19 `o_required_modifier` marker, notebook tabs, statusbar arrows,
+date/datetime picker); (d) kanban (cards, hover, groups, dashboard);
+(e) calendar — full dark design via FullCalendar's own `--fc-*`
+variables (verified in core `calendar_renderer.scss`) + explicit dark
+day/event rules (audit §5: 0 dark rules before); (f) pivot + graph +
+chart text; (g) activity view + Discuss/chatter (audit §5: 0 dark
+rules before); (h) modals/dialogs + alerts (functional colour kept as
+a 3px inline-start accent border); (i) buttons — Primary Teal,
+Secondary Mauve, Danger / Success / Warning (dark ink text on amber)
+ / Info keep their functional colours, Disabled muted, Hover / Active /
+Focus distinct in both modes.
+
+New tokens added in this phase (both modes): `--esy-teal-hover`,
+`--esy-mauve-hover`, `--esy-danger` / `--esy-danger-hover`,
+`--esy-success` / `--esy-success-hover`, `--esy-warning`, `--esy-info`,
+`--esy-on-warning` (#1a1d25, dark ink text on the amber warning
+button), `--esy-focus-ring`, `--esy-hover-bg`, `--esy-selected-bg`
+(Teal tint), `--esy-shadow`. Token definitions: 42 → 68.
+
+`!important` policy for Part 3: every Part 3 `!important` is marked
+`/* (!)` and exists only to beat an identical rescued `!important` in
+Part 2 on the same selector + property (Part 2 carries 126); the only
+other uses are marked `/* (!fc)` and beat FullCalendar's own library
+rules in the calendar section (Part 2 has no calendar rules). The only
+hard-coded hex in Part 3 code is `#ffffff` — white text on the
+coloured buttons and Mauve search facets. No behaviour, layout or DOM
+change (CSS only); no `direction`/`text-align` rule; logical
+properties only (`border-inline-start/end`).
+
 ## `!important` policy
 
 The rescued stylesheet carries 126 `!important` declarations, all

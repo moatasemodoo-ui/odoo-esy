@@ -1,8 +1,8 @@
 {
     "name": "Esy Theme (dark/light mode + Design Tokens)",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.2.0",
     "category": "Hidden",
-    "summary": "Owns the dark/light mode (rescued from the orphaned theme_light_dark into real files) and the central --esy-* Design Tokens (light + dark palettes). No visual change by itself: the rescued stylesheet is behaviour-equivalent to the old one, and the tokens are defined, not yet consumed by other views.",
+    "summary": "Owns the dark/light mode (rescued from the orphaned theme_light_dark into real files) and the central --esy-* Design Tokens (light + dark palettes). Phase 4: the core backend chrome (navbar, list/form/kanban/calendar/pivot/graph, activity + Discuss, modals, buttons) consumes the tokens in both modes.",
     "author": "Odoo.Esy",
     "license": "LGPL-3",
     "depends": ["web"],
