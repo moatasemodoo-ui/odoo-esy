@@ -2,7 +2,18 @@
 #
 # Usage (see README-INSTALL.md):
 #   cp .env.example .env     # then fill in REAL secrets, never commit .env
+#   ./tools/preflight.sh     # checks .env, ./connector and secrets
 #   docker compose up -d --build
+#   # WhatsApp connector only (after cloning ./connector):
+#   docker compose --profile whatsapp up -d --build
+#
+# FIX 2026-11-27 (critical):
+#   - web port is bound to 127.0.0.1 ONLY (was 0.0.0.0). Never expose
+#     8069 directly; put the Nginx/TLS reverse proxy in front (README §6).
+#   - connector is now opt-in via profile "whatsapp": a plain
+#     `docker compose up -d` no longer fails when ./connector is missing.
+#   - images are pinned (odoo:19.0-20261123, postgres:16.16) instead of
+#     floating 19.0 / 16 tags. Bump deliberately, after a pilot test.
 #
 # ALL secrets come from environment variables (${...}) — there are NO
 # hard-coded passwords in this file. If a variable is missing, Compose
@@ -32,12 +43,14 @@ name: odoo-esy
 
 services:
   web:
-    image: odoo:19.0
+    image: odoo:19.0-20261123
     depends_on:
       db:
         condition: service_healthy
     ports:
-      - "${ODOO_HTTP_PORT:-8069}:8069"
+      # FIX 2026-11-27: bind to localhost only. The previous mapping
+      # "${ODOO_HTTP_PORT:-8069}:8069" listened on 0.0.0.0 (all interfaces).
+      - "127.0.0.1:${ODOO_HTTP_PORT:-8069}:8069"
     environment:
       HOST: db
       PORT: "5432"
@@ -69,7 +82,7 @@ services:
       start_period: 60s
 
   db:
-    image: postgres:16
+    image: postgres:16.16
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -90,11 +103,19 @@ services:
     # mapping for db in production.
 
   connector:
-    # Default: build from a local clone of the connector repo.
-    # Clone it first: git clone https://github.com/FlousFlow/flousflow_whatsapp_connector.git ./connector
+    # FIX 2026-11-27: opt-in via profile. Without the profile this service
+    # is ignored, so `docker compose up -d` works with web+db only even
+    # when ./connector was never cloned. Enable it only after cloning:
+    #   git clone https://github.com/FlousFlow/flousflow_whatsapp_connector.git ./connector
+    #   docker compose --profile whatsapp up -d --build
     # The image name below is only the tag applied to the locally built image.
     # (Verified 2026-11-24: no published ghcr.io image exists — the connector
     # repo has no release workflow and no tags. Do NOT rely on pulling it.)
+    profiles:
+      - whatsapp
+    depends_on:
+      web:
+        condition: service_healthy
     build:
       context: ./connector
       dockerfile: Dockerfile
