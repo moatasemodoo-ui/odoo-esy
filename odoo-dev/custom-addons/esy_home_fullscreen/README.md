@@ -74,6 +74,57 @@ user: «لا تخليها صفحه فوق صفحه اريدها ثابته»).
   My Preferences directly; when it closes, the Launcher re-reads the
   settings so a change applies immediately.
 
+## Per-user Launcher background (19.0.1.6.0)
+
+- **Free colour choice, not presets:** each user has two background
+  settings on their own `res.users` record — Launcher Background
+  (Light Mode) and Launcher Background (Dark Mode) — in the same
+  Applications Page group in My Preferences. Each is a `Char` field
+  with Odoo 19's `color` widget: a native colour picker where the
+  user picks **any** colour they want (or types any hex value).
+  There is deliberately no preset list.
+- **One colour per mode:** the Launcher applies the field matching
+  the current mode (`<html data-theme-mode>`, watched live, so
+  switching dark/light while on the Launcher swaps the colour at
+  once). A light-mode colour never leaks into dark mode.
+- **Default:** both fields empty means "no choice" — the theme
+  default applies (light `#D9D6E7`, dark `#252A36`,
+  `--esy-bg-app-launcher`). A user who never sets a colour sees
+  exactly the current background.
+- **Scope:** the colour applies as an inline background on the page
+  root only — the area behind the app tiles. The tiles stay white
+  cards with their own icons, and no other page changes.
+- **Validation:** only hex colours (`#rgb`, `#rrggbb`, `#rrggbbaa`)
+  are accepted — server-side (`@api.constrains` + the getter drops
+  invalid values) and in the Launcher JS (same regex). A bad value
+  falls back to the default and never reaches a style.
+
+## Gradual App Size slider (19.0.1.7.0)
+
+- **Slider, not only presets:** each user has one App Size setting
+  on their own `res.users` record — `esy_launcher_size_pct`, a
+  percentage from **50 to 150, 100 = the current Medium size** (the
+  default). In My Preferences it is a real slider (widget
+  `esy_slider`, a native `<input type="range">` in steps of 5, with
+  the value shown as e.g. `115%`). Odoo 19 core has no slider widget,
+  so this module defines its own tiny one (`slider_field.js` +
+  `slider_field.xml`, modelled on core's `ColorField`).
+- **How the size maps:** the Launcher applies the percentage as the
+  CSS variable `--esy-launcher-scale` on the page root
+  (percentage / 100, e.g. 70% → 0.7, 100% → 1, 130% → 1.3), and the
+  icon, tile, app name and gaps all scale from that ONE variable:
+  icon 88px × scale (70% → 62px, 150% → 132px), tile column
+  130px × scale, label 14px × scale (never below 11px), gaps
+  28×16px × scale. Everything stays proportionate at every value.
+- **Presets are shortcuts only:** App Size Preset (Small / Medium /
+  Large radio) just moves the slider — Small 70, Medium 100, Large
+  130. Dragging the slider moves the preset to the nearest value.
+  The old four per-dimension size fields are kept in the model and
+  kept in sync by onchanges, but no longer shown or used.
+- **Validation:** the percentage is constrained to 50–150
+  server-side and clamped in the getter and in the Launcher JS, so
+  a bad value falls back to 100 (Medium) and never breaks the page.
+
 How it works (proven from Odoo 19 core, no core change):
 
 - `/odoo/index` IS a real route: core `Home.web_client` serves

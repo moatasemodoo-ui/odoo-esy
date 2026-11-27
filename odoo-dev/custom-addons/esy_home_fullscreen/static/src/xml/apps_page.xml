@@ -13,7 +13,7 @@
          components, so they behave exactly like the top bar.
          Below it, the grid of all applications. -->
     <t t-name="esy_home_fullscreen.AppsPage">
-        <div class="o_esy_apps_page_root" t-att-class="sizeClasses">
+        <div class="o_esy_apps_page_root" t-att-class="sizeClasses" t-att-style="rootStyle">
             <div class="o_esy_apps_topbar">
                 <!-- Launcher settings: opens My Preferences, where the
                      per-user size settings live (see apps_page.js). -->

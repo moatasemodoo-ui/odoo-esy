@@ -24,11 +24,29 @@
             <xpath expr="//group[@name='other_preferences']" position="inside">
                 <group string="Applications Page" name="esy_launcher_settings">
                     <div class="text-muted" colspan="2">Tip: dark / light mode is switched from the account menu.</div>
-                    <field name="esy_launcher_icon_size" widget="radio" options="{'horizontal': true}"/>
-                    <field name="esy_launcher_tile_size" widget="radio" options="{'horizontal': true}"/>
-                    <field name="esy_launcher_font_size" widget="radio" options="{'horizontal': true}"/>
-                    <field name="esy_launcher_spacing" widget="radio" options="{'horizontal': true}"/>
+                    <!-- App size, GRADUAL: one slider (50-150%, 100% = the
+                         current Medium size) drives icon, tile, label and
+                         gaps together, so they stay proportionate. The
+                         S/M/L preset below is a convenience only: picking
+                         it just moves the slider (Small 70 / Medium 100 /
+                         Large 130); dragging the slider moves the preset
+                         to the nearest value. The old four per-dimension
+                         size fields are kept in the model (and kept in
+                         sync) but no longer shown here. -->
+                    <field name="esy_launcher_size_preset" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_size_pct" widget="esy_slider"/>
                     <field name="esy_launcher_columns" widget="radio" options="{'horizontal': true}"/>
+                    <!-- Launcher background: a FREE colour picker (Odoo 19
+                         `color` widget = native colour picker, any colour
+                         the user chooses — no preset list). One field per
+                         mode, so a light-mode colour never leaks into dark
+                         mode. Empty = theme default (light #D9D6E7 /
+                         dark #252A36). Applies to the page background
+                         behind the app tiles only; the tiles stay white
+                         cards with their own icons. -->
+                    <field name="esy_launcher_bg_light" widget="color"/>
+                    <field name="esy_launcher_bg_dark" widget="color"/>
+                    <div class="text-muted" colspan="2">Size: drag the slider (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Background: pick any colour for each mode, or leave a field empty to keep the theme default for that mode.</div>
                 </group>
             </xpath>
         </field>
@@ -42,11 +60,29 @@
             <xpath expr="//group[@name='other_preferences']" position="inside">
                 <group string="Applications Page" name="esy_launcher_settings">
                     <div class="text-muted" colspan="2">Tip: dark / light mode is switched from the account menu.</div>
-                    <field name="esy_launcher_icon_size" widget="radio" options="{'horizontal': true}"/>
-                    <field name="esy_launcher_tile_size" widget="radio" options="{'horizontal': true}"/>
-                    <field name="esy_launcher_font_size" widget="radio" options="{'horizontal': true}"/>
-                    <field name="esy_launcher_spacing" widget="radio" options="{'horizontal': true}"/>
+                    <!-- App size, GRADUAL: one slider (50-150%, 100% = the
+                         current Medium size) drives icon, tile, label and
+                         gaps together, so they stay proportionate. The
+                         S/M/L preset below is a convenience only: picking
+                         it just moves the slider (Small 70 / Medium 100 /
+                         Large 130); dragging the slider moves the preset
+                         to the nearest value. The old four per-dimension
+                         size fields are kept in the model (and kept in
+                         sync) but no longer shown here. -->
+                    <field name="esy_launcher_size_preset" widget="radio" options="{'horizontal': true}"/>
+                    <field name="esy_launcher_size_pct" widget="esy_slider"/>
                     <field name="esy_launcher_columns" widget="radio" options="{'horizontal': true}"/>
+                    <!-- Launcher background: a FREE colour picker (Odoo 19
+                         `color` widget = native colour picker, any colour
+                         the user chooses — no preset list). One field per
+                         mode, so a light-mode colour never leaks into dark
+                         mode. Empty = theme default (light #D9D6E7 /
+                         dark #252A36). Applies to the page background
+                         behind the app tiles only; the tiles stay white
+                         cards with their own icons. -->
+                    <field name="esy_launcher_bg_light" widget="color"/>
+                    <field name="esy_launcher_bg_dark" widget="color"/>
+                    <div class="text-muted" colspan="2">Size: drag the slider (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Background: pick any colour for each mode, or leave a field empty to keep the theme default for that mode.</div>
                 </group>
             </xpath>
         </field>

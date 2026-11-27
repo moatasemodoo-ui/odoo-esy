@@ -27,15 +27,24 @@
  * keyboard focus shows the Teal focus ring.
  *
  * PER-USER SIZES: the Launcher reads the current user's settings from
- * res.users (fields esy_launcher_*_size / esy_launcher_columns,
- * edited in My Preferences) and applies them as classes on the page
- * root (see apps_page.js). Medium / Automatic is the default, and the
- * base rules below ARE the Medium values, so the page looks right
- * even before the settings load:
- *   .o_esy_size_icon_s/m/l   — icon 64 / 88 / 112 px
- *   .o_esy_size_tile_s/m/l   — tile padding + grid column width
- *   .o_esy_size_font_s/m/l   — app-name font 12 / 14 / 16 px
- *   .o_esy_size_gap_s/m/l    — grid gaps 16x10 / 28x16 / 40x24 px
+ * res.users (field esy_launcher_size_pct, 50–150%, edited with a slider
+ * in My Preferences, plus esy_launcher_columns) and applies them on the
+ * page root (see apps_page.js): the GRADUAL size as the CSS variable
+ * --esy-launcher-scale (100% = 1 = Medium, the default) and the Apps
+ * per Row as a class. ONE variable drives icon, tile, label and gaps
+ * together, so they stay proportionate at every slider value — no
+ * overlap, no cut-off names. The app-name font is clamped to at least
+ * 11px, so even the smallest slider value stays readable. The S/M/L
+ * size classes below only SET that same variable (Small 0.7 / Medium 1
+ * / Large 1.3) as a fallback: the inline variable apps_page.js sets on
+ * the root always wins over a class rule for the same custom property,
+ * so the exact slider value applies, and the classes keep the applied
+ * state explicit in the DOM.
+ *   .o_esy_size_icon_s/m/l   — fallback scale 0.7 / 1 / 1.3
+ *   .o_esy_size_tile_s/m/l   — same (all four dimensions share the
+ *     one scale, so they can never disagree)
+ *   .o_esy_size_font_s/m/l   — same
+ *   .o_esy_size_gap_s/m/l    — same
  *   .o_esy_cols_auto/4..8     — apps per row (auto = by screen width;
  *     fixed counts only apply above 640px, so small screens never
  *     squeeze the tiles)
@@ -125,8 +134,19 @@ html.o_esy_apps_page .o_main_navbar {
  * The root IS the scroll container: core .o_action is a fixed-height
  * flex column with overflow:hidden, so the page must scroll itself.
  * The strip sticks to the top while the grid scrolls beneath it.
- * Background is the Launcher token: light #D9D6E7, dark #252A36. */
+ * Background is the Launcher token: light #D9D6E7, dark #252A36.
+ * PER-USER BACKGROUND: when the current user chose a colour for the
+ * current mode (My Preferences → Applications Page → background
+ * colour picker, any colour), apps_page.js sets it as an inline
+ * background-color on this root (t-att-style="rootStyle"). An inline
+ * style wins over this token rule, but ONLY on this page root — the
+ * tiles keep their own card surface and no other page is touched.
+ * When the user chose nothing, no inline style is set and this token
+ * rule applies unchanged.
+ * --esy-launcher-scale (default 1 = Medium) is the gradual size:
+ * apps_page.js sets it inline from the user's slider percentage. */
 .o_esy_apps_page_root {
+    --esy-launcher-scale: 1;
     height: 100%;
     min-height: 100%;
     display: flex;
@@ -246,8 +266,8 @@ html.o_esy_apps_page .o_main_navbar {
 .o_esy_apps_grid {
     flex: 1 1 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 28px 16px;
+    grid-template-columns: repeat(auto-fill, minmax(calc(130px * var(--esy-launcher-scale, 1)), 1fr));
+    gap: calc(28px * var(--esy-launcher-scale, 1)) calc(16px * var(--esy-launcher-scale, 1));
     width: 100%;
     max-width: 1080px;
     margin: 0 auto;
@@ -265,12 +285,12 @@ html.o_esy_apps_page .o_main_navbar {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: calc(10px * var(--esy-launcher-scale, 1));
     background: var(--esy-card-bg);
     border: 1px solid var(--esy-border);
     border-radius: 16px;
     box-shadow: var(--esy-shadow);
-    padding: 16px 8px 14px;
+    padding: calc(16px * var(--esy-launcher-scale, 1)) calc(8px * var(--esy-launcher-scale, 1)) calc(14px * var(--esy-launcher-scale, 1));
     cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
@@ -298,9 +318,9 @@ html.o_esy_apps_page .o_main_navbar {
 }
 
 .o_esy_app_icon {
-    width: 88px;
-    height: 88px;
-    border-radius: 18px;
+    width: calc(88px * var(--esy-launcher-scale, 1));
+    height: calc(88px * var(--esy-launcher-scale, 1));
+    border-radius: calc(18px * var(--esy-launcher-scale, 1));
     object-fit: cover;
 }
 
@@ -310,7 +330,9 @@ html.o_esy_apps_page .o_main_navbar {
  * (break-word) and are never cut off. */
 .o_esy_app_name {
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 14px;
+    /* Gradual size, clamped: 14px at 100%, but never below 11px, so
+     * the smallest slider value (50%) still leaves readable names. */
+    font-size: max(11px, calc(14px * var(--esy-launcher-scale, 1)));
     font-weight: 500;
     line-height: 1.3;
     /*!rtl:begin:ignore*/
@@ -323,59 +345,52 @@ html.o_esy_apps_page .o_main_navbar {
 
 /* --- Per-user sizes (classes set by apps_page.js from the current
  * user's res.users settings; Medium / Automatic = the base rules
- * above, so these classes only change what differs). --- */
+ * above, so these classes only change what differs). ---
+ *
+ * The S/M/L classes only SET the --esy-launcher-scale variable
+ * (Small 0.7 / Medium 1 / Large 1.3) as a fallback: the inline
+ * variable apps_page.js sets on the page root from the exact slider
+ * percentage always wins over a class rule for the same custom
+ * property on the same element, so the gradual slider value applies
+ * (e.g. 115% → 1.15, between Medium and Large). All four dimensions
+ * share the one variable, so icon, tile, label and gaps can never
+ * disagree. The base rules above ARE the Medium values
+ * (scale 1: icon 88px, tile minmax 130px, label 14px, gaps 28x16). */
 
-/* Icon size: Small 64px / Medium 88px (base) / Large 112px. */
-.o_esy_size_icon_s .o_esy_app_icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
+/* Size fallback scale: Small 0.7 / Medium 1 / Large 1.3. */
+.o_esy_size_icon_s,
+.o_esy_size_tile_s,
+.o_esy_size_font_s,
+.o_esy_size_gap_s {
+    --esy-launcher-scale: 0.7;
 }
 
-.o_esy_size_icon_l .o_esy_app_icon {
-    width: 112px;
-    height: 112px;
-    border-radius: 22px;
+.o_esy_size_icon_m,
+.o_esy_size_tile_m,
+.o_esy_size_font_m,
+.o_esy_size_gap_m {
+    --esy-launcher-scale: 1;
 }
 
-/* Tile size: width (grid column) + height (padding + icon/label gap),
- * keeping the icon proportionate inside the tile. */
-.o_esy_size_tile_s .o_esy_apps_grid {
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+.o_esy_size_icon_l,
+.o_esy_size_tile_l,
+.o_esy_size_font_l,
+.o_esy_size_gap_l {
+    --esy-launcher-scale: 1.3;
 }
 
-.o_esy_size_tile_s .o_esy_app {
-    padding: 10px 6px 10px;
-    gap: 8px;
+/* --- App Size slider (Preferences form) ---
+ * The native range input of the esy_slider field widget: tint it with
+ * the theme Teal so the slider matches the backend. Plain HTML
+ * control, no directional rules, so RTL/LTR are identical. */
+.o_esy_slider_input {
+    accent-color: var(--esy-teal);
 }
 
-.o_esy_size_tile_l .o_esy_apps_grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-}
-
-.o_esy_size_tile_l .o_esy_app {
-    padding: 20px 10px 18px;
-    gap: 12px;
-}
-
-/* App-name font size: Small 12px / Medium 14px (base) / Large 16px. */
-.o_esy_size_font_s .o_esy_app_name {
-    font-size: 12px;
-}
-
-.o_esy_size_font_l .o_esy_app_name {
-    font-size: 16px;
-}
-
-/* Spacing: horizontal + vertical gaps between tiles.
- * Small (compact) 16px/10px / Medium 28px/16px (base) /
- * Large (spacious) 40px/24px. */
-.o_esy_size_gap_s .o_esy_apps_grid {
-    gap: 16px 10px;
-}
-
-.o_esy_size_gap_l .o_esy_apps_grid {
-    gap: 40px 24px;
+.o_esy_slider_value {
+    min-width: 3ch;
+    font-weight: 600;
+    color: var(--esy-text);
 }
 
 /* Columns: fixed apps-per-row. Only above 640px — on small screens

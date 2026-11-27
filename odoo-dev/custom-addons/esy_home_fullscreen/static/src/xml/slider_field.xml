@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- Esy Slider field widget (see slider_field.js): a native range
+         input (50–150, step 5) with the current value shown as a
+         percentage next to it. The range input is a plain HTML control,
+         so it needs no directional rules: it renders the same in RTL
+         (Arabic) and LTR (English). -->
+    <t t-name="esy_home_fullscreen.EsySliderField">
+        <div class="o_esy_slider_field d-flex align-items-center gap-2">
+            <span t-if="props.readonly" t-esc="displayLabel"/>
+            <t t-else="">
+                <input type="range" min="50" max="150" step="5"
+                    class="o_esy_slider_input flex-grow-1"
+                    t-att-value="state.display"
+                    t-att-aria-label="displayLabel"
+                    t-on-input="onInput" t-on-change="onChange"/>
+                <span class="o_esy_slider_value" t-esc="displayLabel"/>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -19,8 +19,8 @@ msgstr "صفحة التطبيقات الثابتة (صفحة مستقلة حقي
 
 #. module: esy_home_fullscreen
 #: model:ir.module.module,summary:base.module_esy_home_fullscreen
-msgid "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock, chat, activity and account icons in a WordPress-style top bar and the app tiles below with a clear top gap; the page scrolls when there are more apps than fit, and the tile labels are theme-aware (readable in dark and light mode); inner pages keep the normal top bar. Launcher redesign: real card tiles on the --esy-* tokens (light #D9D6E7 / dark #252A36 background), hover lift + Teal border and press effect, and per-user size settings (icon / tile / font / spacing / columns, Medium default) in My Preferences."
-msgstr "قائمة التطبيقات صفحة ثابتة مستقلة حقيقية في /odoo/index (وليست طبقة فوق صفحة): تفتح تلقائياً عند تسجيل الدخول، وزر التطبيقات يعود إليها دائماً، وتظهر أيقونات الشعار والساعة والمحادثة والنشاط والحساب في الأعلى وبطاقات التطبيقات في الأسفل مع مساحة علوية واضحة؛ والصفحة تتمرر عند وجود تطبيقات أكثر مما يتسع للشاشة، وأسماء التطبيقات تتبع ألوان النظام (مقروءة في الوضع الداكن والفاتح)؛ والصفحات الداخلية تحتفظ بالشريط العلوي العادي. تصميم جديد لصفحة التطبيقات: بطاقات حقيقية بألوان النظام (خلفية فاتحة #D9D6E7 / داكنة #252A36)، وتأثير رفع عند التحويم وحد بلون تركوازي وتأثير ضغط، وإعدادات حجم لكل مستخدم (الأيقونة / البطاقة / الخط / التباعد / الأعمدة، والمتوسط هو الافتراضي) في «تفضيلاتي»."
+msgid "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock, chat, activity and account icons in a WordPress-style top bar and the app tiles below with a clear top gap; the page scrolls when there are more apps than fit, and the tile labels are theme-aware (readable in dark and light mode); inner pages keep the normal top bar. Launcher redesign: real card tiles on the --esy-* tokens (light #D9D6E7 / dark #252A36 background), hover lift + Teal border and press effect, and per-user appearance settings in My Preferences: a gradual App Size slider (50-150%, 100% = Medium) with Small/Medium/Large presets that just move the slider, and a per-user Launcher background colour (free colour picker, any colour, one per mode, empty = theme default)."
+msgstr "قائمة التطبيقات صفحة ثابتة مستقلة حقيقية في /odoo/index (وليست طبقة فوق صفحة): تفتح تلقائياً عند تسجيل الدخول، وزر التطبيقات يعود إليها دائماً، وتظهر أيقونات الشعار والساعة والمحادثة والنشاط والحساب في الأعلى وبطاقات التطبيقات في الأسفل مع مساحة علوية واضحة؛ والصفحة تتمرر عند وجود تطبيقات أكثر مما يتسع للشاشة، وأسماء التطبيقات تتبع ألوان النظام (مقروءة في الوضع الداكن والفاتح)؛ والصفحات الداخلية تحتفظ بالشريط العلوي العادي. تصميم جديد لصفحة التطبيقات: بطاقات حقيقية بألوان النظام (خلفية فاتحة #D9D6E7 / داكنة #252A36)، وتأثير رفع عند التحويم وحد بلون تركوازي وتأثير ضغط، وإعدادات مظهر لكل مستخدم في «تفضيلاتي»: منزلق تدريجي لحجم التطبيقات (50-150%، و100% تعني المتوسط) مع اختصارات صغير/متوسط/كبير تحرك المنزلق فقط، ولون خلفية لصفحة التطبيقات لكل مستخدم (منتقي ألوان حر، أي لون، لون لكل وضع، والفارغ يعني لون النظام الافتراضي)."
 
 #. module: esy_home_fullscreen
 #. odoo-javascript
@@ -60,9 +60,50 @@ msgid "Apps per Row"
 msgstr "عدد التطبيقات في الصف"
 
 #. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_size_pct
+msgid "App Size"
+msgstr "حجم التطبيقات"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_size_preset
+msgid "App Size Preset"
+msgstr "حجم التطبيقات (اختصار)"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_size_pct
+msgid "Size of the apps on the Applications page, as a percentage. 100% is the current (Medium) size; 50 is the smallest, 150 the largest. Drag the slider to fine-tune it step by step."
+msgstr "حجم التطبيقات في صفحة التطبيقات، كنسبة مئوية. 100% هي الحجم الحالي (المتوسط)؛ و50 هو الأصغر و150 هو الأكبر. اسحب المنزلق لضبطه خطوة بخطوة."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_size_preset
+msgid "Shortcut for the App Size slider: Small sets it to 70%, Medium to 100%, Large to 130%."
+msgstr "اختصار لمنزلق حجم التطبيقات: صغير يضبطه على 70%، ومتوسط على 100%، وكبير على 130%."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_bg_light
+msgid "Launcher Background (Light Mode)"
+msgstr "خلفية صفحة التطبيقات (الوضع الفاتح)"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_bg_dark
+msgid "Launcher Background (Dark Mode)"
+msgstr "خلفية صفحة التطبيقات (الوضع الداكن)"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_bg_light
+msgid "Background colour of the Applications page in light mode. Pick any colour. Leave empty to use the theme default (#D9D6E7)."
+msgstr "لون خلفية صفحة التطبيقات في الوضع الفاتح. اختر أي لون تريده. اتركه فارغاً لاستخدام لون النظام الافتراضي (#D9D6E7)."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_bg_dark
+msgid "Background colour of the Applications page in dark mode. Pick any colour. Leave empty to use the theme default (#252A36)."
+msgstr "لون خلفية صفحة التطبيقات في الوضع الداكن. اختر أي لون تريده. اتركه فارغاً لاستخدام لون النظام الافتراضي (#252A36)."
+
+#. module: esy_home_fullscreen
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_icon_size__small
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_tile_size__small
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_font_size__small
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_size_preset__small
 msgid "Small"
 msgstr "صغير"
 
@@ -70,6 +111,7 @@ msgstr "صغير"
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_icon_size__medium
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_tile_size__medium
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_font_size__medium
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_size_preset__medium
 msgid "Medium"
 msgstr "متوسط"
 
@@ -77,6 +119,7 @@ msgstr "متوسط"
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_icon_size__large
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_tile_size__large
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_font_size__large
+#: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_size_preset__large
 msgid "Large"
 msgstr "كبير"
 
@@ -111,3 +154,9 @@ msgstr "صفحة التطبيقات"
 #: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_simple_modif_launcher
 msgid "Tip: dark / light mode is switched from the account menu."
 msgstr "تلميح: يتم التبديل بين الوضع الداكن والفاتح من قائمة الحساب."
+
+#. module: esy_home_fullscreen
+#: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_launcher
+#: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_simple_modif_launcher
+msgid "Size: drag the slider (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Background: pick any colour for each mode, or leave a field empty to keep the theme default for that mode."
+msgstr "الحجم: اسحب المنزلق (50%–150%، و100% تعني الحجم الحالي) أو اختر اختصاراً — الاختصار يحرك المنزلق فقط. الخلفية: اختر أي لون لكل وضع، أو اترك الحقل فارغاً للاحتفاظ بلون النظام الافتراضي لذلك الوضع."

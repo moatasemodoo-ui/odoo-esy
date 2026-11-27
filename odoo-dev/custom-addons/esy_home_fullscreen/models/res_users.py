@@ -1,4 +1,45 @@
+import re
+
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
+
+# A valid Launcher background colour: a hex colour only (#rgb, #rrggbb
+# or #rrggbbaa — exactly what Odoo 19's `color` widget produces from its
+# native <input type="color"> picker, and what a user can also type by
+# hand). Anything else is rejected: the getter below drops it and the
+# page falls back to the theme default, so a bad value can never break
+# the page or be injected raw into a style.
+_ESY_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+
+
+def _esy_clean_color(value):
+    """Return a valid hex colour (lower-cased) or False.
+
+    Empty / missing values return False too: empty means "no choice",
+    i.e. use the theme default. Used both by the constraint (which
+    rejects a bad stored value) and by esy_get_launcher_settings()
+    (which silently falls back to the default for a bad value, e.g.
+    one written before this validation existed).
+    """
+    if not value or not isinstance(value, str):
+        return False
+    value = value.strip().lower()
+    return value if _ESY_COLOR_RE.match(value) else False
+
+
+def _esy_clean_size_pct(value):
+    """Return a valid Launcher size percentage (50–150) or 100.
+
+    100 is the Medium default — the current size. Used by
+    esy_get_launcher_settings() so a missing, non-numeric or
+    out-of-range stored value falls back to today's size instead of
+    breaking the page.
+    """
+    try:
+        pct = int(value)
+    except (TypeError, ValueError):
+        return 100
+    return max(50, min(150, pct))
 
 
 class ResUsers(models.Model):
@@ -16,6 +57,9 @@ class ResUsers(models.Model):
     # (an @api.model method, the same pattern as core res.users.action_get
     # which the user menu calls via orm.call to open My Preferences) and
     # applies them as CSS classes on the page root (see apps_page.js).
+    # The background colours (esy_launcher_bg_light / _dark, below) are
+    # read by the same method and applied as an inline background on
+    # the page root only — the tiles keep their own card surface.
     # The settings are edited in My Preferences (and in the Users form):
     # views/res_users_views.xml adds them to the Preferences page group
     # "other_preferences" — the group Odoo 19 core marks "meant to be
@@ -61,6 +105,130 @@ class ResUsers(models.Model):
         "Automatic distributes them by screen width.",
     )
 
+    # --- Applications page (Launcher, /odoo/index) background colours ---
+    # FREE colour choice, per user, per mode — NOT a preset list. The
+    # user asked for «مع التكم ب الثيم اي لون اختر» ("with the theme
+    # control, any colour I choose"): each field uses Odoo 19's `color`
+    # widget (addons/web static/src/views/fields/color/color_field.js —
+    # supportedTypes ["char"], a native <input type="color"> picker that
+    # lets the user pick ANY colour, plus typing any hex value). There
+    # are deliberately NO preset colours: presets would limit the user
+    # to a fixed list, which is exactly what he rejected.
+    # Two fields, one per mode, because one colour rarely suits both:
+    # a light lavender that looks good in light mode can be unreadable
+    # in dark mode (and vice versa). The Launcher applies the field
+    # matching the CURRENT mode (see apps_page.js), so the two modes
+    # never confuse each other. Empty (the default) means "no choice":
+    # the theme default applies — light #D9D6E7, dark #252A36
+    # (--esy-bg-app-launcher in esy_theme) — so a user who never sets
+    # a colour sees exactly the current background.
+    esy_launcher_bg_light = fields.Char(
+        string="Launcher Background (Light Mode)",
+        help="Background colour of the Applications page in light mode. "
+        "Pick any colour. Leave empty to use the theme default (#D9D6E7).",
+    )
+    esy_launcher_bg_dark = fields.Char(
+        string="Launcher Background (Dark Mode)",
+        help="Background colour of the Applications page in dark mode. "
+        "Pick any colour. Leave empty to use the theme default (#252A36).",
+    )
+
+    # --- Applications page (Launcher, /odoo/index) size, GRADUAL ---
+    # ONE number drives the whole Launcher size: esy_launcher_size_pct,
+    # a percentage from 50 to 150, 100 = the current Medium size (the
+    # default — a user who never touches it sees exactly today's size).
+    # The user asked for «والتحكم في الحجم من ب التدريج» ("control the
+    # size gradually"): a SLIDER in My Preferences (widget "esy_slider",
+    # a native <input type="range"> — Odoo 19 core has NO slider widget,
+    # so this module defines its own tiny one, static/src/js/
+    # slider_field.js, modelled on core's ColorField), so he can
+    # fine-tune the size step by step instead of only Small/Medium/
+    # Large. The Launcher reads the number through
+    # esy_get_launcher_settings() and applies it as the CSS variable
+    # --esy-launcher-scale on the page root (see apps_page.js):
+    # icon, tile, label and gaps all scale from that ONE variable, so
+    # they stay proportionate at every value — no overlap, no cut-off
+    # names. The app-name font is clamped to at least 11px in CSS, so
+    # even the smallest slider value stays readable.
+    # The old four per-dimension Selection fields (icon/tile/font/
+    # spacing, Phase 4) are KEPT in the model for compatibility and are
+    # kept in sync by the onchanges below, but they are no longer shown
+    # in the view and no longer drive the page: one gradual control
+    # replaces four separate presets. The S/M/L preset below is a
+    # convenience ONLY: picking it just moves the slider (Small 70,
+    # Medium 100, Large 130); dragging the slider moves the preset to
+    # the nearest value. Saved per user on res.users, like the other
+    # appearance settings — NOT ir.config_parameter.
+    esy_launcher_size_pct = fields.Integer(
+        string="App Size",
+        default=100,
+        help="Size of the apps on the Applications page, as a percentage. "
+        "100% is the current (Medium) size; 50 is the smallest, 150 the "
+        "largest. Drag the slider to fine-tune it step by step.",
+    )
+    esy_launcher_size_preset = fields.Selection(
+        [("small", "Small"), ("medium", "Medium"), ("large", "Large")],
+        string="App Size Preset",
+        default="medium",
+        help="Shortcut for the App Size slider: Small sets it to 70%, "
+        "Medium to 100%, Large to 130%.",
+    )
+
+    @api.constrains("esy_launcher_size_pct")
+    def _check_esy_launcher_size_pct(self):
+        for user in self:
+            pct = user.esy_launcher_size_pct
+            if pct is not False and pct is not None and not 50 <= pct <= 150:
+                raise ValidationError(
+                    self.env._("App Size must be between 50% and 150%.")
+                )
+
+    @api.onchange("esy_launcher_size_preset")
+    def _onchange_esy_launcher_size_preset(self):
+        # A preset is only a shortcut: it moves the slider (and keeps
+        # the old per-dimension fields in sync, for compatibility).
+        preset = self.esy_launcher_size_preset
+        if preset in ("small", "medium", "large"):
+            self.esy_launcher_size_pct = {"small": 70, "medium": 100, "large": 130}[preset]
+            self._esy_sync_legacy_size_fields(preset)
+
+    @api.onchange("esy_launcher_size_pct")
+    def _onchange_esy_launcher_size_pct(self):
+        # Dragging the slider moves the preset to the nearest value
+        # (and keeps the old per-dimension fields in sync).
+        pct = self.esy_launcher_size_pct
+        if pct is not False and pct is not None:
+            preset = "small" if pct <= 85 else ("medium" if pct <= 115 else "large")
+            self.esy_launcher_size_preset = preset
+            self._esy_sync_legacy_size_fields(preset)
+
+    def _esy_sync_legacy_size_fields(self, preset):
+        """Keep the Phase 4 per-dimension size fields on the preset.
+
+        They no longer drive the page (the slider does), but keeping
+        them in sync means old data never contradicts the slider.
+        """
+        for fname in (
+            "esy_launcher_icon_size",
+            "esy_launcher_tile_size",
+            "esy_launcher_font_size",
+            "esy_launcher_spacing",
+        ):
+            setattr(self, fname, preset)
+
+    @api.constrains("esy_launcher_bg_light", "esy_launcher_bg_dark")
+    def _check_esy_launcher_bg(self):
+        for user in self:
+            for fname in ("esy_launcher_bg_light", "esy_launcher_bg_dark"):
+                value = getattr(user, fname)
+                if value and not _esy_clean_color(value):
+                    raise ValidationError(
+                        self.env._(
+                            "Launcher background must be a hex colour "
+                            "(e.g. #D9D6E7), or left empty for the default."
+                        )
+                    )
+
     @api.model
     def esy_get_launcher_settings(self):
         """Return the current user's Applications-page size settings.
@@ -78,6 +246,16 @@ class ResUsers(models.Model):
             "font_size": user.esy_launcher_font_size or "medium",
             "spacing": user.esy_launcher_spacing or "medium",
             "columns": user.esy_launcher_columns or "auto",
+            # Background colours: a valid hex colour, or None (= use the
+            # theme default for that mode). An invalid stored value is
+            # dropped here — never returned to the browser — so it can
+            # never be injected into a style.
+            "bg_light": _esy_clean_color(user.esy_launcher_bg_light) or None,
+            "bg_dark": _esy_clean_color(user.esy_launcher_bg_dark) or None,
+            # Gradual size: a percentage 50–150, 100 = Medium (the
+            # current size). A missing/out-of-range value falls back to
+            # 100, so the page never breaks on an empty or old record.
+            "size_pct": _esy_clean_size_pct(user.esy_launcher_size_pct),
         }
         allowed_sizes = ("small", "medium", "large")
         for key in ("icon_size", "tile_size", "font_size", "spacing"):

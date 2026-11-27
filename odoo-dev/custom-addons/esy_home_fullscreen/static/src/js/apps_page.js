@@ -77,25 +77,65 @@ import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
 
 // Per-user Launcher sizes (see home_fullscreen.css for the classes):
-// the page reads the CURRENT user's settings from res.users (fields
-// esy_launcher_*_size / esy_launcher_columns, edited in My Preferences
-// — the Preferences page of the res.users form) through the @api.model
-// method res.users.esy_get_launcher_settings (the same orm.call pattern
-// core res.users.action_get uses, which the user menu calls to open My
+// the page reads the CURRENT user's settings from res.users — the
+// GRADUAL size percentage (field esy_launcher_size_pct, 50–150,
+// 100 = Medium) and Apps per Row (esy_launcher_columns), edited in My
+// Preferences — through the @api.model method
+// res.users.esy_get_launcher_settings (the same orm.call pattern core
+// res.users.action_get uses, which the user menu calls to open My
 // Preferences). The settings live on the user's own record, so changing
 // one user's sizes never affects another user. Medium / Automatic is
 // the default: if the call fails or returns nothing, the page keeps the
 // base (Medium) rules and still works. The gear button in the top strip
 // opens My Preferences, where the settings live; dark / light mode is
 // NOT duplicated here — it stays in the account (user) menu.
+//
+// Per-user Launcher BACKGROUND (fields esy_launcher_bg_light /
+// esy_launcher_bg_dark, same method, same Preferences group): a FREE
+// colour choice per mode — the user picks ANY colour with Odoo 19's
+// `color` widget (native colour picker), not a preset list. Empty
+// (= null from the server) means "no choice": no inline style is set
+// and the theme default applies (light #D9D6E7 / dark #252A36, the
+// --esy-bg-app-launcher token). The colour is applied as an inline
+// background on the page root ONLY — the tiles keep their own card
+// surface and icons, and no other page is touched. The current mode is
+// read from <html data-theme-mode> (set by esy_home_search theme_menu.js
+// from localStorage["odoo_theme_mode"], default "light") and watched
+// with a MutationObserver, so switching dark/light while ON the
+// Launcher swaps to that mode's colour immediately, with no reload.
+// The colour is validated here too (hex only): an invalid value is
+// dropped and the default applies, so user input is never injected
+// raw into a style.
+const COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+function _currentMode() {
+    const mode =
+        document.documentElement.getAttribute("data-theme-mode") ||
+        (window.localStorage && window.localStorage.getItem("odoo_theme_mode")) ||
+        "light";
+    return mode === "dark" ? "dark" : "light";
+}
 const SIZE_DEFAULTS = {
     icon_size: "medium",
     tile_size: "medium",
     font_size: "medium",
     spacing: "medium",
     columns: "auto",
+    bg_light: null,
+    bg_dark: null,
+    // Gradual size: percentage 50–150, 100 = the current Medium size.
+    size_pct: 100,
 };
-const SIZE_LETTER = { small: "s", medium: "m", large: "l" };
+// Nearest S/M/L preset for a percentage (slider 50–150): the size
+// classes below are emitted from the slider value, so the DOM still
+// shows the Phase 4 classes and the CSS fallback scale matches.
+const SIZE_PCT_LETTER = (pct) => (pct <= 85 ? "s" : pct <= 115 ? "m" : "l");
+function _cleanSizePct(raw) {
+    const pct = typeof raw === "number" ? Math.round(raw) : parseInt(raw, 10);
+    if (Number.isNaN(pct)) {
+        return 100;
+    }
+    return Math.max(50, Math.min(150, pct));
+}
 // (exactly like the NavBar: registry ascending, then reversed). In the
 // user's Arabic RTL interface the strip therefore reads left-to-right
 // as [account, brand, activity, chat, clock] — the same as the normal
@@ -119,23 +159,36 @@ export class EsyAppsPage extends Component {
         this.menuService = useService("menu");
         this.ormService = useService("orm");
         this.actionService = useService("action");
-        this.state = useState({ settings: null });
+        this.state = useState({ settings: null, mode: _currentMode() });
         this.systrayRegistry = registry.category("systray");
         this._onSystrayUpdate = () => this.render();
         this.systrayRegistry.addEventListener("UPDATE", this._onSystrayUpdate);
         this.env.bus.addEventListener("MENUS:APP-CHANGED", this._onSystrayUpdate);
+        // Watch the mode attribute: switching dark/light while on the
+        // Launcher must swap to that mode's background colour at once.
+        this._modeObserver = new MutationObserver(() => {
+            const mode = _currentMode();
+            if (mode !== this.state.mode) {
+                this.state.mode = mode;
+            }
+        });
         onMounted(() => {
             // Hide the normal top bar while this fixed page is active.
             // Inner app pages never get this class, so they keep it.
             document.documentElement.classList.add("o_esy_apps_page");
             // The old overlay must never leave its "open" class behind.
             document.documentElement.classList.remove("o_tld_home_open");
+            this._modeObserver.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ["data-theme-mode"],
+            });
             // Load the current user's Launcher sizes (Medium defaults
             // until they arrive — the base CSS rules ARE the Medium
             // values, so nothing flashes or shifts).
             this._loadSettings();
         });
         onWillUnmount(() => {
+            this._modeObserver.disconnect();
             document.documentElement.classList.remove("o_esy_apps_page");
             this.systrayRegistry.removeEventListener("UPDATE", this._onSystrayUpdate);
             this.env.bus.removeEventListener("MENUS:APP-CHANGED", this._onSystrayUpdate);
@@ -147,25 +200,73 @@ export class EsyAppsPage extends Component {
     }
 
     // CSS classes for the current user's sizes, applied to the page
-    // root (see home_fullscreen.css). Unknown values fall back to
-    // Medium / Automatic, so a stale or empty setting can never break
-    // the layout. The "m" and "auto" classes are emitted too, so the
-    // applied state is always explicit and provable in the DOM.
+    // root (see home_fullscreen.css). The GRADUAL size (size_pct,
+    // 50–150) now drives icon / tile / font / gap together: the exact
+    // scale is set as the --esy-launcher-scale variable in rootStyle
+    // below, and the S/M/L classes emitted here carry the NEAREST
+    // preset letter, so the applied state stays explicit and provable
+    // in the DOM and the CSS fallback scale matches the slider. The
+    // inline variable wins over the class fallback (inline style beats
+    // a class rule for the same custom property), so the exact slider
+    // value always applies. Unknown values fall back to Medium (100).
+    // Columns are still the separate per-row setting.
     get sizeClasses() {
         const s = { ...SIZE_DEFAULTS, ...(this.state.settings || {}) };
-        const size = (v) => SIZE_LETTER[v] || "m";
+        const pct = _cleanSizePct(s.size_pct);
+        const letter = SIZE_PCT_LETTER(pct);
         const cols = ["auto", "4", "5", "6", "7", "8"].includes(s.columns) ? s.columns : "auto";
         return [
-            `o_esy_size_icon_${size(s.icon_size)}`,
-            `o_esy_size_tile_${size(s.tile_size)}`,
-            `o_esy_size_font_${size(s.font_size)}`,
-            `o_esy_size_gap_${size(s.spacing)}`,
+            `o_esy_size_icon_${letter}`,
+            `o_esy_size_tile_${letter}`,
+            `o_esy_size_font_${letter}`,
+            `o_esy_size_gap_${letter}`,
             `o_esy_cols_${cols}`,
         ].join(" ");
     }
 
+    // Gradual size as a clean percentage (50–150, default 100).
+    get sizePct() {
+        const s = { ...SIZE_DEFAULTS, ...(this.state.settings || {}) };
+        return _cleanSizePct(s.size_pct);
+    }
+
     get settingsTitle() {
         return _t("Launcher settings");
+    }
+
+    // The background colour for the CURRENT mode (light or dark), from
+    // the current user's settings — a valid hex colour, or null. The
+    // value is validated again here even though the server already
+    // validated it: a bad value falls back to the theme default instead
+    // of ever reaching a style attribute.
+    get backgroundColor() {
+        const s = { ...SIZE_DEFAULTS, ...(this.state.settings || {}) };
+        const raw = this.state.mode === "dark" ? s.bg_dark : s.bg_light;
+        if (typeof raw !== "string") {
+            return null;
+        }
+        const value = raw.trim();
+        return COLOR_RE.test(value) ? value : null;
+    }
+
+    // Inline style for the page root (see apps_page.xml): the gradual
+    // size as --esy-launcher-scale (size_pct / 100, e.g. 0.7 / 1 / 1.3),
+    // which the CSS uses to scale icon, tile, label and gaps together
+    // from the one variable — plus a background-colour when the user
+    // chose one for this mode; empty otherwise, so the CSS token
+    // default applies untouched. Applied to the page root only — tiles
+    // and top strip keep their own surfaces. Recomputed on every
+    // render, so a change saved in My Preferences applies as soon as
+    // the dialog closes (openPreferences re-reads the settings) and a
+    // mode switch applies at once (the MutationObserver updates
+    // state.mode).
+    get rootStyle() {
+        const parts = [`--esy-launcher-scale: ${(this.sizePct / 100).toFixed(2)};`];
+        const color = this.backgroundColor;
+        if (color) {
+            parts.push(`background-color: ${color};`);
+        }
+        return parts.join(" ");
     }
 
     async _loadSettings() {
