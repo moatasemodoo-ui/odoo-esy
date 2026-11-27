@@ -22,12 +22,6 @@ class CarpentryWalletTransfer(models.Model):
     date = fields.Date(
         'التاريخ', default=fields.Date.context_today, required=True)
     amount = fields.Monetary('المبلغ', required=True)
-    order_id = fields.Many2one(
-        'carpentry.order', 'الطلب', ondelete='set null',
-        help='طلب المنجرة المرتبط بهذا التحويل (اختياري): يظهر '
-             'التحويل في تبويب «تحويلات المحفظة» داخل الطلب. '
-             'التحويل من القائمة العامة قد يغطي أموال محفظة '
-             'من عدة طلبات، فيبقى بلا طلب.')
     source_journal_id = fields.Many2one(
         'account.journal', 'من يومية', required=True, readonly=True,
         default=lambda s: s._default_wallet_journal(),

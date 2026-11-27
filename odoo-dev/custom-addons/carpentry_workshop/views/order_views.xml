@@ -134,24 +134,6 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="تحويلات المحفظة" name="transfers">
-                            <field name="transfer_ids">
-                                <list editable="bottom">
-                                    <field name="date" readonly="state == 'posted'"/>
-                                    <field name="amount" sum="المجموع" readonly="state == 'posted'"/>
-                                    <field name="source_journal_id" readonly="1"/>
-                                    <field name="dest_journal_id" readonly="state == 'posted'"/>
-                                    <field name="reference" readonly="state == 'posted'"/>
-                                    <field name="state" widget="badge"/>
-                                    <field name="journal_entry_id" readonly="1"/>
-                                    <field name="currency_id" column_invisible="1"/>
-                                    <button name="action_post" type="object" icon="fa-check"
-                                            string="ترحيل" invisible="state != 'draft'"/>
-                                    <button name="action_reverse" type="object" icon="fa-undo"
-                                            string="عكس القيد" invisible="state != 'posted'"/>
-                                </list>
-                            </field>
-                        </page>
                         <page string="التكلفة" name="costs">
                             <group>
                                 <field name="material_cost"/>

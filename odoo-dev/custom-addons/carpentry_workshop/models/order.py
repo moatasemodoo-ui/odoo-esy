@@ -38,8 +38,6 @@ class CarpentryOrder(models.Model):
     task_ids = fields.One2many('carpentry.task', 'order_id', 'خطة الإنتاج')
     payment_ids = fields.One2many(
         'carpentry.order.payment', 'order_id', 'الدفعات')
-    transfer_ids = fields.One2many(
-        'carpentry.wallet.transfer', 'order_id', 'تحويلات المحفظة')
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
     currency_id = fields.Many2one(
         'res.currency', default=lambda s: s.env.company.currency_id)
