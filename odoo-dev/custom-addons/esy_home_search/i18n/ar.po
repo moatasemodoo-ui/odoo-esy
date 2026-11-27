@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esy_home_search
+#
+
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-11-27 22:00+0000\nPO-Revision-Date: 2026-11-27 22:00+0000\nLast-Translator: \nLanguage-Team: Arabic\nLanguage: ar_001\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: \nPlural-Forms: \n"
+
+#. module: esy_home_search
+#. odoo-javascript
+#: code:addons/esy_home_search/static/src/js/theme_menu.js:0
+msgid "Dark mode"
+msgstr "الوضع الليلي"

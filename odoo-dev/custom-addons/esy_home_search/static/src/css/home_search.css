@@ -16,3 +16,12 @@
     opacity: 0 !important;
     pointer-events: none !important;
 }
+
+/* Esy theme toggle — hide the orphaned theme_light_dark moon button from
+ * the top bar. The dark/light switch now lives in the user dropdown menu
+ * (see static/src/js/theme_menu.js). This CSS rule is the guarantee that
+ * the moon is gone even if the systray-registry removal in that file runs
+ * before the stale theme_light_dark registration. */
+.o_theme_switch {
+    display: none !important;
+}
