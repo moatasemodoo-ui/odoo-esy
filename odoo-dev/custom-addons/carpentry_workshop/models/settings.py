@@ -22,6 +22,30 @@ class CarpentrySettings(models.TransientModel):
         help='اليومية المحاسبية التي تُرحَّل فيها دفعات المحافظ '
              'الإلكترونية على طلبات المنجرة. تظهر في لوحة البنوك '
              'والصناديق في المحاسبة.')
+    carpentry_wallet_account_id = fields.Many2one(
+        'account.account', 'حساب المحفظة الإلكترونية',
+        config_parameter='carpentry_workshop.wallet_account_id',
+        domain=[('account_type', '=', 'asset_cash')],
+        help='حساب الأصول النقدية المستقل الذي تُرحَّل فيه دفعات '
+             'المحفظة (لا حساب البنك)، حتى يمكن تحويل رصيده إلى '
+             'البنك بتحويل محفظة.')
+
+    def action_ensure_wallet_account(self):
+        """التأكد من وجود حساب المحفظة الإلكترونية (إنشاؤه إن غاب)
+        وعرضه في الحقل."""
+        account = self.env['carpentry.order.payment'] \
+            ._ensure_wallet_account()
+        self.carpentry_wallet_account_id = account.id
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'حساب المحفظة جاهز',
+                'message': 'الحساب "%s" موجود ومعرّفه محفوظ في الإعدادات.'
+                           % account.display_name,
+                'type': 'success',
+            },
+        }
 
     def action_ensure_carpentry_journal(self):
         """التأكد من وجود يومية المنجرة (إنشاؤها إن غابت)

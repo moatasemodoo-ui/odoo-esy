@@ -12,6 +12,8 @@
               action="carpentry_task_action" sequence="40"/>
     <menuitem id="menu_carpentry_payments" name="الدفعات" parent="menu_carpentry_root"
               action="carpentry_payment_action" sequence="45"/>
+    <menuitem id="menu_carpentry_wallet_transfers" name="تحويلات المحفظة" parent="menu_carpentry_root"
+              action="carpentry_wallet_transfer_action" sequence="46"/>
     <menuitem id="menu_carpentry_stock" name="المخزون" parent="menu_carpentry_root"
               action="carpentry_material_action" sequence="50"/>
     <menuitem id="menu_carpentry_workers" name="العمال" parent="menu_carpentry_root" sequence="60"/>

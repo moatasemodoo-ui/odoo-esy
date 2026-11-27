@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="carpentry_wallet_transfer_view_form" model="ir.ui.view">
+        <field name="name">carpentry.wallet.transfer.form</field>
+        <field name="model">carpentry.wallet.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" string="ترحيل" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_reverse" string="عكس القيد" type="object"
+                            invisible="state != 'posted'"/>
+                    <button name="action_view_journal_entry" string="عرض القيد المحاسبي"
+                            type="object" invisible="not journal_entry_id"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,posted,cancel"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="wallet_balance"/>
+                            <field name="source_journal_id"/>
+                        </group>
+                        <group>
+                            <field name="dest_journal_id" readonly="state != 'draft'"/>
+                            <field name="reference" readonly="state != 'draft'"/>
+                            <field name="note" readonly="state != 'draft'"/>
+                            <field name="journal_entry_id" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="state != 'draft'">
+                        ترحيل التحويل ينشئ قيداً محاسبياً مُرحَّلاً في يومية الوجهة
+                        (مدين: حساب البنك، دائن: حساب المحفظة الإلكترونية)،
+                        فينقص رصيد المحفظة ويزيد رصيد البنك بالمبلغ نفسه.
+                        لا يمكن تحويل أكثر من رصيد المحفظة الظاهر أعلاه.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'posted'">
+                        التحويل مرحّل في القيد المحاسبي. لا يمكن حذفه قبل عكس القيد
+                        من زر «عكس القيد».
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="carpentry_wallet_transfer_view_list" model="ir.ui.view">
+        <field name="name">carpentry.wallet.transfer.list</field>
+        <field name="model">carpentry.wallet.transfer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="amount" sum="المجموع"/>
+                <field name="source_journal_id"/>
+                <field name="dest_journal_id"/>
+                <field name="reference"/>
+                <field name="state" widget="badge"/>
+                <field name="journal_entry_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <button name="action_post" type="object" icon="fa-check"
+                        string="ترحيل" invisible="state != 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="carpentry_wallet_transfer_view_search" model="ir.ui.view">
+        <field name="name">carpentry.wallet.transfer.search</field>
+        <field name="model">carpentry.wallet.transfer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference"/>
+                <filter name="draft" string="مسودة" domain="[('state', '=', 'draft')]"/>
+                <filter name="posted" string="مرحّلة" domain="[('state', '=', 'posted')]"/>
+                <filter name="cancel" string="ملغاة" domain="[('state', '=', 'cancel')]"/>
+                <group>
+                    <filter name="group_state" string="الحالة" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="carpentry_wallet_transfer_action" model="ir.actions.act_window">
+        <field name="name">تحويلات المحفظة</field>
+        <field name="res_model">carpentry.wallet.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

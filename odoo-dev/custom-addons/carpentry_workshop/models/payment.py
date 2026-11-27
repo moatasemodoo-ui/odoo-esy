@@ -2,9 +2,12 @@
 
 كل دفعة تُرحَّل إلى قيد محاسبي حقيقي مُرحَّل:
 - النقدي والتحويل البنكي والبطاقة: في «يومية المنجرة»
-  (account.journal من نوع بنك).
+  (account.journal من نوع بنك)، مدين حساب البنك 101401.
 - المحفظة (أي محفظة إلكترونية): في «يومية المحفظة»
-  (account.journal من نوع بنك، رمز WALLET).
+  (account.journal من نوع بنك)، مدين حساب «محفظة إلكترونية»
+  (حساب أصول نقدية مستقل، 101405) — فأموال المحافظ لا تختلط
+  بأموال البنك، ولذلك يمكن تحويلها إلى البنك لاحقاً بتحويل
+  محفظة (carpentry.wallet.transfer): مدين البنك، دائن المحفظة.
 كلتا اليوميتين تظهران في لوحة «البنوك والصناديق» في المحاسبة.
 المدفوع/المتبقي في الطلب يُحسب من الدفعات المرحّلة فعلاً فقط،
 لا من سجل داخلي.
@@ -12,12 +15,7 @@
 نمط القيد (سند قبض من عميل، Odoo 19):
 - نوع القيد account.move هو 'entry' (قيد يومية عام؛ النوع
   'out_receipt' محجوز لمسار account.payment ولا يُنشأ يدوياً).
-- مدين: الحساب البنكي الافتراضي لليومية (حساب أصول نقدية).
-  دليل الحسابات هنا فيه حساب نقدي واحد فقط (البنك 101401)،
-  فكل طرق الدفع — نقدي وتحويل وبطاقة ومحفظة — تُدين هذا
-  الحساب (النقد يُودَع في البنك، وأموال المحافظ الإلكترونية
-  تُحوَّل إلى البنك؛ لا يوجد حساب محفظة منفصل في دليل
-  الحسابات). الفصل بين المحفظة وغيرها يكون باليومية لا بالحساب.
+- مدين: الحساب الافتراضي لليومية (حساب أصول نقدية).
 - دائن: حساب ذمم العميل المدينة (property_account_receivable_id)
   فيقلّ ما على العميل بقيمة الدفعة (دفعة مقدمة قبل الفاتورة).
 - مرجع القيد هو رقم طلب المنجرة، والشريك هو عميل الطلب.
@@ -32,6 +30,10 @@ JOURNAL_PARAM = 'carpentry_workshop.journal_id'
 WALLET_JOURNAL_NAME = 'يومية المحفظة'
 WALLET_JOURNAL_CODE = 'WALLET'
 WALLET_JOURNAL_PARAM = 'carpentry_workshop.wallet_journal_id'
+
+WALLET_ACCOUNT_NAME = 'محفظة إلكترونية'
+WALLET_ACCOUNT_CODE = '101405'
+WALLET_ACCOUNT_PARAM = 'carpentry_workshop.wallet_account_id'
 
 
 class CarpentryOrderPayment(models.Model):
@@ -66,14 +68,36 @@ class CarpentryOrderPayment(models.Model):
     journal_entry_id = fields.Many2one(
         'account.move', 'القيد المحاسبي', readonly=True, copy=False)
 
+    @api.model
+    def _counted_payments_total(self, order):
+        """مجموع الدفعات المحسوبة على الطلب (مسودة + مرحّلة) بقراءة
+        جديدة من قاعدة البيانات — لا من حقل One2many على سجل الطلب،
+        فقد تكون ذاكرته قديمة بعد عمليات في نفس الجلسة (فيظهر
+        المتبقي أكبر من الحقيقي ويمرّر دفعة زائدة، فيوقفها القيد
+        بعد إنشاء القيد، وتتبقى مسودة قديمة تحجب الدفعات الصحيحة)."""
+        payments = self.search([
+            ('order_id', '=', order.id),
+            ('state', 'in', ('draft', 'posted')),
+        ])
+        return sum(payments.mapped('amount'))
+
+    @api.model
+    def _posted_payments_total(self, order):
+        """مجموع الدفعات المرحّلة على الطلب بقراءة جديدة من قاعدة
+        البيانات (لنفس سبب _counted_payments_total)."""
+        payments = self.search([
+            ('order_id', '=', order.id),
+            ('state', '=', 'posted'),
+        ])
+        return sum(payments.mapped('amount'))
+
     @api.constrains('amount', 'order_id', 'state')
     def _check_amount(self):
         for payment in self:
             if payment.amount <= 0:
                 raise ValidationError('مبلغ الدفعة يجب أن يكون أكبر من صفر.')
             order = payment.order_id
-            counted = sum(order.payment_ids.filtered(
-                lambda p: p.state in ('draft', 'posted')).mapped('amount'))
+            counted = self._counted_payments_total(order)
             if counted > order.amount_total + 0.005:
                 raise ValidationError(
                     'مجموع الدفعات (%s) يتجاوز إجمالي الطلب (%s).'
@@ -134,9 +158,78 @@ class CarpentryOrderPayment(models.Model):
 
     @api.model
     def _ensure_wallet_journal(self):
-        """إرجاع «يومية المحفظة» (لدفعات المحافظ الإلكترونية)."""
-        return self._ensure_journal(
+        """إرجاع «يومية المحفظة» (لدفعات المحافظ الإلكترونية)،
+        وحسابها الافتراضي هو حساب المحفظة الإلكترونية المستقل
+        (لا حساب البنك): إن كان حسابها الافتراضي ما زال حساب البنك
+        (كما أُنشئت أول مرة) يُبدَّل إلى حساب المحفظة؛ وإن غيّره
+        المستخدم يدوياً إلى حساب آخر يُحترم اختياره."""
+        journal = self._ensure_journal(
             WALLET_JOURNAL_NAME, WALLET_JOURNAL_CODE, WALLET_JOURNAL_PARAM)
+        wallet_account = self._ensure_wallet_account()
+        if journal and wallet_account:
+            current = journal.default_account_id
+            carpentry = self._ensure_carpentry_journal()
+            bank_account = carpentry.default_account_id
+            if not current or (bank_account and current.id == bank_account.id):
+                journal.sudo().write(
+                    {'default_account_id': wallet_account.id})
+        return journal
+
+    # ----- حساب المحفظة الإلكترونية -----
+    @api.model
+    def _ensure_wallet_account(self):
+        """إرجاع حساب «محفظة إلكترونية» (أصول نقدية، 101405)،
+        وإنشاؤه إن لم يكن موجوداً. لا يُنشأ مكرراً أبداً: البحث
+        أولاً بالمعرّف المحفوظ، ثم بالرمز، ثم بالاسم. إن كان الرمز
+        101405 مستخدماً لحساب آخر، يُستخدم أول رمز حر من 101406.
+        ملاحظة أودو 19: الحساب بلا company_id (له company_ids
+        Many2many)، والرمز يُبحث به مع company_ids."""
+        ICP = self.env['ir.config_parameter'].sudo()
+        Account = self.env['account.account'].sudo()
+        company = self.env.company
+        account = Account
+        raw = ICP.get_param(WALLET_ACCOUNT_PARAM)
+        if raw:
+            account = Account.browse(int(raw)).exists()
+        if not account:
+            account = Account.search([
+                ('code', '=', WALLET_ACCOUNT_CODE),
+                ('company_ids', 'in', [company.id]),
+            ], limit=1)
+        if not account:
+            account = Account.search([
+                ('name', '=', WALLET_ACCOUNT_NAME),
+                ('company_ids', 'in', [company.id]),
+            ], limit=1)
+        if not account:
+            num = int(WALLET_ACCOUNT_CODE)
+            while Account.search([
+                    ('code', '=', str(num)),
+                    ('company_ids', 'in', [company.id]),
+            ], limit=1):
+                num += 1
+            account = Account.create({
+                'name': WALLET_ACCOUNT_NAME,
+                'code': str(num),
+                'account_type': 'asset_cash',
+                'company_ids': [(6, 0, [company.id])],
+            })
+        ICP.set_param(WALLET_ACCOUNT_PARAM, account.id)
+        return account
+
+    @api.model
+    def _get_wallet_balance(self):
+        """رصيد حساب المحفظة الإلكترونية من القيود المرحّلة
+        (مدين - دائن): ما يمكن تحويله إلى البنك. صفر إن لم يكن
+        حساب المحفظة موجوداً بعد."""
+        account = self._ensure_wallet_account()
+        if not account:
+            return 0.0
+        lines = self.env['account.move.line'].sudo().search([
+            ('account_id', '=', account.id),
+            ('move_id.state', '=', 'posted'),
+        ])
+        return sum(lines.mapped('balance'))
 
     # ----- الترحيل والعكس -----
     def action_post(self):
@@ -148,8 +241,7 @@ class CarpentryOrderPayment(models.Model):
             if payment.amount <= 0:
                 raise UserError('مبلغ الدفعة يجب أن يكون أكبر من صفر.')
             order = payment.order_id
-            posted_paid = sum(order.payment_ids.filtered(
-                lambda p: p.state == 'posted').mapped('amount'))
+            posted_paid = self._posted_payments_total(order)
             remaining = order.amount_total - posted_paid
             if payment.amount > remaining + 0.005:
                 raise UserError(

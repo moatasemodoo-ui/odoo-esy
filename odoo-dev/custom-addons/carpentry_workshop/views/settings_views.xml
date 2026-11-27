@@ -29,6 +29,15 @@
                         <div class="text-muted">اليومية المحاسبية (بنك) التي تُرحَّل فيها دفعات
                         المحافظ الإلكترونية على طلبات المنجرة. تظهر في لوحة
                         البنوك والصناديق في المحاسبة.</div>
+                        <setting string="حساب المحفظة الإلكترونية">
+                            <field name="carpentry_wallet_account_id"/>
+                            <button name="action_ensure_wallet_account" type="object"
+                                    string="التأكد من إنشاء الحساب" class="btn-secondary"/>
+                        </setting>
+                        <div class="text-muted">حساب الأصول النقدية المستقل (101405) الذي
+                        تُرحَّل فيه دفعات المحفظة بدل حساب البنك، حتى لا
+                        تختلط أموال المحافظ بأموال البنك ويمكن تحويل
+                        رصيده إلى البنك بتحويل محفظة.</div>
                     </block>
                 </app>
             </xpath>

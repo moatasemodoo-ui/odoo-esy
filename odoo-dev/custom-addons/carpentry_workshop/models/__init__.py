@@ -4,5 +4,6 @@ from . import worker
 from . import material
 from . import order
 from . import payment
+from . import transfer
 from . import settings
 from . import task

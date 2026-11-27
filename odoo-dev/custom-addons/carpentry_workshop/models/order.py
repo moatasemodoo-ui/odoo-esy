@@ -186,6 +186,19 @@ class CarpentryOrder(models.Model):
         self.ensure_one()
         return self._get_location('loc_carpentry_showroom', 'المعرض')
 
+    def _get_production_virtual_location(self):
+        """الموقع الافتراضي «الإنتاج» (usage=production) لشركة الطلب:
+        منه تخرج المنتجات الجاهزة المصنّعة (نمط التصنيع في أودو).
+        لا يوجد له معرّف ثابت في أودو 19، فيُبحث عنه بالاستخدام
+        والشركة. استخدامه مصدراً للمنتج الجاهز يمنع ظهور رصيد
+        سالب في موقع «الإنتاج» الحقيقي (المنتج يُصنَّع في الورشة
+        فلا رصيد سابق له هناك)."""
+        self.ensure_one()
+        return self.env['stock.location'].search([
+            ('usage', '=', 'production'),
+            ('company_id', '=', self.company_id.id),
+        ], limit=1)
+
     @api.model
     def _validate_picking(self, picking):
         """تأكيد حركة مخزنية برمجياً: تأكيد ثم حجز ثم تحديد الكميات
@@ -348,15 +361,18 @@ class CarpentryOrder(models.Model):
         return self.delivery_picking_id
 
     def _move_finished_to_showroom(self):
-        """نقل المنتجات الجاهزة من «الإنتاج» إلى «المعرض» عند جاهزية
-        الطلب (حركة داخلية في مستودع المنجرة)، حتى تكون في المعرض
-        قبل التسليم. المنتج الجاهز يُصنَّع في الورشة فلا رصيد سابق
-        له في الإنتاج؛ الحركة تُنفَّذ قسراً بنفس نمط باقي حركات
-        المنجرة (تحديد الكمية ثم تنفيذ)."""
+        """نقل المنتجات الجاهزة من موقع الإنتاج الافتراضي إلى
+        «المعرض» عند جاهزية الطلب (حركة داخلية في مستودع المنجرة)،
+        حتى تكون في المعرض قبل التسليم. المنتج الجاهز يُصنَّع في
+        الورشة فلا رصيد سابق له في موقع «الإنتاج» الحقيقي؛ لذلك
+        مصدر الحركة هو الموقع الافتراضي «الإنتاج» (usage=production،
+        نمط التصنيع في أودو) وليس الموقع الحقيقي، حتى لا يظهر
+        رصيد سالب في «الإنتاج». الخامات المستهلكة تبقى في موقع
+        «الإنتاج» الحقيقي (نُقلت إليه عند بدء الإنتاج)."""
         Picking = self.env['stock.picking'].sudo()
         for order in self:
             wh = order._get_warehouse()
-            prod_loc = order._get_production_location()
+            prod_loc = order._get_production_virtual_location()
             show_loc = order._get_showroom_location()
             if not wh or not prod_loc or not show_loc:
                 continue
@@ -381,6 +397,44 @@ class CarpentryOrder(models.Model):
                 'picking_type_id': wh.int_type_id.id,
                 'location_id': prod_loc.id,
                 'location_dest_id': show_loc.id,
+                'origin': order.name,
+                'company_id': order.company_id.id,
+                'move_ids': moves,
+            })
+            self._validate_picking(picking)
+
+    def _return_finished_from_showroom(self):
+        """إرجاع المنتجات الجاهزة من «المعرض» إلى موقع الإنتاج
+        الافتراضي عند إلغاء طلب جاهز (عكس نقل الجاهزية)، حتى لا
+        يبقى منتج جاهز في المعرض لطلب ملغي."""
+        Picking = self.env['stock.picking'].sudo()
+        for order in self:
+            wh = order._get_warehouse()
+            prod_loc = order._get_production_virtual_location()
+            show_loc = order._get_showroom_location()
+            if not wh or not prod_loc or not show_loc:
+                continue
+            moves = []
+            for line in order.line_ids:
+                product = line.product_id
+                if not product or not product.is_storable or not line.qty:
+                    continue
+                moves.append((0, 0, {
+                    'product_id': product.id,
+                    'product_uom_qty': line.qty,
+                    'product_uom': product.uom_id.id,
+                    'location_id': show_loc.id,
+                    'location_dest_id': prod_loc.id,
+                    'picking_type_id': wh.int_type_id.id,
+                    'company_id': order.company_id.id,
+                    'origin': order.name,
+                }))
+            if not moves:
+                continue
+            picking = Picking.create({
+                'picking_type_id': wh.int_type_id.id,
+                'location_id': show_loc.id,
+                'location_dest_id': prod_loc.id,
                 'origin': order.name,
                 'company_id': order.company_id.id,
                 'move_ids': moves,
@@ -498,6 +552,11 @@ class CarpentryOrder(models.Model):
             pick = order.delivery_picking_id
             if pick and pick.state not in ('done', 'cancel'):
                 pick.action_cancel()
+        # إرجاع المنتج الجاهز من المعرض إن كان الطلب جاهزاً (عكس
+        # نقل الجاهزية)، حتى لا يبقى منتج جاهز في المعرض لطلب ملغي
+        for order in self:
+            if order.state == 'ready':
+                order._return_finished_from_showroom()
         # إلغاء عرض السعر المرتبط إن كان ما زال مسودة ولم يُؤكد بيعاً
         for order in self:
             so = order.sale_order_id

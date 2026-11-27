@@ -1,7 +1,7 @@
 {
     'name': 'المنجرة - إدارة الطلبات والإنتاج',
     'summary': 'طلبات المنجرة مع الحجوزات والتسليم وجدولة الإنتاج والمخزون والأجور والطباعة',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
     'category': 'Manufacturing',
     'author': 'Custom',
     'license': 'LGPL-3',
@@ -13,6 +13,7 @@
         'report/report.xml',
         'views/order_views.xml',
         'views/payment_views.xml',
+        'views/transfer_views.xml',
         'views/settings_views.xml',
         'views/task_views.xml',
         'views/material_views.xml',
