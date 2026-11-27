@@ -1,0 +1,18 @@
+/* Esy Home Search — hide the Apps page (HomeMenu) search box, keep type-to-search.
+ *
+ * The search input is visually hidden but stays in the DOM and stays
+ * focusable, so typing still lands in it and filters the apps instantly.
+ * Do NOT use display:none / visibility:hidden: those make the input
+ * unfocusable and typing would do nothing.
+ */
+.o_tld_search_wrap {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
