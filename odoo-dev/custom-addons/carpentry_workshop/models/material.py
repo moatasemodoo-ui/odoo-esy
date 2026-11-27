@@ -8,6 +8,13 @@ class CarpentryMaterial(models.Model):
     _order = 'name'
 
     name = fields.Char('الخامة', required=True)
+    product_id = fields.Many2one(
+        'product.product', 'منتج المخزون',
+        domain=[('type', '=', 'consu')],
+        help='منتج أودو المرتبط بهذه الخامة. عند ربطه، استهلاك الخامة '
+             'في طلب (عند بدء الإنتاج) يخصم الكمية فعلياً من مخزون أودو، '
+             'وإلغاء الطلب يعيدها. الخامة بلا منتج مرتبط تكتفي بمخزون '
+             'المنجرة الداخلي.')
     unit = fields.Char('الوحدة', default='قطعة')
     cost = fields.Float('تكلفة الوحدة')
     min_qty = fields.Float('الحد الأدنى')
@@ -24,6 +31,14 @@ class CarpentryMaterial(models.Model):
                 total += move.qty if move.move_type == 'in' else -move.qty
             mat.qty_available = total
             mat.low_stock = mat.min_qty > 0 and total <= mat.min_qty
+
+    @api.onchange('product_id')
+    def _onchange_product_id(self):
+        if self.product_id:
+            if not self.cost:
+                self.cost = self.product_id.standard_price
+            if not self.unit:
+                self.unit = self.product_id.uom_id.name
 
 
 class CarpentryMaterialMove(models.Model):

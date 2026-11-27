@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <list decoration-danger="low_stock">
                 <field name="name"/>
+                <field name="product_id"/>
                 <field name="unit"/>
                 <field name="qty_available"/>
                 <field name="min_qty"/>
@@ -27,6 +28,7 @@
                     <group>
                         <group>
                             <field name="name"/>
+                            <field name="product_id"/>
                             <field name="unit"/>
                             <field name="cost"/>
                         </group>

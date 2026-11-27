@@ -10,6 +10,8 @@
                             invisible="state != 'draft'"/>
                     <button name="action_confirm" string="تأكيد الطلب" type="object" class="btn-primary"
                             invisible="state not in ('draft', 'booked')"/>
+                    <button name="action_create_sale_order" string="إنشاء أمر بيع" type="object"
+                            invisible="sale_order_id or state in ('draft', 'cancel')"/>
                     <button name="action_generate_plan" string="توليد خطة الإنتاج" type="object"
                             invisible="state in ('draft', 'delivered', 'cancel')"/>
                     <button name="action_start" string="بدء الإنتاج" type="object" class="btn-primary"
@@ -30,6 +32,16 @@
                            statusbar_visible="draft,booked,confirmed,in_production,ready,delivered"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object" class="oe_stat_button"
+                                icon="fa-shopping-cart" invisible="not sale_order_id">
+                            <field name="sale_order_id" widget="statinfo" string="أمر البيع"/>
+                        </button>
+                        <button name="action_view_delivery_picking" type="object" class="oe_stat_button"
+                                icon="fa-truck" invisible="not delivery_picking_id">
+                            <field name="delivery_picking_id" widget="statinfo" string="تسليم المخزون"/>
+                        </button>
+                    </div>
                     <div class="alert alert-danger" role="alert" invisible="not is_late">
                         تنبيه: الطلب متأخر عن موعد التسليم أو خطة الإنتاج تتجاوزه.
                     </div>
@@ -44,6 +56,8 @@
                             <field name="partner_id"/>
                             <field name="phone"/>
                             <field name="category"/>
+                            <field name="sale_order_id" invisible="1"/>
+                            <field name="delivery_picking_id" invisible="1"/>
                         </group>
                         <group string="المواعيد">
                             <field name="booking_date"/>
@@ -59,6 +73,7 @@
                         <page string="البنود" name="lines">
                             <field name="line_ids">
                                 <list editable="bottom">
+                                    <field name="product_id"/>
                                     <field name="product_type"/>
                                     <field name="name"/>
                                     <field name="width"/>
@@ -148,6 +163,7 @@
                 <field name="booking_date"/>
                 <field name="delivery_date"/>
                 <field name="state"/>
+                <field name="sale_order_id"/>
                 <field name="amount_total" sum="الإجمالي"/>
                 <field name="balance" sum="المتبقي"/>
                 <field name="is_late" column_invisible="1"/>
@@ -196,6 +212,7 @@
                 <field name="name"/>
                 <field name="partner_id"/>
                 <filter name="late" string="المتأخرة" domain="[('is_late', '=', True)]"/>
+                <filter name="no_sale_order" string="بلا أمر بيع" domain="[('sale_order_id', '=', False)]"/>
                 <filter name="booked" string="المحجوزة" domain="[('state', '=', 'booked')]"/>
                 <filter name="in_production" string="قيد الإنتاج" domain="[('state', '=', 'in_production')]"/>
                 <filter name="unpaid" string="عليها متبقي" domain="[('balance', '>', 0)]"/>

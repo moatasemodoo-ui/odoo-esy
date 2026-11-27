@@ -135,6 +135,7 @@
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="duration_days"/>
+                <field name="active"/>
             </list>
         </field>
     </record>

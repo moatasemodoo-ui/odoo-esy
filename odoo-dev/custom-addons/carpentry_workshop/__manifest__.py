@@ -1,11 +1,11 @@
 {
     'name': 'المنجرة - إدارة الطلبات والإنتاج',
     'summary': 'طلبات المنجرة مع الحجوزات والتسليم وجدولة الإنتاج والمخزون والأجور والطباعة',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Manufacturing',
     'author': 'Custom',
     'license': 'LGPL-3',
-    'depends': ['mail'],
+    'depends': ['mail', 'sale', 'stock'],
     'data': [
         'security/carpentry_security.xml',
         'security/ir.model.access.csv',

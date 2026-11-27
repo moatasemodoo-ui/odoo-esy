@@ -75,7 +75,8 @@ class CarpentryTask(models.Model):
         for order in self.mapped('order_id'):
             if order.state == 'in_production' and order.task_ids \
                     and all(t.state == 'done' for t in order.task_ids):
-                order.state = 'ready'
+                # يمر عبر action_ready حتى تُنشأ حركة التسليم المخزنية
+                order.action_ready()
 
     def action_mark_paid(self):
         self.filtered(lambda t: t.state == 'done').write({'paid': True})
