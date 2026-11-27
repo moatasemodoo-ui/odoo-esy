@@ -156,6 +156,37 @@ html.o_esy_apps_page .o_main_navbar {
     background: var(--esy-bg-app-launcher);
 }
 
+/* Surrounding-background toggle OFF (esy_launcher_bg_enabled = False):
+ * the root has NO custom background — transparent, so the area behind
+ * the tiles shows the plain underlying theme surface (the main backend
+ * background, light #F7F7FA / dark #252A36, --esy-bg), not the lavender
+ * and not any chosen colour. The top strip keeps its own surface and
+ * the tiles keep theirs. The inline background-colour is also absent
+ * when off (apps_page.js returns null), so this rule is what applies. */
+.o_esy_apps_page_root.o_esy_launcher_bg_off {
+    background: transparent;
+}
+
+/* App-card show/hide toggle OFF (esy_launcher_tile_bg_enabled =
+ * False): the card background square is hidden — the icon and its
+ * name appear bare, directly on the page background. The card keeps
+ * its padding and layout (so nothing overlaps), the icon keeps its
+ * size and original colours, the name keeps its theme colour (readable
+ * on the page background in both modes), and the button stays
+ * clickable. Hover still lifts the card slightly, but adds no border
+ * or shadow (the square stays hidden); the keyboard focus ring is
+ * kept, so the bare cards stay usable without a mouse. */
+.o_esy_apps_page_root.o_esy_launcher_tile_bg_off .o_esy_app {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.o_esy_apps_page_root.o_esy_launcher_tile_bg_off .o_esy_app:hover {
+    border-color: transparent;
+    box-shadow: none;
+}
+
 /* Slim top strip — WordPress admin bar: a solid bar with a bottom
  * border, brand + five icons in one clean row. The strip is sticky
  * (position:sticky + solid background) so it stays visible while the
@@ -286,7 +317,21 @@ html.o_esy_apps_page .o_main_navbar {
     flex-direction: column;
     align-items: center;
     gap: calc(10px * var(--esy-launcher-scale, 1));
-    background: var(--esy-card-bg);
+    /* App-card background: the per-user card colour when the user chose
+     * one for this mode (--esy-launcher-tile-bg, set inline on the
+     * page root by apps_page.js), otherwise the theme card token
+     * (light #FFFFFF / dark #2A2F3B, --esy-card-bg). The same
+     * variable also carries "transparent" when the user ticked the
+     * Transparent option: then the fill is see-through while the
+     * border and shadow below stay. ONLY the app card
+     * is coloured — the app icon inside (.o_esy_app_icon) has
+     * no background rule here, so webIconData images keep their
+     * original colours. Border, shadow, hover lift, press and focus
+     * ring below are unchanged. When the user hides the card
+     * (esy_launcher_tile_bg_enabled = False), the
+     * o_esy_launcher_tile_bg_off rules below make the card
+     * transparent instead. */
+    background: var(--esy-launcher-tile-bg, var(--esy-card-bg));
     border: 1px solid var(--esy-border);
     border-radius: 16px;
     box-shadow: var(--esy-shadow);

@@ -19,8 +19,8 @@ msgstr "صفحة التطبيقات الثابتة (صفحة مستقلة حقي
 
 #. module: esy_home_fullscreen
 #: model:ir.module.module,summary:base.module_esy_home_fullscreen
-msgid "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock, chat, activity and account icons in a WordPress-style top bar and the app tiles below with a clear top gap; the page scrolls when there are more apps than fit, and the tile labels are theme-aware (readable in dark and light mode); inner pages keep the normal top bar. Launcher redesign: real card tiles on the --esy-* tokens (light #D9D6E7 / dark #252A36 background), hover lift + Teal border and press effect, and per-user appearance settings in My Preferences: a gradual App Size slider (50-150%, 100% = Medium) with Small/Medium/Large presets that just move the slider, and a per-user Launcher background colour (free colour picker, any colour, one per mode, empty = theme default)."
-msgstr "قائمة التطبيقات صفحة ثابتة مستقلة حقيقية في /odoo/index (وليست طبقة فوق صفحة): تفتح تلقائياً عند تسجيل الدخول، وزر التطبيقات يعود إليها دائماً، وتظهر أيقونات الشعار والساعة والمحادثة والنشاط والحساب في الأعلى وبطاقات التطبيقات في الأسفل مع مساحة علوية واضحة؛ والصفحة تتمرر عند وجود تطبيقات أكثر مما يتسع للشاشة، وأسماء التطبيقات تتبع ألوان النظام (مقروءة في الوضع الداكن والفاتح)؛ والصفحات الداخلية تحتفظ بالشريط العلوي العادي. تصميم جديد لصفحة التطبيقات: بطاقات حقيقية بألوان النظام (خلفية فاتحة #D9D6E7 / داكنة #252A36)، وتأثير رفع عند التحويم وحد بلون تركوازي وتأثير ضغط، وإعدادات مظهر لكل مستخدم في «تفضيلاتي»: منزلق تدريجي لحجم التطبيقات (50-150%، و100% تعني المتوسط) مع اختصارات صغير/متوسط/كبير تحرك المنزلق فقط، ولون خلفية لصفحة التطبيقات لكل مستخدم (منتقي ألوان حر، أي لون، لون لكل وضع، والفارغ يعني لون النظام الافتراضي)."
+msgid "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock, chat, activity and account icons in a WordPress-style top bar and the app tiles below with a clear top gap; the page scrolls when there are more apps than fit, and the tile labels are theme-aware (readable in dark and light mode); inner pages keep the normal top bar. Launcher redesign: real card tiles on the --esy-* tokens (light #D9D6E7 / dark #252A36 background), hover lift + Teal border and press effect, and per-user appearance settings in My Preferences: a gradual App Card Size slider (50-150%, 100% = Medium) with Small/Medium/Large presets that just move the slider, a per-user Launcher background colour (free colour picker, any colour, one per mode, empty = theme default) with an on/off toggle (off = plain theme background), and a separate per-user App Card (بطاقة التطبيق) background — any colour (free picker, one per mode, empty = theme default), or Transparent (شفاف, see-through with border and shadow kept), with its own show/hide toggle (hidden = bare icon + name on the page background, still clickable; the app icons themselves never change)."
+msgstr "قائمة التطبيقات صفحة ثابتة مستقلة حقيقية في /odoo/index (وليست طبقة فوق صفحة): تفتح تلقائياً عند تسجيل الدخول، وزر التطبيقات يعود إليها دائماً، وتظهر أيقونات الشعار والساعة والمحادثة والنشاط والحساب في الأعلى وبطاقات التطبيقات في الأسفل مع مساحة علوية واضحة؛ والصفحة تتمرر عند وجود تطبيقات أكثر مما يتسع للشاشة، وأسماء التطبيقات تتبع ألوان النظام (مقروءة في الوضع الداكن والفاتح)؛ والصفحات الداخلية تحتفظ بالشريط العلوي العادي. تصميم جديد لصفحة التطبيقات: بطاقات حقيقية بألوان النظام (خلفية فاتحة #D9D6E7 / داكنة #252A36)، وتأثير رفع عند التحويم وحد بلون تركوازي وتأثير ضغط، وإعدادات مظهر لكل مستخدم في «تفضيلاتي»: منزلق تدريجي لحجم بطاقة التطبيق (50-150%، و100% تعني المتوسط) مع اختصارات صغير/متوسط/كبير تحرك المنزلق فقط، ولون خلفية لصفحة التطبيقات لكل مستخدم (منتقي ألوان حر، أي لون، لون لكل وضع، والفارغ يعني لون النظام الافتراضي) مع مفتاح تشغيل/إيقاف (الإيقاف يعني خلفية النظام العادية)، وخلفية منفصلة لبطاقة التطبيق (بطاقة التطبيق) لكل مستخدم — أي لون (منتقي حر، لون لكل وضع، والفارغ يعني اللون الافتراضي)، أو شفافة (شفاف، تظهر ما خلفها مع بقاء حدها وظلها)، مع مفتاح إظهار/إخفاء خاص بها (الإخفاء يعني أيقونة واسماً مباشرة على خلفية الصفحة، وتبقى قابلة للنقر؛ وأيقونات التطبيقات نفسها لا تتغير أبداً)."
 
 #. module: esy_home_fullscreen
 #. odoo-javascript
@@ -61,23 +61,23 @@ msgstr "عدد التطبيقات في الصف"
 
 #. module: esy_home_fullscreen
 #: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_size_pct
-msgid "App Size"
-msgstr "حجم التطبيقات"
+msgid "App Card Size"
+msgstr "حجم بطاقة التطبيق"
 
 #. module: esy_home_fullscreen
 #: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_size_preset
-msgid "App Size Preset"
-msgstr "حجم التطبيقات (اختصار)"
+msgid "App Card Size Preset"
+msgstr "حجم بطاقة التطبيق (اختصار)"
 
 #. module: esy_home_fullscreen
 #: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_size_pct
-msgid "Size of the apps on the Applications page, as a percentage. 100% is the current (Medium) size; 50 is the smallest, 150 the largest. Drag the slider to fine-tune it step by step."
-msgstr "حجم التطبيقات في صفحة التطبيقات، كنسبة مئوية. 100% هي الحجم الحالي (المتوسط)؛ و50 هو الأصغر و150 هو الأكبر. اسحب المنزلق لضبطه خطوة بخطوة."
+msgid "Size of the app cards (بطاقة التطبيق) on the Applications page, as a percentage. 100% is the current (Medium) size; 50 is the smallest, 150 the largest. Drag the slider to fine-tune it step by step. One number drives the whole card: its size, the gaps between cards and the app-name font size, so they stay proportionate."
+msgstr "حجم بطاقات التطبيقات (بطاقة التطبيق) في صفحة التطبيقات، كنسبة مئوية. 100% هي الحجم الحالي (المتوسط)؛ و50 هو الأصغر و150 هو الأكبر. اسحب المنزلق لضبطه خطوة بخطوة. رقم واحد يتحكم في البطاقة كاملة: حجمها والتباعد بين البطاقات وحجم خط اسم التطبيق، فتبقى متناسبة."
 
 #. module: esy_home_fullscreen
 #: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_size_preset
-msgid "Shortcut for the App Size slider: Small sets it to 70%, Medium to 100%, Large to 130%."
-msgstr "اختصار لمنزلق حجم التطبيقات: صغير يضبطه على 70%، ومتوسط على 100%، وكبير على 130%."
+msgid "Shortcut for the App Card Size slider: Small sets it to 70%, Medium to 100%, Large to 130%."
+msgstr "اختصار لمنزلق حجم بطاقة التطبيق: صغير يضبطه على 70%، ومتوسط على 100%، وكبير على 130%."
 
 #. module: esy_home_fullscreen
 #: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_bg_light
@@ -90,6 +90,31 @@ msgid "Launcher Background (Dark Mode)"
 msgstr "خلفية صفحة التطبيقات (الوضع الداكن)"
 
 #. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_bg_enabled
+msgid "Show Launcher Background"
+msgstr "إظهار خلفية صفحة التطبيقات"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_light
+msgid "App Card Background (Light Mode)"
+msgstr "خلفية بطاقة التطبيق (الوضع الفاتح)"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_enabled
+msgid "Show App Card"
+msgstr "إظهار بطاقة التطبيق"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_transparent
+msgid "Transparent App Card Background"
+msgstr "خلفية بطاقة التطبيق شفافة"
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,field_description:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_dark
+msgid "App Card Background (Dark Mode)"
+msgstr "خلفية بطاقة التطبيق (الوضع الداكن)"
+
+#. module: esy_home_fullscreen
 #: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_bg_light
 msgid "Background colour of the Applications page in light mode. Pick any colour. Leave empty to use the theme default (#D9D6E7)."
 msgstr "لون خلفية صفحة التطبيقات في الوضع الفاتح. اختر أي لون تريده. اتركه فارغاً لاستخدام لون النظام الافتراضي (#D9D6E7)."
@@ -98,6 +123,31 @@ msgstr "لون خلفية صفحة التطبيقات في الوضع الفات
 #: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_bg_dark
 msgid "Background colour of the Applications page in dark mode. Pick any colour. Leave empty to use the theme default (#252A36)."
 msgstr "لون خلفية صفحة التطبيقات في الوضع الداكن. اختر أي لون تريده. اتركه فارغاً لاستخدام لون النظام الافتراضي (#252A36)."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_bg_enabled
+msgid "Show the Applications page background (the area around the app tiles). Turn it off to hide the background colour and show the plain theme background instead."
+msgstr "إظهار خلفية صفحة التطبيقات (المنطقة حول بطاقات التطبيقات). أوقفها لإخفاء لون الخلفية وإظهار خلفية النظام العادية بدلاً منها."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_light
+msgid "Background colour of the app card (بطاقة التطبيق — the small square behind each app icon) in light mode. Pick any colour. Leave empty to use the theme default (#FFFFFF)."
+msgstr "لون خلفية بطاقة التطبيق (المربع الصغير خلف أيقونة كل تطبيق) في الوضع الفاتح. اختر أي لون تريده. اتركه فارغاً لاستخدام لون النظام الافتراضي (#FFFFFF)."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_transparent
+msgid "Make the app card (بطاقة التطبيق) background transparent (شفاف): the icon and its name appear directly on the page background, while the card border and shadow stay. Turn it off to go back to the chosen colour (or the default)."
+msgstr "اجعل خلفية بطاقة التطبيق شفافة: تظهر الأيقونة واسمها مباشرة على خلفية الصفحة، بينما يبقى حد البطاقة وظلها. أوقفها للعودة إلى اللون المختار (أو اللون الافتراضي)."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_enabled
+msgid "Show the app card (بطاقة التطبيق — the white rounded square behind each app icon). Turn it off to show the icon and its name bare on the page background, with no square behind them. The app stays visible and clickable either way."
+msgstr "إظهار بطاقة التطبيق (المربع الأبيض المستدير خلف أيقونة كل تطبيق). أوقفها لإظهار الأيقونة واسمها مباشرة على خلفية الصفحة، بدون مربع خلفهما. ويبقى التطبيق ظاهراً وقابلاً للنقر في الحالتين."
+
+#. module: esy_home_fullscreen
+#: model:ir.model.fields,help:esy_home_fullscreen.field_res_users__esy_launcher_tile_bg_dark
+msgid "Background colour of the app card (بطاقة التطبيق — the small square behind each app icon) in dark mode. Pick any colour. Leave empty to use the theme default (#2A2F3B)."
+msgstr "لون خلفية بطاقة التطبيق (المربع الصغير خلف أيقونة كل تطبيق) في الوضع الداكن. اختر أي لون تريده. اتركه فارغاً لاستخدام لون النظام الافتراضي (#2A2F3B)."
 
 #. module: esy_home_fullscreen
 #: model:ir.model.fields.selection,name:esy_home_fullscreen.selection__res_users__esy_launcher_icon_size__small
@@ -158,5 +208,5 @@ msgstr "تلميح: يتم التبديل بين الوضع الداكن وال�
 #. module: esy_home_fullscreen
 #: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_launcher
 #: model_terms:ir.ui.view,arch_db:esy_home_fullscreen.view_users_form_simple_modif_launcher
-msgid "Size: drag the slider (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Background: pick any colour for each mode, or leave a field empty to keep the theme default for that mode."
-msgstr "الحجم: اسحب المنزلق (50%–150%، و100% تعني الحجم الحالي) أو اختر اختصاراً — الاختصار يحرك المنزلق فقط. الخلفية: اختر أي لون لكل وضع، أو اترك الحقل فارغاً للاحتفاظ بلون النظام الافتراضي لذلك الوضع."
+msgid "App card (بطاقة التطبيق): drag the slider to change the card size, the gaps between cards and the app-name font size together (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Show or hide the card itself: when hidden, the icon and its name appear bare on the page background and stay clickable. Card background: pick any colour for each mode (empty = theme default: white in light mode, #2A2F3B in dark mode), or tick Transparent (شفاف) to make the card see-through while its border and shadow stay. Surrounding page background (separate): turn it on or off, and pick any colour for each mode (empty = theme default for that mode). The app icons themselves never change."
+msgstr "بطاقة التطبيق: اسحب المنزلق لتغيير حجم البطاقة والتباعد بين البطاقات وحجم خط اسم التطبيق معاً (50%–150%، و100% تعني الحجم الحالي) أو اختر اختصاراً — الاختصار يحرك المنزلق فقط. إظهار البطاقة أو إخفاؤها: عند الإخفاء تظهر الأيقونة واسمها مباشرة على خلفية الصفحة وتبقى قابلة للنقر. خلفية البطاقة: اختر أي لون لكل وضع (والفارغ يعني اللون الافتراضي: أبيض في الوضع الفاتح، و#2A2F3B في الوضع الداكن)، أو ضع علامة على «شفاف» لجعل البطاقة شفافة مع بقاء حدها وظلها. خلفية الصفحة المحيطة (منفصلة): شغّلها أو أوقفها، واختر أي لون لكل وضع (والفارغ يعني لون النظام الافتراضي لذلك الوضع). أيقونات التطبيقات نفسها لا تتغير أبداً."

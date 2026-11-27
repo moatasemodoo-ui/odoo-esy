@@ -133,6 +133,120 @@ class ResUsers(models.Model):
         "Pick any colour. Leave empty to use the theme default (#252A36).",
     )
 
+    # --- Applications page (Launcher, /odoo/index) background ON/OFF ---
+    # The user asked «اريد التحكم في خلفية التطبيق المحيطه هل اريده
+    # ام لا» ("I want to control the surrounding app background,
+    # whether I want it or not"): one Boolean switch, per user, that
+    # turns the surrounding page background on or off. Default ON
+    # (True) — a user who never touches it sees exactly today's
+    # background. When OFF, the Launcher root gets NO custom
+    # background at all (apps_page.js adds the class
+    # o_esy_launcher_bg_off and sets no inline background-colour):
+    # the root is transparent, so the area behind the tiles shows the
+    # plain underlying theme surface — the main backend background
+    # (light #F7F7FA / dark #252A36, --esy-bg) — not the lavender,
+    # not the chosen colour. The top strip keeps its own surface
+    # (--esy-topbar-bg) and the tiles keep theirs, so the page stays
+    # readable with the background off. When ON, the page background
+    # is the user's chosen colour (esy_launcher_bg_light/_dark above)
+    # or the theme default if none is chosen. The toggle takes effect
+    # as soon as the user closes My Preferences (the Launcher
+    # re-reads the settings on close, like the other settings) and
+    # also on reload / mode switch, with no extra step.
+    esy_launcher_bg_enabled = fields.Boolean(
+        string="Show Launcher Background",
+        default=True,
+        help="Show the Applications page background (the area around "
+        "the app tiles). Turn it off to hide the background colour "
+        "and show the plain theme background instead.",
+    )
+
+    # --- Applications page (Launcher, /odoo/index) TILE background ---
+    # The user named this element «بطاقة التطبيق» ("the app card"):
+    # the white rounded square that holds the app icon, with the app
+    # name below it. Its background is a SEPARATE free colour choice,
+    # independent of the page background. Two fields, one per mode —
+    # the same design as the page background, for the same reason: one
+    # colour rarely suits both modes, and a per-mode field can never
+    # leak a light-mode colour into dark mode (or vice versa). Each
+    # uses Odoo 19's `color` widget (native picker, any colour, no
+    # presets). Empty (the default) means "no choice": the theme card
+    # colour applies — light #FFFFFF / dark #2A2F3B (--esy-card-bg).
+    # The colour is applied ONLY to the app card (.o_esy_app) via the
+    # CSS variable --esy-launcher-tile-bg on the page root (see
+    # apps_page.js + home_fullscreen.css): the app ICONS (webIconData
+    # images inside .o_esy_app_icon) are never touched — no
+    # background, filter or colour is set on them — so they keep
+    # their original colours. Card border, shadow, hover lift, press
+    # and focus ring keep working unchanged with the new background.
+    esy_launcher_tile_bg_light = fields.Char(
+        string="App Card Background (Light Mode)",
+        help="Background colour of the app card (بطاقة التطبيق — the "
+        "small square behind each app icon) in light mode. Pick any "
+        "colour. Leave empty to use the theme default (#FFFFFF).",
+    )
+    esy_launcher_tile_bg_dark = fields.Char(
+        string="App Card Background (Dark Mode)",
+        help="Background colour of the app card (بطاقة التطبيق — the "
+        "small square behind each app icon) in dark mode. Pick any "
+        "colour. Leave empty to use the theme default (#2A2F3B).",
+    )
+
+    # --- Applications page (Launcher, /odoo/index) CARD show/hide ---
+    # The user asked «اريد اتحكم فيها هل اضهرها ام لا» ("I want to
+    # control it, whether I show it or not") about the «بطاقة
+    # التطبيق»: one Boolean switch, per user, that shows or hides
+    # the CARD BACKGROUND — the white rounded square behind the app
+    # icon. Default ON (True, shown) — the current look. When OFF,
+    # the icon and its name appear BARE, directly on the page
+    # background, with no white square behind them: apps_page.js
+    # adds the class o_esy_launcher_tile_bg_off and the CSS makes
+    # the card transparent (no background, no border, no shadow).
+    # The app itself (icon + name + link) STAYS visible and
+    # clickable in both cases — only the card's background square is
+    # shown or hidden. The card colour (above) is independent: it
+    # only applies while the card is shown. NOTE on interpretation:
+    # this is a show/hide of the card BACKGROUND, not of whole apps
+    # — hiding individual apps is a different, larger feature and
+    # was NOT built; it needs the user's confirmation first.
+    esy_launcher_tile_bg_enabled = fields.Boolean(
+        string="Show App Card",
+        default=True,
+        help="Show the app card (بطاقة التطبيق — the white rounded "
+        "square behind each app icon). Turn it off to show the icon "
+        "and its name bare on the page background, with no square "
+        "behind them. The app stays visible and clickable either way.",
+    )
+
+    # --- Applications page (Launcher, /odoo/index) CARD transparent ---
+    # The user asked «مع خيار الشفاف او اختار الالوان» ("with the
+    # transparent option, or choose the colours"): besides picking
+    # any colour for the card background, the user can choose
+    # TRANSPARENT (شفاف) — the card background becomes see-through,
+    # so the icon and name appear directly on the page background
+    # while the card STRUCTURE stays (border + shadow remain — that
+    # is what makes it different from HIDDEN above, which removes
+    # border and shadow too). ONE Boolean flag for both modes:
+    # transparency has no colour, so it looks the same see-through
+    # in light and dark mode and needs no per-mode split (the
+    # per-mode colour pickers above stay for colours). It is a real
+    # stored choice: True means transparent, False means "use the
+    # colour (or the default)". An EMPTY colour field still means
+    # the default card colour — never transparent — so transparent
+    # can never happen by accident. Toggling it off restores the
+    # previously chosen colour (the colour fields are kept, not
+    # cleared). A Boolean has no bad value, so no validation is
+    # needed beyond the flag itself; the colour fields keep their
+    # hex-only validation.
+    esy_launcher_tile_bg_transparent = fields.Boolean(
+        string="Transparent App Card Background",
+        default=False,
+        help="Make the app card (بطاقة التطبيق) background transparent "
+        "(شفاف): the icon and its name appear directly on the page "
+        "background, while the card border and shadow stay. Turn it "
+        "off to go back to the chosen colour (or the default).",
+    )
+
     # --- Applications page (Launcher, /odoo/index) size, GRADUAL ---
     # ONE number drives the whole Launcher size: esy_launcher_size_pct,
     # a percentage from 50 to 150, 100 = the current Medium size (the
@@ -160,18 +274,21 @@ class ResUsers(models.Model):
     # the nearest value. Saved per user on res.users, like the other
     # appearance settings — NOT ir.config_parameter.
     esy_launcher_size_pct = fields.Integer(
-        string="App Size",
+        string="App Card Size",
         default=100,
-        help="Size of the apps on the Applications page, as a percentage. "
-        "100% is the current (Medium) size; 50 is the smallest, 150 the "
-        "largest. Drag the slider to fine-tune it step by step.",
+        help="Size of the app cards (بطاقة التطبيق) on the Applications "
+        "page, as a percentage. 100% is the current (Medium) size; 50 "
+        "is the smallest, 150 the largest. Drag the slider to "
+        "fine-tune it step by step. One number drives the whole card: "
+        "its size, the gaps between cards and the app-name font size, "
+        "so they stay proportionate.",
     )
     esy_launcher_size_preset = fields.Selection(
         [("small", "Small"), ("medium", "Medium"), ("large", "Large")],
-        string="App Size Preset",
+        string="App Card Size Preset",
         default="medium",
-        help="Shortcut for the App Size slider: Small sets it to 70%, "
-        "Medium to 100%, Large to 130%.",
+        help="Shortcut for the App Card Size slider: Small sets it to "
+        "70%, Medium to 100%, Large to 130%.",
     )
 
     @api.constrains("esy_launcher_size_pct")
@@ -216,10 +333,20 @@ class ResUsers(models.Model):
         ):
             setattr(self, fname, preset)
 
-    @api.constrains("esy_launcher_bg_light", "esy_launcher_bg_dark")
+    @api.constrains(
+        "esy_launcher_bg_light",
+        "esy_launcher_bg_dark",
+        "esy_launcher_tile_bg_light",
+        "esy_launcher_tile_bg_dark",
+    )
     def _check_esy_launcher_bg(self):
         for user in self:
-            for fname in ("esy_launcher_bg_light", "esy_launcher_bg_dark"):
+            for fname in (
+                "esy_launcher_bg_light",
+                "esy_launcher_bg_dark",
+                "esy_launcher_tile_bg_light",
+                "esy_launcher_tile_bg_dark",
+            ):
                 value = getattr(user, fname)
                 if value and not _esy_clean_color(value):
                     raise ValidationError(
@@ -252,6 +379,29 @@ class ResUsers(models.Model):
             # never be injected into a style.
             "bg_light": _esy_clean_color(user.esy_launcher_bg_light) or None,
             "bg_dark": _esy_clean_color(user.esy_launcher_bg_dark) or None,
+            # Surrounding-background toggle: True (default) shows the
+            # page background; False hides it (plain theme surface).
+            # A missing value (old record) means True — today's look.
+            "bg_enabled": user.esy_launcher_bg_enabled
+            if user.esy_launcher_bg_enabled is not None
+            else True,
+            # Tile background colours (per mode, same rule as the page
+            # background): a valid hex colour, or None (= theme card
+            # default: light #FFFFFF / dark #2A2F3B, --esy-card-bg).
+            "tile_bg_light": _esy_clean_color(user.esy_launcher_tile_bg_light)
+            or None,
+            "tile_bg_dark": _esy_clean_color(user.esy_launcher_tile_bg_dark)
+            or None,
+            # App-card show/hide toggle: True (default) shows the card
+            # background square; False hides it (bare icon + name on
+            # the page background). A missing value means True.
+            "tile_bg_enabled": user.esy_launcher_tile_bg_enabled
+            if user.esy_launcher_tile_bg_enabled is not None
+            else True,
+            # App-card transparent flag: True means the card background
+            # is see-through (border + shadow stay); False means use
+            # the chosen colour (or the default). Default False.
+            "tile_bg_transparent": bool(user.esy_launcher_tile_bg_transparent),
             # Gradual size: a percentage 50–150, 100 = Medium (the
             # current size). A missing/out-of-range value falls back to
             # 100, so the page never breaks on an empty or old record.

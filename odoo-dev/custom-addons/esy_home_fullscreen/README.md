@@ -99,7 +99,60 @@ user: «لا تخليها صفحه فوق صفحه اريدها ثابته»).
   invalid values) and in the Launcher JS (same regex). A bad value
   falls back to the default and never reaches a style.
 
-## Gradual App Size slider (19.0.1.7.0)
+## Surrounding-background toggle + «بطاقة التطبيق» (app card) controls (19.0.1.9.0)
+
+- **The element is the «بطاقة التطبيق» (app card):** the white
+  rounded square holding the app icon, with the app name below it.
+  All card controls live in the same Applications Page group in My
+  Preferences and are labelled with that term, so the user
+  recognises them.
+- **Card show/hide:** each user has one switch —
+  `esy_launcher_tile_bg_enabled` (Boolean, default ON/shown). OFF
+  hides ONLY the card's background square (transparent, no border,
+  no shadow): the icon and its name appear bare on the page
+  background, with no overlap, and the app stays visible and
+  clickable. Hover still lifts slightly (no border/shadow); the
+  keyboard focus ring is kept. ON restores the white cards. This is
+  a show/hide of the CARD BACKGROUND — not of whole apps (hiding
+  individual apps is a different feature, not built).
+- **Card background colour, separate — or Transparent (شفاف):**
+  two free colour pickers — `esy_launcher_tile_bg_light` / `_dark`
+  (same `color` widget, any colour, one per mode so the modes never
+  confuse each other). Empty = theme card default (light #FFFFFF /
+  dark #2A2F3B, `--esy-card-bg`). OR tick the «Transparent App Card
+  Background» checkbox (`esy_launcher_tile_bg_transparent`, one
+  flag for both modes — transparency is see-through in both): the
+  card fill becomes see-through, so the icon and name appear
+  directly on the page background, while the card border and shadow
+  STAY (that is what makes it different from HIDDEN, which removes
+  border and shadow too). Unticking Transparent restores the
+  previously chosen colour (the colour fields are kept). Empty
+  colour still means the default — never transparent — so
+  transparent can never happen by accident. Applied ONLY to the app
+  card via the CSS variable `--esy-launcher-tile-bg` on the page
+  root (which carries the colour or the literal `transparent`); the
+  app icons (`webIconData` images) are never styled, so they keep
+  their original colours. Border, shadow, hover lift, press and
+  focus ring keep working unchanged.
+- **Card size / spacing / font:** the gradual App Card Size slider
+  (`esy_launcher_size_pct`, 50–150%, 100% = Medium) drives the
+  WHOLE card — its size, the gaps between cards and the app-name
+  font size — from the one `--esy-launcher-scale` variable, so they
+  stay proportionate; the preset just moves the slider.
+- **Surrounding background ON/OFF (separate):** each user has one
+  switch — `esy_launcher_bg_enabled` (Boolean, default ON) — plus
+  the free colour pickers `esy_launcher_bg_light` / `_dark`. OFF
+  means the Launcher root has NO custom background: it is
+  transparent, so the area behind the cards shows the plain theme
+  surface (light #F7F7FA / dark #252A36, `--esy-bg`), not the
+  lavender and not any chosen colour. ON means the chosen colour
+  (or the theme default #D9D6E7 / #252A36) applies. Takes effect
+  when My Preferences closes (the Launcher re-reads settings, like
+  the other settings), and on reload / mode switch.
+- **Validation:** same hex-only rule as the page background
+  (server `@api.constrains` + getter drops invalid values + same
+  regex in JS); a bad card colour falls back to the default card
+  colour and never breaks the page.
 
 - **Slider, not only presets:** each user has one App Size setting
   on their own `res.users` record — `esy_launcher_size_pct`, a

@@ -122,6 +122,15 @@ const SIZE_DEFAULTS = {
     columns: "auto",
     bg_light: null,
     bg_dark: null,
+    // Surrounding background toggle: true = show it (default).
+    bg_enabled: true,
+    // Tile background colours, one per mode (null = theme default).
+    tile_bg_light: null,
+    tile_bg_dark: null,
+    // App-card show/hide toggle: true = show the card (default).
+    tile_bg_enabled: true,
+    // App-card transparent flag: true = see-through card background.
+    tile_bg_transparent: false,
     // Gradual size: percentage 50–150, 100 = the current Medium size.
     size_pct: 100,
 };
@@ -215,13 +224,29 @@ export class EsyAppsPage extends Component {
         const pct = _cleanSizePct(s.size_pct);
         const letter = SIZE_PCT_LETTER(pct);
         const cols = ["auto", "4", "5", "6", "7", "8"].includes(s.columns) ? s.columns : "auto";
-        return [
+        const classes = [
             `o_esy_size_icon_${letter}`,
             `o_esy_size_tile_${letter}`,
             `o_esy_size_font_${letter}`,
             `o_esy_size_gap_${letter}`,
             `o_esy_cols_${cols}`,
-        ].join(" ");
+        ];
+        // Surrounding-background toggle OFF: mark the root so the CSS
+        // drops the Launcher background token (transparent root shows
+        // the plain theme surface behind the tiles). Default (missing
+        // setting) is ON, so the class is only added when the user
+        // explicitly turned the background off.
+        if (s.bg_enabled === false) {
+            classes.push("o_esy_launcher_bg_off");
+        }
+        // App-card show/hide toggle OFF: mark the root so the CSS
+        // hides the card background square (bare icon + name on the
+        // page background). Default is shown; the class is only added
+        // when the user explicitly hid the card.
+        if (s.tile_bg_enabled === false) {
+            classes.push("o_esy_launcher_tile_bg_off");
+        }
+        return classes.join(" ");
     }
 
     // Gradual size as a clean percentage (50–150, default 100).
@@ -238,10 +263,46 @@ export class EsyAppsPage extends Component {
     // the current user's settings — a valid hex colour, or null. The
     // value is validated again here even though the server already
     // validated it: a bad value falls back to the theme default instead
-    // of ever reaching a style attribute.
+    // of ever reaching a style attribute. Returns null when the
+    // surrounding background is turned OFF (bg_enabled false): off
+    // means NO custom background, not a different colour.
     get backgroundColor() {
         const s = { ...SIZE_DEFAULTS, ...(this.state.settings || {}) };
+        if (s.bg_enabled === false) {
+            return null;
+        }
         const raw = this.state.mode === "dark" ? s.bg_dark : s.bg_light;
+        if (typeof raw !== "string") {
+            return null;
+        }
+        const value = raw.trim();
+        return COLOR_RE.test(value) ? value : null;
+    }
+
+    // The CARD background for the CURRENT mode — a valid hex colour,
+    // "transparent", or null (= theme card default light #FFFFFF /
+    // dark #2A2F3B, --esy-card-bg). Three states, in order:
+    //   1. Card HIDDEN (tile_bg_enabled false) → null (no background
+    //      at all: no fill, no border, no shadow — see the
+    //      o_esy_launcher_tile_bg_off CSS rules).
+    //   2. Card TRANSPARENT (tile_bg_transparent true) → the literal
+    //      "transparent": the fill is see-through, so the icon and
+    //      name appear directly on the page background, while the
+    //      card border and shadow STAY (that is what makes it
+    //      different from hidden). The stored colour is kept, so
+    //      unticking Transparent restores it.
+    //   3. Otherwise the per-mode colour, validated with the hex
+    //      regex; a bad value falls back to the default card colour.
+    // Independent of the surrounding page background and its toggle.
+    get tileBackgroundColor() {
+        const s = { ...SIZE_DEFAULTS, ...(this.state.settings || {}) };
+        if (s.tile_bg_enabled === false) {
+            return null;
+        }
+        if (s.tile_bg_transparent === true) {
+            return "transparent";
+        }
+        const raw = this.state.mode === "dark" ? s.tile_bg_dark : s.tile_bg_light;
         if (typeof raw !== "string") {
             return null;
         }
@@ -253,11 +314,17 @@ export class EsyAppsPage extends Component {
     // size as --esy-launcher-scale (size_pct / 100, e.g. 0.7 / 1 / 1.3),
     // which the CSS uses to scale icon, tile, label and gaps together
     // from the one variable — plus a background-colour when the user
-    // chose one for this mode; empty otherwise, so the CSS token
-    // default applies untouched. Applied to the page root only — tiles
-    // and top strip keep their own surfaces. Recomputed on every
-    // render, so a change saved in My Preferences applies as soon as
-    // the dialog closes (openPreferences re-reads the settings) and a
+    // chose one for this mode AND the surrounding background is ON;
+    // empty otherwise, so the CSS token default applies untouched
+    // (or, when the toggle is OFF, the o_esy_launcher_bg_off class
+    // makes the root transparent). The card background, when the user
+    // chose one for this mode — a colour, or "transparent"
+    // (see-through, border and shadow stay) — is set as the
+    // --esy-launcher-tile-bg variable on the root: the CSS applies it
+    // ONLY to the app cards (.o_esy_app) — the app icons inside them
+    // are never styled, so they keep their original colours. Recomputed on every render,
+    // so a change saved in My Preferences applies as soon as the
+    // dialog closes (openPreferences re-reads the settings) and a
     // mode switch applies at once (the MutationObserver updates
     // state.mode).
     get rootStyle() {
@@ -265,6 +332,10 @@ export class EsyAppsPage extends Component {
         const color = this.backgroundColor;
         if (color) {
             parts.push(`background-color: ${color};`);
+        }
+        const tileColor = this.tileBackgroundColor;
+        if (tileColor) {
+            parts.push(`--esy-launcher-tile-bg: ${tileColor};`);
         }
         return parts.join(" ");
     }

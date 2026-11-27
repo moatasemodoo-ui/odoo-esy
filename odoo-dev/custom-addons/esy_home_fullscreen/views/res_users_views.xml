@@ -42,11 +42,24 @@
                          mode, so a light-mode colour never leaks into dark
                          mode. Empty = theme default (light #D9D6E7 /
                          dark #252A36). Applies to the page background
-                         behind the app tiles only; the tiles stay white
-                         cards with their own icons. -->
+                         behind the app tiles only. The toggle above it
+                         turns that surrounding background on or off
+                         (off = plain theme background). The tile
+                         background below is a SEPARATE free colour
+                         picker per mode (empty = theme default light
+                         #FFFFFF / dark #2A2F3B): it colours only the
+                         app cards, never the app icons inside them.
+                         The toggle above those colour fields shows or
+                         hides the card itself (off = bare icon + name
+                         on the page background, still clickable). -->
+                    <field name="esy_launcher_bg_enabled"/>
                     <field name="esy_launcher_bg_light" widget="color"/>
                     <field name="esy_launcher_bg_dark" widget="color"/>
-                    <div class="text-muted" colspan="2">Size: drag the slider (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Background: pick any colour for each mode, or leave a field empty to keep the theme default for that mode.</div>
+                    <field name="esy_launcher_tile_bg_enabled"/>
+                    <field name="esy_launcher_tile_bg_transparent"/>
+                    <field name="esy_launcher_tile_bg_light" widget="color"/>
+                    <field name="esy_launcher_tile_bg_dark" widget="color"/>
+                    <div class="text-muted" colspan="2">App card (بطاقة التطبيق): drag the slider to change the card size, the gaps between cards and the app-name font size together (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Show or hide the card itself: when hidden, the icon and its name appear bare on the page background and stay clickable. Card background: pick any colour for each mode (empty = theme default: white in light mode, #2A2F3B in dark mode), or tick Transparent (شفاف) to make the card see-through while its border and shadow stay. Surrounding page background (separate): turn it on or off, and pick any colour for each mode (empty = theme default for that mode). The app icons themselves never change.</div>
                 </group>
             </xpath>
         </field>
@@ -78,11 +91,24 @@
                          mode, so a light-mode colour never leaks into dark
                          mode. Empty = theme default (light #D9D6E7 /
                          dark #252A36). Applies to the page background
-                         behind the app tiles only; the tiles stay white
-                         cards with their own icons. -->
+                         behind the app tiles only. The toggle above it
+                         turns that surrounding background on or off
+                         (off = plain theme background). The tile
+                         background below is a SEPARATE free colour
+                         picker per mode (empty = theme default light
+                         #FFFFFF / dark #2A2F3B): it colours only the
+                         app cards, never the app icons inside them.
+                         The toggle above those colour fields shows or
+                         hides the card itself (off = bare icon + name
+                         on the page background, still clickable). -->
+                    <field name="esy_launcher_bg_enabled"/>
                     <field name="esy_launcher_bg_light" widget="color"/>
                     <field name="esy_launcher_bg_dark" widget="color"/>
-                    <div class="text-muted" colspan="2">Size: drag the slider (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Background: pick any colour for each mode, or leave a field empty to keep the theme default for that mode.</div>
+                    <field name="esy_launcher_tile_bg_enabled"/>
+                    <field name="esy_launcher_tile_bg_transparent"/>
+                    <field name="esy_launcher_tile_bg_light" widget="color"/>
+                    <field name="esy_launcher_tile_bg_dark" widget="color"/>
+                    <div class="text-muted" colspan="2">App card (بطاقة التطبيق): drag the slider to change the card size, the gaps between cards and the app-name font size together (50%–150%, 100% = current size) or pick a preset — the preset just moves the slider. Show or hide the card itself: when hidden, the icon and its name appear bare on the page background and stay clickable. Card background: pick any colour for each mode (empty = theme default: white in light mode, #2A2F3B in dark mode), or tick Transparent (شفاف) to make the card see-through while its border and shadow stay. Surrounding page background (separate): turn it on or off, and pick any colour for each mode (empty = theme default for that mode). The app icons themselves never change.</div>
                 </group>
             </xpath>
         </field>
