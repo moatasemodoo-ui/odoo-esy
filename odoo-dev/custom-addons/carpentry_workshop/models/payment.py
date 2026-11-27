@@ -1,17 +1,23 @@
 """دفعات المنجرة (carpentry.order.payment).
 
-كل دفعة تُرحَّل إلى قيد محاسبي حقيقي مُرحَّل في «يومية المنجرة»
-(account.journal من نوع بنك)، فيظهر في لوحة «البنوك والصناديق»
-في المحاسبة. المدفوع/المتبقي في الطلب يُحسب من الدفعات المرحّلة
-فعلاً فقط، لا من سجل داخلي.
+كل دفعة تُرحَّل إلى قيد محاسبي حقيقي مُرحَّل:
+- النقدي والتحويل البنكي والبطاقة: في «يومية المنجرة»
+  (account.journal من نوع بنك).
+- المحفظة (أي محفظة إلكترونية): في «يومية المحفظة»
+  (account.journal من نوع بنك، رمز WALLET).
+كلتا اليوميتين تظهران في لوحة «البنوك والصناديق» في المحاسبة.
+المدفوع/المتبقي في الطلب يُحسب من الدفعات المرحّلة فعلاً فقط،
+لا من سجل داخلي.
 
 نمط القيد (سند قبض من عميل، Odoo 19):
 - نوع القيد account.move هو 'entry' (قيد يومية عام؛ النوع
   'out_receipt' محجوز لمسار account.payment ولا يُنشأ يدوياً).
 - مدين: الحساب البنكي الافتراضي لليومية (حساب أصول نقدية).
   دليل الحسابات هنا فيه حساب نقدي واحد فقط (البنك 101401)،
-  فالنقدي والتحويل والبطاقة كلها تُدين هذا الحساب (النقد يُودَع
-  في البنك).
+  فكل طرق الدفع — نقدي وتحويل وبطاقة ومحفظة — تُدين هذا
+  الحساب (النقد يُودَع في البنك، وأموال المحافظ الإلكترونية
+  تُحوَّل إلى البنك؛ لا يوجد حساب محفظة منفصل في دليل
+  الحسابات). الفصل بين المحفظة وغيرها يكون باليومية لا بالحساب.
 - دائن: حساب ذمم العميل المدينة (property_account_receivable_id)
   فيقلّ ما على العميل بقيمة الدفعة (دفعة مقدمة قبل الفاتورة).
 - مرجع القيد هو رقم طلب المنجرة، والشريك هو عميل الطلب.
@@ -22,6 +28,10 @@ from odoo.exceptions import UserError, ValidationError
 JOURNAL_NAME = 'يومية المنجرة'
 JOURNAL_CODE = 'MNJ'
 JOURNAL_PARAM = 'carpentry_workshop.journal_id'
+
+WALLET_JOURNAL_NAME = 'يومية المحفظة'
+WALLET_JOURNAL_CODE = 'WALLET'
+WALLET_JOURNAL_PARAM = 'carpentry_workshop.wallet_journal_id'
 
 
 class CarpentryOrderPayment(models.Model):
@@ -44,6 +54,7 @@ class CarpentryOrderPayment(models.Model):
         ('cash', 'نقداً'),
         ('transfer', 'تحويل بنكي'),
         ('card', 'بطاقة'),
+        ('wallet', 'محفظة'),
     ], 'طريقة الدفع', default='cash', required=True)
     reference = fields.Char('المرجع')
     note = fields.Char('ملاحظة')
@@ -68,27 +79,29 @@ class CarpentryOrderPayment(models.Model):
                     'مجموع الدفعات (%s) يتجاوز إجمالي الطلب (%s).'
                     % (counted, order.amount_total))
 
-    # ----- يومية المنجرة -----
+    # ----- يوميتا المنجرة والمحفظة -----
     @api.model
-    def _ensure_carpentry_journal(self):
-        """إرجاع يومية المنجرة، وإنشاؤها إن لم تكن موجودة.
+    def _ensure_journal(self, name, code, param):
+        """إرجاع يومية بالاسم/الرمز، وإنشاؤها إن لم تكن موجودة.
         لا تُنشأ نسخة مكررة أبداً: البحث أولاً بالرمز ثم بالاسم.
         النوع 'bank' لأن سندات القبض من العملاء قبض بنكي،
         ولأن يومية البنك تظهر في لوحة «البنوك والصناديق» في المحاسبة.
-        يُحفظ معرّفها في ir.config_parameter."""
+        يُحفظ معرّفها في ir.config_parameter.
+        الحساب الافتراضي لليومية هو الحساب النقدي الوحيد في دليل
+        الحسابات (البنك)؛ لا يوجد حساب محفظة منفصل."""
         ICP = self.env['ir.config_parameter'].sudo()
         Journal = self.env['account.journal'].sudo()
         journal = Journal
-        raw = ICP.get_param(JOURNAL_PARAM)
+        raw = ICP.get_param(param)
         if raw:
             journal = Journal.browse(int(raw)).exists()
         if not journal:
             journal = Journal.search(
-                [('code', '=', JOURNAL_CODE),
+                [('code', '=', code),
                  ('company_id', '=', self.env.company.id)], limit=1)
         if not journal:
             journal = Journal.search(
-                [('name', '=', JOURNAL_NAME),
+                [('name', '=', name),
                  ('company_id', '=', self.env.company.id)], limit=1)
         if not journal:
             bank_journal = Journal.search(
@@ -101,21 +114,34 @@ class CarpentryOrderPayment(models.Model):
             if not default_account:
                 raise UserError(
                     'لا يوجد حساب بنكي/نقدي في دليل الحسابات '
-                    'لإنشاء يومية المنجرة.')
+                    'لإنشاء اليومية "%s".' % name)
             journal = Journal.create({
-                'name': JOURNAL_NAME,
-                'code': JOURNAL_CODE,
+                'name': name,
+                'code': code,
                 'type': 'bank',
                 'company_id': self.env.company.id,
                 'default_account_id': default_account.id,
                 'show_on_dashboard': True,
             })
-        ICP.set_param(JOURNAL_PARAM, journal.id)
+        ICP.set_param(param, journal.id)
         return journal
+
+    @api.model
+    def _ensure_carpentry_journal(self):
+        """إرجاع «يومية المنجرة» (للنقدي والتحويل والبطاقة)."""
+        return self._ensure_journal(
+            JOURNAL_NAME, JOURNAL_CODE, JOURNAL_PARAM)
+
+    @api.model
+    def _ensure_wallet_journal(self):
+        """إرجاع «يومية المحفظة» (لدفعات المحافظ الإلكترونية)."""
+        return self._ensure_journal(
+            WALLET_JOURNAL_NAME, WALLET_JOURNAL_CODE, WALLET_JOURNAL_PARAM)
 
     # ----- الترحيل والعكس -----
     def action_post(self):
-        """ترحيل الدفعة: إنشاء قيد محاسبي مُرحَّل في يومية المنجرة."""
+        """ترحيل الدفعة: إنشاء قيد محاسبي مُرحَّل؛ في «يومية المنجرة»
+        للنقدي والتحويل والبطاقة، وفي «يومية المحفظة» للمحفظة."""
         for payment in self:
             if payment.state != 'draft':
                 raise UserError('الدفعة مرحّلة أو ملغاة بالفعل.')
@@ -129,7 +155,10 @@ class CarpentryOrderPayment(models.Model):
                 raise UserError(
                     'مبلغ الدفعة (%s) يتجاوز المتبقي على الطلب (%s).'
                     % (payment.amount, remaining))
-            journal = self._ensure_carpentry_journal()
+            if payment.payment_method == 'wallet':
+                journal = self._ensure_wallet_journal()
+            else:
+                journal = self._ensure_carpentry_journal()
             receivable = order.partner_id.property_account_receivable_id
             if not receivable:
                 raise UserError(
@@ -138,7 +167,8 @@ class CarpentryOrderPayment(models.Model):
             debit_account = journal.default_account_id
             if not debit_account:
                 raise UserError(
-                    'يومية المنجرة بلا حساب بنكي افتراضي.')
+                    'اليومية %s بلا حساب بنكي افتراضي.'
+                    % journal.display_name)
             Move = self.env['account.move'].sudo()
             move = Move.create({
                 'move_type': 'entry',

@@ -21,6 +21,14 @@
                         </setting>
                         <div class="text-muted">اليومية المحاسبية (بنك) التي تُرحَّل فيها دفعات
                         عملاء المنجرة. تظهر في لوحة البنوك والصناديق في المحاسبة.</div>
+                        <setting string="يومية المحفظة">
+                            <field name="carpentry_wallet_journal_id"/>
+                            <button name="action_ensure_wallet_journal" type="object"
+                                    string="التأكد من إنشاء اليومية" class="btn-secondary"/>
+                        </setting>
+                        <div class="text-muted">اليومية المحاسبية (بنك) التي تُرحَّل فيها دفعات
+                        المحافظ الإلكترونية على طلبات المنجرة. تظهر في لوحة
+                        البنوك والصناديق في المحاسبة.</div>
                     </block>
                 </app>
             </xpath>
