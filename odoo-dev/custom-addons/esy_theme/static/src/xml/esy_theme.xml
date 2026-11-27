@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- Esy Theme: invisible main component. It renders nothing visible;
+         it only (re)applies the dark/light protocol when the webclient
+         mounts (same pattern as EsyGlobalSearch in esy_home_search). -->
+    <t t-name="esy_theme.EsyTheme">
+        <div class="o_esy_theme" style="display: none;" />
+    </t>
+</templates>
