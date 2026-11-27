@@ -1,0 +1,30 @@
+/* Esy Full-Screen Apps Page — the Applications list opens as one clean
+ * full-screen page with NO top bar.
+ *
+ * How it works (proven from the served bundle, no core change):
+ * - The Apps page is the theme_light_dark HomeMenu, a main_components
+ *   overlay (.o_tld_home) that already covers the whole viewport
+ *   (position: fixed; top/right/bottom/left: 0). But the top bar
+ *   (.o_main_navbar) is kept ON TOP of it (z-index 1030, transparent
+ *   background), so the user still sees the bar floating over the apps.
+ * - While the menu is open the HomeMenu adds the class `o_tld_home_open`
+ *   to <html>. These rules hide the whole top bar ONLY while that class
+ *   is present. Inner pages never get the class, so they keep the normal
+ *   top bar. Closing the menu (Escape, or clicking the empty background)
+ *   removes the class and the top bar returns.
+ * - The app tiles (.o_tld_app / .o_tld_icon) and the global search
+ *   (esy_home_search: typing opens the command palette) are untouched.
+ * - No directional properties are used, so the rules are identical in
+ *   RTL (Arabic) and LTR (English), and no colours are changed, so dark
+ *   and light mode both keep their own Apps-page background.
+ */
+html.o_tld_home_open .o_main_navbar {
+    display: none !important;
+}
+
+/* With the top bar gone, the 84px top padding that cleared it is no
+ * longer needed — bring the grid up so the page reads as one full
+ * screen. Horizontal padding stays symmetric (RTL-safe). */
+html.o_tld_home_open .o_tld_home {
+    padding-top: 40px !important;
+}
