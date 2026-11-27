@@ -1,5 +1,14 @@
 # Odoo.Esy — دليل التثبيت / Installation Guide
 
+> **إصلاحات حرجة — 2026-11-27 (راجع FIXES-2026-11-27.md):**
+> المنفذ الآن مربوط على `127.0.0.1` فقط، و`list_db = False` افتراضياً،
+> وموصل الواتساب اختياري عبر `--profile whatsapp`، والصور مثبّتة
+> (`odoo:19.0-20261123` و`postgres:16.16`)، وتثبيت الوحدات يتم عبر
+> `./tools/install-modules.sh` الذي يتخطى `flousflow_zatca` بأمان إن غابت
+> تبعيتها `l10n_sa_edi`. **قبل أي نشر: نفّذ `./tools/preflight.sh`،
+> وأكمل تدوير الأسرار في `SECURITY-ROTATION-CHECKLIST.md` — الأسرار
+> المسرّبة سابقاً لا تُبطل بحذف الملفات وحدها.**
+>
 > **ما هو Odoo.Esy؟** نظام إدارة أعمال موحّد عربي أولاً للشركات الصغيرة والمتوسطة.
 > الأقسام مترابطة وليست برامج منفصلة: المبيعات والمحاسبة والمخزون والواتساب
 > والموارد البشرية تشارك نفس البيانات ونفس العملاء (`res.partner` واحد، وشركة
@@ -63,10 +72,12 @@ docker compose up -d db
 docker compose exec db pg_isready -U "${POSTGRES_USER:-odoo}"
 
 # 4. أنشئ قاعدة العميل وثبّت الوحدات الأساسية (أول مرة فقط)
-#    odoo-esy هنا هي قيمة ODOO_DB_NAME في .env — إن غيّرتها استبدلها هنا
-#    وفي كل أمر -d لاحق. القائمة الكاملة للوحدات (10) موثقة أسفل هذا المربع.
-docker compose run --rm web odoo -c /etc/odoo/odoo.conf \
-  -d odoo-esy -i odoo_esy_brand,odoo_auto_direction,flousflow_accounting,flousflow_whatsapp,flousflow_whatsapp_meta,flousflow_zatca,mohammed_hr,esy_sale_contract,warehouse_physical_count,sale_return_manager --stop-after-init
+#    يستخدم السكربت قيمة ODOO_DB_NAME من .env تلقائياً، ويتحقق داخل
+#    حاوية web من وجود l10n_sa_edi قبل تثبيت flousflow_zatca: إن غابت
+#    ثبّت الوحدات التسع الأخرى وكتب تحذيراً في zatca-skipped.log بدل
+#    أن يفشل التثبيت كاملاً. القائمة الكاملة للوحدات (10) موثقة أسفل هذا المربع.
+./tools/install-modules.sh
+# (يدوياً، إن لزم: الأمر القديم نفسه مع -i والقائمة الكاملة، انظر §3 أدناه)
 
 > **⚠️ إن كنت تستخدم Git Bash على ويندوز:** Git Bash يحوّل المسارات الشبيهة بـ
 > `/etc/odoo/odoo.conf` في الأوامر التي تكتبها إلى `C:/Program Files/Git/etc/odoo/odoo.conf`
@@ -78,8 +89,10 @@ docker compose run --rm web odoo -c /etc/odoo/odoo.conf \
 
 # 5. شغّل كل الخدمات
 docker compose up -d
-docker compose ps            # يجب أن تكون web وdb بحالة healthy، وconnector بحالة running
+docker compose ps            # يجب أن تكون web وdb بحالة healthy
 curl -s http://127.0.0.1:8069/web/version
+# للواتساب (بعد استنساخ ./connector): docker compose --profile whatsapp up -d --build
+# عندها فقط يظهر connector بحالة running
 ```
 
 > **في كل أوامر `-d <db-name>` في هذا الدليل** (هنا وفي §5 و§7 و§8)،
@@ -218,8 +231,9 @@ server {
 ```
 
 `proxy_mode = True` في `odoo.conf` يجعل Odoo يحترم هذه الترويسات.
-صفحة `/web/database/manager` مقيّدة بهذا المستوى (أو تُغلق بـ `list_db = False`
-بعد التثبيت إن لم تعد مطلوبة).
+صفحة `/web/database/manager` مغلقة افتراضياً الآن (`list_db = False` في
+`odoo.conf` منذ إصلاح 2026-11-27) — فعّلها مؤقتاً فقط للتثبيت الأول أو
+الاستعادة عبر `ODOO_LIST_DB=true` ثم أعد إغلاقها وأعد تشغيل web.
 
 ## 7. النسخ الاحتياطي والاستعادة — Backup & restore (per client)
 
