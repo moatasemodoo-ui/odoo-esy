@@ -1,8 +1,8 @@
 {
     "name": "Esy Fixed Applications Page (real standalone page at /odoo/index)",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Hidden",
-    "summary": "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock and chat icons at the top and the app tiles below with a clear top gap; inner pages keep the normal top bar.",
+    "summary": "The Applications list is a REAL, standalone fixed page at /odoo/index (not an overlay): it opens automatically on a fresh login, the grid button always returns to it, it shows the brand, clock, chat, activity and account icons at the top and the app tiles below with a clear top gap; inner pages keep the normal top bar.",
     "author": "Odoo.Esy",
     "license": "LGPL-3",
     "depends": ["web"],

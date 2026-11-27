@@ -21,14 +21,42 @@
 // - doAction("esy_home_apps") (by tag) renders the same page from the
 //   grid button and from the fresh-login opener (home_controller.js).
 //
-// The top strip shows the three icons the user asked for — the company
-// brand (logo + Odooplus name), the clock (attendance) and the chat
-// (Discuss) — by rendering the REAL systray components from the systray
-// registry (the same components the top bar renders, so they behave
-// exactly like the top bar: the clock opens attendance, the chat opens
-// Discuss with its unread count, the brand opens the company switcher).
-// Only those three are rendered; the rest of the top bar (app menus,
-// user menu, theme switch) stays hidden on this page.
+// The top strip shows the five icons the user asked for — the company
+// brand (logo + Odooplus name), the clock (attendance), the chat
+// (Discuss), the activity (scheduled activities) and the account (user
+// avatar + dropdown) — by rendering the REAL systray components from
+// the systray registry (the same components the top bar renders, so
+// they behave exactly like the top bar: the clock opens attendance,
+// the chat opens Discuss with its unread count, the brand opens the
+// company switcher, the activity opens the activities list with its
+// count, and the account opens the user dropdown with the dark-mode
+// switch, preferences and logout). Only those five are rendered; the
+// rest of the top bar (app menus, theme switch) stays hidden on this
+// page.
+//
+// ORDER — proven, not guessed: the array below is the NavBar's own
+// order. Core NavBar (web/static/src/webclient/navbar/navbar.js)
+// takes the systray registry entries (ordered by sequence, ascending)
+// and reverses them, so the DOM order is DESCENDING sequence; in the
+// user's Arabic RTL interface a flex row renders first-DOM rightmost,
+// so the strip reads left-to-right in ASCENDING sequence — exactly
+// like the normal top bar. Sequences proven from the LIVE served
+// bundle /web/assets/2b11415/web.assets_backend.min.js on the test
+// server (grep of the registration calls):
+//   web.user_menu (account) ................. sequence 0
+//   SwitchCompanyMenu (brand) ............... sequence 1
+//   mail.activity_menu (activity) ........... sequence 20
+//   mail.messaging_menu (chat) .............. sequence 25
+//   hr_attendance.attendance_menu (clock) ... sequence 101
+// So the strip reads left-to-right as [account, brand, activity,
+// chat, clock] — the same as the normal top bar. NOTE: this corrects
+// the earlier strip order [brand, clock, chat]: the attendance clock
+// (sequence 101, the highest) sits at the right end of the strip and
+// the chat before it, and the account avatar (sequence 0, the lowest)
+// at the far left — matching the top bar. The order [brand, clock,
+// chat, activity, account] was NOT used: it contradicts the proven
+// registry order (the account would have to be rightmost, but its
+// sequence 0 puts it leftmost, and the clock 101 puts it rightmost).
 //
 // The old overlay is killed, not reused (see home_fullscreen.css):
 // - Its element (.o_tld_home) is forced display:none, so it can never
@@ -47,10 +75,18 @@ import { useService } from "@web/core/utils/hooks";
 import { ErrorHandler } from "@web/core/utils/components";
 import { _t } from "@web/core/l10n/translation";
 
-// The three top icons, in the order that renders (in the user's Arabic
-// RTL interface) as brand, clock, chat from left to right, matching the
-// top bar the user showed us.
-const TOP_SYSTRAY_KEYS = ["mail.messaging_menu", "hr_attendance.attendance_menu", "SwitchCompanyMenu"];
+// The five top icons, in DOM order = DESCENDING registry sequence
+// (exactly like the NavBar: registry ascending, then reversed). In the
+// user's Arabic RTL interface the strip therefore reads left-to-right
+// as [account, brand, activity, chat, clock] — the same as the normal
+// top bar (see the order note above).
+const TOP_SYSTRAY_KEYS = [
+    "hr_attendance.attendance_menu",
+    "mail.messaging_menu",
+    "mail.activity_menu",
+    "SwitchCompanyMenu",
+    "web.user_menu",
+];
 
 export class EsyAppsPage extends Component {
     static template = "esy_home_fullscreen.AppsPage";

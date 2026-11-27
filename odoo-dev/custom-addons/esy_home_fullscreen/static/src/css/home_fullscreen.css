@@ -18,9 +18,13 @@
  *   `o_esy_apps_page` to <html>; the rule below hides the normal top
  *   bar ONLY then. Inner app pages never get the class, so they keep
  *   the normal top bar (with the grid button that returns here).
- * - The page renders its own slim top strip with the three icons the
- *   user asked for (company brand, clock, chat) using the REAL systray
- *   components, so they behave exactly like the top bar.
+ * - The page renders its own slim top strip with the five icons the
+ *   user asked for (company brand, clock, chat, activity, account)
+ *   using the REAL systray components, so they behave exactly like
+ *   the top bar. Their order is the NavBar's own order (registry
+ *   sequence descending in the DOM), so in Arabic RTL the strip reads
+ *   left-to-right as [account, brand, activity, chat, clock] — the
+ *   same as the normal top bar (see apps_page.js for the proof).
  * - Top spacing: the strip is 48px tall and the grid has 24px of top
  *   padding, so the first row of icons sits 72px below the top edge —
  *   the same clear, comfortable gap the user asked for before.
@@ -51,7 +55,10 @@ html.o_esy_apps_page .o_main_navbar {
     flex-direction: column;
 }
 
-/* Slim top strip: only the three requested icons (brand, clock, chat).
+/* Slim top strip: only the five requested icons (account, brand,
+ * activity, chat, clock — in the NavBar's own order, so in Arabic RTL
+ * they read left-to-right as [account, brand, activity, chat, clock],
+ * the same as the normal top bar; see apps_page.js for the proof).
  * Transparent, so the page background shows through; the icons inherit
  * the page text colour, which has the right contrast in both dark and
  * light mode. The systray sits at the inline end, exactly like the

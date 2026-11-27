@@ -16,11 +16,16 @@ user: «لا تخليها صفحه فوق صفحه اريدها ثابته»).
 - The **grid (Applications) button always returns to it**: the
   controller intercepts grid-button clicks and navigates to the real
   page instead of opening the old overlay.
-- The top of the page shows the three icons the user asked for — the
-  company brand (logo + Odooplus name), the clock (attendance) and the
-  chat (Discuss) — rendered as the REAL systray components, so they
-  behave exactly like the top bar. The rest of the top bar (app menus,
-  user menu, theme switch) stays hidden on this page.
+- The top of the page shows the five icons the user asked for — the
+  company brand (logo + Odooplus name), the clock (attendance), the
+  chat (Discuss), the activity (scheduled activities, with its count)
+  and the account (user avatar + dropdown with the dark-mode switch,
+  preferences and logout) — rendered as the REAL systray components,
+  so they behave exactly like the top bar. Their order is the NavBar's
+  own order (registry sequence), so in Arabic RTL the strip reads
+  left-to-right as [account, brand, activity, chat, clock] — the same
+  as the normal top bar. The rest of the top bar (app menus, theme
+  switch) stays hidden on this page.
 - The app tiles below have a clear **72px gap from the top edge**
   (48px top strip + 24px grid padding), so they are not stuck to the
   top.
