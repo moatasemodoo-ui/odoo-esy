@@ -18,6 +18,30 @@ const ALLOWED_FILE_TYPES = [
 ];
 const MAX_RECORDING_SECONDS = 5 * 60;
 
+// crypto.randomUUID() exists only in secure contexts (HTTPS or localhost).
+// The server is reached over plain HTTP, where it is undefined, so sending
+// a message crashed with "crypto.randomUUID is not a function". Use it when
+// available, else build a UUID v4 from crypto.getRandomValues() (available
+// in every context), with a Math.random() fallback as a last resort.
+function generateIdempotencyKey() {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+        return crypto.randomUUID();
+    }
+    if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+        return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+        const r = (Math.random() * 16) | 0;
+        const v = c === "x" ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+    });
+}
+
 export class WhatsappInbox extends Component {
     static template = "flousflow_whatsapp.WhatsappInbox";
     static props = { action: { type: Object, optional: true }, "*": true };
@@ -661,7 +685,7 @@ export class WhatsappInbox extends Component {
         }
         const payload = {
             conversation_id: this.state.selected.id,
-            client_idempotency_key: crypto.randomUUID(),
+            client_idempotency_key: generateIdempotencyKey(),
             body: this.state.draft.trim(),
             message_type: this.state.attachment
                 ? (this.state.attachment.mimetype.startsWith("image/") ? "image" :
