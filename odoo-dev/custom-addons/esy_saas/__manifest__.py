@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ESY SaaS',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.4',
     'category': 'Services/SaaS',
     'summary': 'SaaS core for Odoo.Esy: plans, clients, subscriptions, provisioning of one database per client, trial expiry and plan enforcement.',
     'description': """

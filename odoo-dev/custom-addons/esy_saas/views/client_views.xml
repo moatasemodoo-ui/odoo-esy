@@ -162,7 +162,7 @@
                 <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
                 <filter string="Provisioned" name="provisioned" domain="[('provision_state', '=', 'provisioned')]"/>
                 <filter string="Provisioning Failed" name="failed" domain="[('provision_state', '=', 'failed')]"/>
-                <group expand="0" string="Group By">
+                <group string="Group By">
                     <filter string="Plan" name="plan" context="{'group_by': 'plan_id'}"/>
                     <filter string="State" name="state" context="{'group_by': 'state'}"/>
                 </group>
