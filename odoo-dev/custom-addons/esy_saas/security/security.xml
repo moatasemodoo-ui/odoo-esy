@@ -5,7 +5,6 @@
          or delete a database (those methods require SaaS Manager). -->
     <record id="group_saas_user" model="res.groups">
         <field name="name">SaaS User</field>
-        <field name="category_id" ref="base.module_category_hidden"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 
@@ -13,7 +12,6 @@
          and database deletion. -->
     <record id="group_saas_manager" model="res.groups">
         <field name="name">SaaS Manager</field>
-        <field name="category_id" ref="base.module_category_hidden"/>
         <field name="implied_ids" eval="[(4, ref('esy_saas.group_saas_user'))]"/>
     </record>
 </odoo>
