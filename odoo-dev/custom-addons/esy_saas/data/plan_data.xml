@@ -2,7 +2,7 @@
 <odoo noupdate="1">
     <!-- Default plans — INITIAL VALUES ONLY.
          The prices (149 / 299 / 499 SAR), trial days, max users and
-         allowed modules below are starting values. The owner can edit
+         storage limit below are starting values. The owner can edit
          any plan, add a new plan or delete a plan at any time from
          SaaS -> Plans in the UI; no code change is ever needed, and no
          price, trial days, max users or module list is hardcoded in
@@ -10,11 +10,14 @@
          noupdate="1" protects the owner's edits: a module upgrade
          will not overwrite a plan the owner changed, and will not
          bring back a plan the owner deleted.
-         NOTE: the module references below must exist in the addons
-         path when esy_saas is installed (they all do in this repo).
-         If esy_saas is ever installed somewhere without one of the
-         custom modules, remove that ref here first, or the install
-         stops with "External ID not found". -->
+         NOTE: the allowed modules are NOT set here. They are filled
+         in by the post_init_hook (hooks.py) which searches
+         ir.module.module by technical name. A data-file ref() to a
+         module external ID (<module>.module_<module>) is NOT reliable:
+         those xmlids do not exist in every database, and one missing
+         ref aborts the whole install with "External ID not found".
+         The hook skips a module that is not in the addons path and
+         logs a warning instead of failing. -->
     <record id="plan_basic" model="esy.saas.plan">
         <field name="name">الأساسية</field>
         <field name="code">basic</field>
@@ -23,13 +26,6 @@
         <field name="trial_days">14</field>
         <field name="max_users">3</field>
         <field name="storage_limit_gb">5.0</field>
-        <field name="allowed_module_ids" eval="[(6, 0, [
-            ref('sale.module_sale'),
-            ref('account.module_account'),
-            ref('stock.module_stock'),
-            ref('crm.module_crm'),
-            ref('flousflow_whatsapp.module_flousflow_whatsapp'),
-        ])]"/>
         <field name="description">الخطة الأساسية: المبيعات والمحاسبة والمخزون وإدارة العملاء والواتساب.</field>
     </record>
 
@@ -41,19 +37,6 @@
         <field name="trial_days">14</field>
         <field name="max_users">10</field>
         <field name="storage_limit_gb">20.0</field>
-        <field name="allowed_module_ids" eval="[(6, 0, [
-            ref('sale.module_sale'),
-            ref('account.module_account'),
-            ref('stock.module_stock'),
-            ref('crm.module_crm'),
-            ref('mrp.module_mrp'),
-            ref('purchase.module_purchase'),
-            ref('hr.module_hr'),
-            ref('project.module_project'),
-            ref('flousflow_whatsapp.module_flousflow_whatsapp'),
-            ref('flousflow_accounting.module_flousflow_accounting'),
-            ref('flousflow_zatca.module_flousflow_zatca'),
-        ])]"/>
         <field name="description">الخطة القياسية: كل ما في الأساسية، إضافة إلى التصنيع والمشتريات والموارد البشرية والمشاريع والتقارير المحاسبية والزكاة والضريبة.</field>
     </record>
 
@@ -65,29 +48,6 @@
         <field name="trial_days">14</field>
         <field name="max_users">0</field>
         <field name="storage_limit_gb">0.0</field>
-        <field name="allowed_module_ids" eval="[(6, 0, [
-            ref('sale.module_sale'),
-            ref('account.module_account'),
-            ref('stock.module_stock'),
-            ref('crm.module_crm'),
-            ref('mrp.module_mrp'),
-            ref('purchase.module_purchase'),
-            ref('hr.module_hr'),
-            ref('project.module_project'),
-            ref('point_of_sale.module_point_of_sale'),
-            ref('flousflow_whatsapp.module_flousflow_whatsapp'),
-            ref('flousflow_whatsapp_meta.module_flousflow_whatsapp_meta'),
-            ref('flousflow_accounting.module_flousflow_accounting'),
-            ref('flousflow_zatca.module_flousflow_zatca'),
-            ref('esy_sale_contract.module_esy_sale_contract'),
-            ref('esy_helpdesk.module_esy_helpdesk'),
-            ref('esy_signature.module_esy_signature'),
-            ref('esy_home_search.module_esy_home_search'),
-            ref('esy_home_fullscreen.module_esy_home_fullscreen'),
-            ref('esy_theme_bright.module_esy_theme_bright'),
-            ref('esy_root_redirect.module_esy_root_redirect'),
-            ref('esy_ai_assistant.module_esy_ai_assistant'),
-        ])]"/>
         <field name="description">الخطة المميزة: كل الميزات بدون حد لعدد المستخدمين وبدون حد للتخزين، مع نقاط البيع وكل إضافات Odoo.Esy.</field>
     </record>
 </odoo>

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ESY SaaS',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Services/SaaS',
     'summary': 'SaaS core for Odoo.Esy: plans, clients, subscriptions, provisioning of one database per client, trial expiry and plan enforcement.',
     'description': """
@@ -61,4 +61,5 @@ No Odoo core changes. No secrets in code.
     'installable': True,
     'application': True,
     'auto_install': False,
+    'post_init_hook': 'post_init_hook',
 }
