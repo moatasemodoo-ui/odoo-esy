@@ -4,7 +4,7 @@
         <field name="name">esy.saas.client.tree</field>
         <field name="model">esy.saas.client</field>
         <field name="arch" type="xml">
-            <tree string="Clients"
+            <list string="Clients"
                   decoration-danger="state == 'suspended'"
                   decoration-muted="state in ('expired', 'cancelled')"
                   decoration-success="state == 'active'">
@@ -15,7 +15,7 @@
                 <field name="provision_state" widget="badge"/>
                 <field name="db_name"/>
                 <field name="contact_email"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -123,13 +123,13 @@
                         </page>
                         <page string="Subscriptions">
                             <field name="subscription_ids">
-                                <tree>
+                                <list>
                                     <field name="plan_id"/>
                                     <field name="state" widget="badge"/>
                                     <field name="start_date"/>
                                     <field name="end_date"/>
                                     <field name="payment_state" widget="badge"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Notes">

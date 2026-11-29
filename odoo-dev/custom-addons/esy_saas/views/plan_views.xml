@@ -4,7 +4,7 @@
         <field name="name">esy.saas.plan.tree</field>
         <field name="model">esy.saas.plan</field>
         <field name="arch" type="xml">
-            <tree string="Plans">
+            <list string="Plans">
                 <field name="name"/>
                 <field name="code"/>
                 <field name="price_monthly" widget="monetary"/>
@@ -13,7 +13,7 @@
                 <field name="max_users"/>
                 <field name="storage_limit_gb"/>
                 <field name="active" widget="boolean_toggle"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -80,10 +80,10 @@
                     </group>
                     <group string="Allowed Modules">
                         <field name="allowed_module_ids" widget="many2many_tags">
-                            <tree>
+                            <list>
                                 <field name="name"/>
                                 <field name="shortdesc"/>
-                            </tree>
+                            </list>
                         </field>
                         <div class="alert alert-info" role="alert">
                             Provisioning installs exactly these modules in
