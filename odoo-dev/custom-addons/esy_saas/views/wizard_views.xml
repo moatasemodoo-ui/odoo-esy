@@ -22,16 +22,11 @@
         </field>
     </record>
 
-    <!-- Delete-database confirmation. -->
-    <record id="action_delete_wizard" model="ir.actions.act_window">
-        <field name="name">Delete Database</field>
-        <field name="res_model">esy.saas.delete.wizard</field>
-        <field name="view_mode">form</field>
-        <field name="view_id" ref="view_delete_wizard_form"/>
-        <field name="target">new</field>
-        <field name="context">{'default_client_id': active_id}</field>
-    </record>
-
+    <!-- Delete-database confirmation view.
+         NOTE: this view MUST stay above action_delete_wizard below:
+         the action references it (view_id), and Odoo loads the records
+         of a file top to bottom, so a ref to a record defined later in
+         the same file fails with "External ID not found". -->
     <record id="view_delete_wizard_form" model="ir.ui.view">
         <field name="name">esy.saas.delete.wizard.form</field>
         <field name="model">esy.saas.delete.wizard</field>
@@ -55,5 +50,15 @@
                 </sheet>
             </form>
         </field>
+    </record>
+
+    <!-- Delete-database confirmation action. -->
+    <record id="action_delete_wizard" model="ir.actions.act_window">
+        <field name="name">Delete Database</field>
+        <field name="res_model">esy.saas.delete.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_delete_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_client_id': active_id}</field>
     </record>
 </odoo>
