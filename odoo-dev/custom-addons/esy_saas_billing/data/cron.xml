@@ -4,7 +4,7 @@
          by default. Both crons run as the admin (base.user_root). -->
     <record id="cron_esy_saas_billing_invoices" model="ir.cron">
         <field name="name">SaaS Billing: create monthly invoices</field>
-        <field name="model_id" ref="model_esy_saas_subscription"/>
+        <field name="model_id" ref="esy_saas.model_esy_saas_subscription"/>
         <field name="user_id" ref="base.user_root"/>
         <field name="state">code</field>
         <field name="code">model._cron_create_invoices()</field>
@@ -15,7 +15,7 @@
 
     <record id="cron_esy_saas_billing_overdue" model="ir.cron">
         <field name="name">SaaS Billing: check overdue subscriptions</field>
-        <field name="model_id" ref="model_esy_saas_subscription"/>
+        <field name="model_id" ref="esy_saas.model_esy_saas_subscription"/>
         <field name="user_id" ref="base.user_root"/>
         <field name="state">code</field>
         <field name="code">model._cron_check_overdue()</field>

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ESY SaaS Billing',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.4',
     'category': 'Accounting',
     'summary': 'SaaS billing for Odoo.Esy: monthly invoicing, overdue follow-up and Stripe Checkout + webhooks.',
     'description': """
