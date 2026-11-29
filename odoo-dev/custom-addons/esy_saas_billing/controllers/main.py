@@ -92,6 +92,28 @@ class EsySaasBillingController(http.Controller):
                     "in test mode first, before payments can be accepted."
                 ),
             )
+        # Enforce the test-mode flag: a live key in test mode (or a
+        # test key in live mode) must never reach Stripe.
+        test_mode = str(params.get_param(PARAM_TEST_MODE, True)).lower() not in (
+            "false", "0", "")
+        if test_mode and not secret.startswith("sk_test_"):
+            return _error_page(
+                _("Stripe test mode"),
+                _(
+                    "Stripe test mode is ON, but the secret key is not a "
+                    "test key (sk_test_). Fix the key in Settings "
+                    "(SaaS Billing) before accepting payments."
+                ),
+            )
+        if not test_mode and not secret.startswith("sk_live_"):
+            return _error_page(
+                _("Stripe live mode"),
+                _(
+                    "Stripe test mode is OFF, but the secret key is not a "
+                    "live key (sk_live_). Fix the key in Settings "
+                    "(SaaS Billing) before accepting payments."
+                ),
+            )
         try:
             subscription_id = int(subscription_id or 0)
         except (TypeError, ValueError):
@@ -142,6 +164,12 @@ class EsySaasBillingController(http.Controller):
             "line_items[0][price_data][recurring][interval]": "month",
             "line_items[0][price_data][product_data][name]": plan.name,
             "metadata[subscription_id]": str(subscription.id),
+            # Copy the subscription id onto the Stripe subscription AND
+            # its invoices: invoice objects carry neither
+            # client_reference_id nor the session metadata, so without
+            # this the invoice.paid / invoice.payment_failed webhooks
+            # can never be matched to a subscription.
+            "subscription_data[metadata][subscription_id]": str(subscription.id),
         }
         try:
             response = requests.post(
@@ -219,8 +247,19 @@ class EsySaasBillingController(http.Controller):
             _logger.warning("SaaS billing: webhook payload is not valid JSON.")
             return
         event_type = event.get("type")
+        event_id = event.get("id")
         data_object = (event.get("data") or {}).get("object") or {}
         _logger.info("SaaS billing: webhook event %s received.", event_type)
+        # Idempotency: Stripe redelivers an event it thinks was not
+        # acknowledged. A redelivery of an already-processed event is
+        # skipped instead of applied twice. The record is created only
+        # after the event was applied, so a failed processing stays
+        # retryable.
+        if event_id and self._is_event_processed(event_id):
+            _logger.info(
+                "SaaS billing: webhook event %s already processed, skipping.",
+                event_id)
+            return
         if event_type in ("checkout.session.completed", "invoice.paid"):
             self._apply_payment_success(data_object)
         elif event_type == "invoice.payment_failed":
@@ -229,6 +268,28 @@ class EsySaasBillingController(http.Controller):
             _logger.info(
                 "SaaS billing: webhook event %s ignored (not handled).", event_type
             )
+            return
+        if event_id:
+            self._record_event(event_id, event_type)
+
+    def _is_event_processed(self, event_id):
+        return bool(
+            request.env["esy.saas.stripe.event"]
+            .sudo()
+            .search([("event_id", "=", event_id)], limit=1)
+        )
+
+    def _record_event(self, event_id, event_type):
+        try:
+            request.env["esy.saas.stripe.event"].sudo().create({
+                "event_id": event_id,
+                "event_type": event_type,
+            })
+        except Exception:
+            # A race (two deliveries at once) raises on the UNIQUE
+            # constraint; the event was already processed, so ignore.
+            _logger.info(
+                "SaaS billing: webhook event %s already recorded.", event_id)
 
     def _verify_signature(self, payload, webhook_secret):
         """Verify the Stripe-Signature header (t=...,v1=...).
@@ -256,20 +317,54 @@ class EsySaasBillingController(http.Controller):
         if abs(int(time.time()) - event_time) > SIGNATURE_TOLERANCE_SECONDS:
             _logger.warning("SaaS billing: webhook timestamp too old, rejected.")
             return False
-        signed_payload = ("%s.%s" % (timestamp, payload.decode("utf-8", "ignore"))).encode("utf-8")
+        signed_payload = timestamp.encode("utf-8") + b"." + payload
         expected = hmac.new(
             webhook_secret.encode("utf-8"), signed_payload, hashlib.sha256
         ).hexdigest()
         return any(hmac.compare_digest(expected, sig) for sig in signatures)
 
     def _find_subscription(self, data_object):
-        """Find the subscription from client_reference_id or metadata."""
+        """Find the subscription an event belongs to.
+
+        Tries, in order:
+        1. ``client_reference_id`` (checkout sessions carry it).
+        2. ``metadata.subscription_id`` (sessions and invoices whose
+           metadata was set through subscription_data carry it).
+        3. The invoice's ``subscription`` field — the Stripe
+           subscription id — matched against the stored
+           ``stripe_subscription_id``.
+        4. ``parent.subscription_details`` (newer Stripe API invoice
+           shape): its metadata, then its subscription id.
+        Invoice objects carry neither client_reference_id nor the
+        session metadata, so (3) and (4) are what make invoice.paid /
+        invoice.payment_failed matchable at all.
+        """
         subscription_id = (
             data_object.get("client_reference_id")
             or (data_object.get("metadata") or {}).get("subscription_id")
         )
-        if not subscription_id:
-            return None
+        if subscription_id:
+            subscription = self._browse_subscription(subscription_id)
+            if subscription:
+                return subscription
+        stripe_sub_id = data_object.get("subscription")
+        if stripe_sub_id:
+            subscription = self._find_by_stripe_subscription(stripe_sub_id)
+            if subscription:
+                return subscription
+        parent = data_object.get("parent") or {}
+        details = parent.get("subscription_details") or {}
+        subscription_id = (details.get("metadata") or {}).get("subscription_id")
+        if subscription_id:
+            subscription = self._browse_subscription(subscription_id)
+            if subscription:
+                return subscription
+        stripe_sub_id = details.get("subscription")
+        if stripe_sub_id:
+            return self._find_by_stripe_subscription(stripe_sub_id)
+        return None
+
+    def _browse_subscription(self, subscription_id):
         try:
             subscription_id = int(subscription_id)
         except (TypeError, ValueError):
@@ -278,6 +373,17 @@ class EsySaasBillingController(http.Controller):
             request.env["esy.saas.subscription"].sudo().browse(subscription_id)
         )
         return subscription if subscription.exists() else None
+
+    def _find_by_stripe_subscription(self, stripe_subscription_id):
+        subscription = (
+            request.env["esy.saas.subscription"]
+            .sudo()
+            .search(
+                [("stripe_subscription_id", "=", stripe_subscription_id)],
+                limit=1,
+            )
+        )
+        return subscription or None
 
     def _apply_payment_success(self, data_object):
         from dateutil.relativedelta import relativedelta
@@ -289,16 +395,35 @@ class EsySaasBillingController(http.Controller):
                 data_object.get("client_reference_id"),
             )
             return
+        # Remember the Stripe subscription id from the checkout
+        # session, so later invoice events can be matched to it.
+        stripe_sub_id = data_object.get("subscription")
+        if stripe_sub_id and not subscription.stripe_subscription_id:
+            subscription.write({"stripe_subscription_id": stripe_sub_id})
         today = fields.Date.today()
-        values = {
-            "payment_state": "paid",
-            "state": "active",
-        }
+        values = {"payment_state": "paid"}
+        # Only a trial or suspended subscription becomes active on
+        # payment. A cancelled or expired subscription must NOT be
+        # resurrected by a late payment.
+        reactivate = subscription.state in ("trial", "suspended")
+        if reactivate:
+            values["state"] = "active"
+            # The pre-suspend state was consumed by this reactivation.
+            values["suspended_from_state"] = False
         if not subscription.next_invoice_date or subscription.next_invoice_date <= today:
             values["next_invoice_date"] = today + relativedelta(months=1)
         subscription.write(values)
-        if subscription.client_id:
-            subscription.client_id.write({"state": "active"})
+        if reactivate and subscription.client_id:
+            # Reactivate (not just flip the label): a suspended
+            # client's users stay deactivated until they are
+            # re-activated in the client database.
+            try:
+                subscription.client_id.action_reactivate()
+            except Exception:
+                _logger.exception(
+                    "SaaS billing: paid, but could not reactivate client %s "
+                    "(subscription %s).",
+                    subscription.client_id.id, subscription.id)
         _logger.info(
             "SaaS billing: subscription %s marked paid (Stripe).",
             subscription.id,

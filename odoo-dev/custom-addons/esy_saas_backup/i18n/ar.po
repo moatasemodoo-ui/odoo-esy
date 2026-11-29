@@ -80,16 +80,6 @@ msgid "Backups"
 msgstr "النسخ الاحتياطية"
 
 #. module: esy_saas_backup
-#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_client__backup_count
-msgid "Backup Count"
-msgstr "عدد النسخ الاحتياطية"
-
-#. module: esy_saas_backup
-#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_client__last_backup_date
-msgid "Last Backup Date"
-msgstr "تاريخ آخر نسخة احتياطية"
-
-#. module: esy_saas_backup
 #: model:ir.model.fields,field_description:esy_saas_backup.field_res_config_settings__esy_saas_backup_dir
 msgid "SaaS Backup Directory"
 msgstr "مجلد النسخ الاحتياطية (SaaS)"
@@ -168,3 +158,23 @@ msgstr "تم إنشاء النسخة الاحتياطية بنجاح: %s"
 #: code:addons/esy_saas_backup/models/esy_saas_client.py:0
 msgid "Backup failed: %s"
 msgstr "فشل النسخ الاحتياطي: %s"
+
+#. module: esy_saas_backup
+#: model:ir.module.module,shortdesc:esy_saas_backup.module_esy_saas_backup
+msgid "ESY SaaS Backup"
+msgstr "النسخ الاحتياطي لـ SaaS في Odoo.Esy"
+
+#. module: esy_saas_backup
+#: model:ir.module.module,summary:esy_saas_backup.module_esy_saas_backup
+msgid "Automated per-client database backups for Odoo.Esy SaaS"
+msgstr "نسخ احتياطي تلقائي لقاعدة بيانات كل عميل في SaaS لـ Odoo.Esy"
+
+#. module: esy_saas_backup
+#: model:ir.cron,name:esy_saas_backup.cron_daily_backup
+msgid "SaaS: Daily Client Backups"
+msgstr "SaaS: النسخ الاحتياطي اليومي للعملاء"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,help:esy_saas_backup.field_esy_saas_backup__file_size
+msgid "Size of the backup file in bytes. A Float is used because a database zip can exceed the 2.1 GB limit of a 32-bit Integer."
+msgstr "حجم ملف النسخة الاحتياطية بالبايت. يُستخدم رقم عشري (Float) لأن ملف قاعدة البيانات المضغوط قد يتجاوز حد 2.1 غيغابايت لنوع Integer (32 بت)."

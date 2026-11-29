@@ -14,6 +14,6 @@ class AccountMove(models.Model):
 
     esy_saas_subscription_id = fields.Many2one(
         'esy.saas.subscription', string='SaaS Subscription',
-        ondelete='set null',
+        ondelete='set null', index=True,
         help='Subscription this invoice belongs to (SaaS billing).',
     )

@@ -40,5 +40,6 @@
         <field name="view_mode">form</field>
         <field name="view_id" ref="view_esy_saas_settings"/>
         <field name="target">inline</field>
+        <field name="groups_id" eval="[(4, ref('esy_saas.group_saas_manager'))]"/>
     </record>
 </odoo>

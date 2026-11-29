@@ -1,12 +1,7 @@
 """SaaS backup settings (SaaS Settings / res.config.settings).
 
-NOTE: the field ``esy_saas_backup_dir`` is defined here, in the backup
-module, as specified in Module 3 of the SaaS design spec. The Module 1
-section of the same spec also lists an ``esy_saas_backup_dir`` field in
-the ``esy_saas`` settings; if the ``esy_saas`` module defines a field
-with this same name, one of the two definitions must be removed or
-Odoo will refuse to install with a duplicate-field error. The backup
-module is the owner of this setting.
+The backup directory and keep-count are owned by this module; the
+``esy_saas`` settings deliberately do not define them.
 """
 
 from odoo import fields, models

@@ -2,10 +2,11 @@
 # This file contains the translation of the following modules:
 # 	* esy_saas_billing
 #
-# NOTE: view strings that are already written in Arabic in the XML
-# (billing group, buttons, help texts) need no entry here. Selection
-# labels of payment_state are defined in esy_saas and translated
-# there; they are deliberately NOT duplicated here.
+# NOTE: view strings are written in English in the XML and translated
+# here (Arabic-only hardcoded strings were rewritten in English so an
+# English-language user does not see Arabic). Selection labels of
+# payment_state are defined in esy_saas and translated there; they
+# are deliberately NOT duplicated here.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
@@ -41,11 +42,6 @@ msgstr "فوترة SaaS: إنشاء الفواتير الشهرية"
 #: model:ir.cron,name:esy_saas_billing.cron_esy_saas_billing_overdue
 msgid "SaaS Billing: check overdue subscriptions"
 msgstr "فوترة SaaS: فحص الاشتراكات المتأخرة"
-
-#. module: esy_saas_billing
-#: model:ir.model.fields,field_description:esy_saas_billing.field_account_move__esy_saas_subscription_id
-msgid "SaaS Subscription"
-msgstr "اشتراك SaaS"
 
 #. module: esy_saas_billing
 #: model:ir.model.fields,field_description:esy_saas_billing.field_esy_saas_client__partner_id
@@ -178,3 +174,204 @@ msgstr "رفضت Stripe فتح صفحة الدفع. تحقق من مفاتيح S
 #: code:addons/esy_saas_billing/controllers/main.py:0
 msgid "Stripe did not return a payment page. Please try again later."
 msgstr "لم تُرجع Stripe صفحة دفع. حاول لاحقاً."
+
+#. module: esy_saas_billing
+#: model:ir.model,name:esy_saas_billing.model_esy_saas_stripe_event
+msgid "SaaS Stripe Webhook Event"
+msgstr "حدث Webhook من Stripe لـ SaaS"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_esy_saas_subscription__stripe_subscription_id
+msgid "Stripe Subscription ID"
+msgstr "معرّف اشتراك Stripe"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_esy_saas_stripe_event__event_id
+msgid "Stripe Event ID"
+msgstr "معرّف حدث Stripe"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_esy_saas_stripe_event__event_type
+msgid "Event Type"
+msgstr "نوع الحدث"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_esy_saas_stripe_event__received_at
+msgid "Received At"
+msgstr "وقت الاستلام"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_esy_saas_subscription__stripe_subscription_id
+msgid "Stripe subscription id (sub_...) created by the first Checkout session. Webhook invoice events carry only this id, so it is how invoice.paid / invoice.payment_failed are matched back to this subscription."
+msgstr "معرّف اشتراك Stripe (sub_...) الذي أنشأته أول جلسة Checkout. أحداث فواتير Webhook تحمل هذا المعرّف فقط، لذلك به تتم مطابقة invoice.paid / invoice.payment_failed مع هذا الاشتراك."
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_esy_saas_subscription__last_invoice_id
+msgid "Most recent invoice generated for this subscription."
+msgstr "أحدث فاتورة أُنشئت لهذا الاشتراك."
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_esy_saas_client__partner_id
+msgid "Customer in the master database used for SaaS invoices. Created automatically when the first invoice is generated."
+msgstr "العميل في قاعدة البيانات الرئيسية المستخدم لفواتير SaaS. يُنشأ تلقائياً عند إنشاء أول فاتورة."
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_res_config_settings__esy_saas_billing_stripe_secret
+msgid "Secret key from the Stripe dashboard (starts with sk_test_ in test mode, sk_live_ in live mode). Never share it."
+msgstr "المفتاح السرّي من لوحة Stripe (يبدأ بـ sk_test_ في الوضع التجريبي، وsk_live_ في الوضع الحي). لا تشاركه أبداً."
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_res_config_settings__esy_saas_billing_stripe_publishable
+msgid "Publishable key from the Stripe dashboard (starts with pk_test_ in test mode, pk_live_ in live mode)."
+msgstr "المفتاح العام من لوحة Stripe (يبدأ بـ pk_test_ في الوضع التجريبي، وpk_live_ في الوضع الحي)."
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_res_config_settings__esy_saas_billing_stripe_webhook_secret
+msgid "Signing secret of the webhook endpoint in the Stripe dashboard (starts with whsec_). Used to verify that webhook calls really come from Stripe."
+msgstr "سرّ توقيع نقطة Webhook في لوحة Stripe (يبدأ بـ whsec_). يُستخدم للتحقق من أن مكالمات Webhook تأتي فعلاً من Stripe."
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_res_config_settings__esy_saas_billing_test_mode
+msgid "When on, only test keys (sk_test_ / pk_test_) should be used and no real money moves."
+msgstr "عند تفعيله، يجب استخدام مفاتيح تجريبية فقط (sk_test_ / pk_test_) ولا يتحرك أي مبلغ حقيقي."
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,help:esy_saas_billing.field_res_config_settings__esy_saas_billing_grace_days
+msgid "Days after an invoice due date before an overdue subscription suspends the client."
+msgstr "الأيام بعد تاريخ استحقاق الفاتورة قبل أن يوقف الاشتراك المتأخر العميل."
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_subscription_form_billing
+msgid "Billing"
+msgstr "الفوترة"
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_subscription_form_billing
+msgid "Create Invoice Now"
+msgstr "إنشاء فاتورة الآن"
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_subscription_form_billing
+msgid "Pay via Stripe"
+msgstr "الدفع عبر Stripe"
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_subscription_form_billing
+msgid "Stripe Settings"
+msgstr "إعدادات Stripe"
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_subscription_form_billing
+msgid "Invoices are created as drafts by the daily cron (or with \"Create Invoice Now\") and are listed on the Invoices page. Payment state and the next invoice date are shown at the top of this form."
+msgstr "تُنشأ الفواتير كمسودات بواسطة المهمة اليومية (أو بزر «إنشاء فاتورة الآن») وتظهر في صفحة الفواتير. حالة الدفع وتاريخ الفاتورة التالية يظهران أعلى هذا النموذج."
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "Test Stripe Connection"
+msgstr "اختبار الاتصال بـ Stripe"
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "Stripe"
+msgstr "Stripe"
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "How to enable payments?"
+msgstr "كيف تُفعَّل المدفوعات؟"
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "Create a Stripe account and enable test mode."
+msgstr "أنشئ حساباً في Stripe وفعّل الوضع التجريبي (Test mode)."
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "Copy the secret key (starts with sk_test_), the publishable key (starts with pk_test_) and paste them above, then save."
+msgstr "انسخ المفتاح السرّي (يبدأ بـ sk_test_) والمفتاح العام (يبدأ بـ pk_test_) والصقهما أعلاه، ثم احفظ."
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "In the Stripe dashboard add a webhook pointing to /esy_saas_billing/stripe/webhook on the server address, and copy the signing secret (starts with whsec_) and paste it above."
+msgstr "في لوحة Stripe أضف Webhook يشير إلى /esy_saas_billing/stripe/webhook على عنوان الخادم، وانسخ سرّ التوقيع (يبدأ بـ whsec_) والصقه أعلاه."
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "Click \"Test Stripe Connection\" to confirm the key works."
+msgstr "اضغط «اختبار الاتصال بـ Stripe» للتأكد من عمل المفتاح."
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "No key is ever saved in code; keys are saved in the system settings only. And no real money is ever charged while test mode is on."
+msgstr "لا يُحفظ أي مفتاح في الكود أبداً؛ المفاتيح تُحفظ في إعدادات النظام فقط. ولا يُخصم أي مبلغ حقيقي ما دام الوضع التجريبي مفعّلاً."
+
+#. module: esy_saas_billing
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "Prices are never written here: each plan's price is read from the plan record itself (SaaS - Plans), and the owner can edit any plan or add a new plan at any time."
+msgstr "الأسعار لا تُكتب هنا إطلاقاً: سعر كل خطة يُقرأ من سجل الخطة نفسه (SaaS ← الخطط)، ويمكن للمالك تعديل أي خطة أو إضافة خطة جديدة في أي وقت."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/saas_subscription.py:0
+msgid "Only a SaaS Manager can do this. Ask a SaaS Manager."
+msgstr "لا يستطيع فعل هذا إلا مدير SaaS. اسأل مدير SaaS."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/saas_subscription.py:0
+msgid "Cannot create an invoice for subscription %s: it is %s."
+msgstr "لا يمكن إنشاء فاتورة للاشتراك %s: حالته %s."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/saas_subscription.py:0
+msgid "No sale journal exists for the company. Create one (Accounting -> Configuration -> Journals) before invoicing subscription %s."
+msgstr "لا توجد يومية مبيعات للشركة. أنشئ واحدة (المحاسبة ← الإعدادات ← اليوميات) قبل فوترة الاشتراك %s."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+msgid "Stripe test mode is ON, but the secret key does not start with sk_test_. Enter a test key, or turn test mode off to use a live key."
+msgstr "الوضع التجريبي لـ Stripe مفعّل، لكن المفتاح السرّي لا يبدأ بـ sk_test_. أدخل مفتاحاً تجريبياً، أو أوقف الوضع التجريبي لاستخدام مفتاح حي."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+msgid "Stripe test mode is ON, but the publishable key does not start with pk_test_."
+msgstr "الوضع التجريبي لـ Stripe مفعّل، لكن المفتاح العام لا يبدأ بـ pk_test_."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+msgid "Stripe test mode is OFF, but the secret key does not start with sk_live_. Enter a live key, or turn test mode on to use a test key."
+msgstr "الوضع التجريبي لـ Stripe متوقف، لكن المفتاح السرّي لا يبدأ بـ sk_live_. أدخل مفتاحاً حياً، أو فعّل الوضع التجريبي لاستخدام مفتاح تجريبي."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+msgid "Stripe test mode is OFF, but the publishable key does not start with pk_live_."
+msgstr "الوضع التجريبي لـ Stripe متوقف، لكن المفتاح العام لا يبدأ بـ pk_live_."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Stripe test mode"
+msgstr "الوضع التجريبي لـ Stripe"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Stripe test mode is ON, but the secret key is not a test key (sk_test_). Fix the key in Settings (SaaS Billing) before accepting payments."
+msgstr "الوضع التجريبي لـ Stripe مفعّل، لكن المفتاح السرّي ليس مفتاحاً تجريبياً (sk_test_). صحّح المفتاح في الإعدادات (فوترة SaaS) قبل قبول المدفوعات."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Stripe live mode"
+msgstr "الوضع الحي لـ Stripe"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Stripe test mode is OFF, but the secret key is not a live key (sk_live_). Fix the key in Settings (SaaS Billing) before accepting payments."
+msgstr "الوضع التجريبي لـ Stripe متوقف، لكن المفتاح السرّي ليس مفتاحاً حياً (sk_live_). صحّح المفتاح في الإعدادات (فوترة SaaS) قبل قبول المدفوعات."

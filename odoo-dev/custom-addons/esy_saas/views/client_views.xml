@@ -58,24 +58,31 @@
                 <header>
                     <button name="action_provision" type="object"
                             string="Provision" class="btn-primary"
+                            groups="esy_saas.group_saas_manager"
                             invisible="provision_state == 'provisioned'"/>
                     <button name="action_provision" type="object"
                             string="Provision Again" class="btn-primary"
+                            groups="esy_saas.group_saas_manager"
                             invisible="provision_state != 'failed'"/>
                     <button name="action_suspend" type="object"
                             string="Suspend" class="btn-warning"
+                            groups="esy_saas.group_saas_manager"
                             invisible="state not in ('trial', 'active')"/>
                     <button name="action_reactivate" type="object"
                             string="Reactivate" class="btn-primary"
+                            groups="esy_saas.group_saas_manager"
                             invisible="state != 'suspended'"/>
                     <button name="action_reset_admin_password" type="object"
                             string="Reset Admin Password"
+                            groups="esy_saas.group_saas_manager"
                             invisible="provision_state != 'provisioned'"/>
                     <button name="action_cancel" type="object"
                             string="Cancel" class="btn-danger"
+                            groups="esy_saas.group_saas_manager"
                             invisible="state == 'cancelled'"/>
                     <button name="%(esy_saas.action_delete_wizard)d" type="action"
                             string="Delete Database" class="btn-danger"
+                            groups="esy_saas.group_saas_manager"
                             invisible="state != 'cancelled'"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="trial,active,suspended,expired,cancelled"/>
@@ -108,7 +115,7 @@
                                 The admin password is shown only once, in a
                                 popup, when the database is provisioned or
                                 when the password is reset. It is never
-                                stored here.
+                                stored in the database.
                             </div>
                         </page>
                         <page string="Plan Violations">
@@ -162,7 +169,7 @@
                 <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
                 <filter string="Provisioned" name="provisioned" domain="[('provision_state', '=', 'provisioned')]"/>
                 <filter string="Provisioning Failed" name="failed" domain="[('provision_state', '=', 'failed')]"/>
-                <group string="Group By">
+                <group>
                     <filter string="Plan" name="plan" context="{'group_by': 'plan_id'}"/>
                     <filter string="State" name="state" context="{'group_by': 'state'}"/>
                 </group>

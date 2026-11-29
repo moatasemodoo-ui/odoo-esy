@@ -1,39 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Billing tab on the subscription form.
+    <!-- Billing page on the subscription form.
          The esy_saas subscription form view is
-         esy_saas.view_subscription_form. The xpath targets the
-         <form> element itself, so it works whether or not the esy_saas
-         form uses a notebook or a sheet. -->
+         esy_saas.view_subscription_form and it already has a
+         <notebook> (with the Invoices page) and the fields
+         payment_state / next_invoice_date / invoice_ids in its
+         sheet, so this extension only adds what billing itself
+         owns: the last invoice and the billing actions. Adding the
+         shared fields again would duplicate them in the composed
+         view. The page goes inside the notebook (not under <form>,
+         which would render below the chatter, outside the sheet). -->
     <record id="view_esy_saas_subscription_form_billing" model="ir.ui.view">
         <field name="name">esy.saas.subscription.form.billing</field>
         <field name="model">esy.saas.subscription</field>
         <field name="inherit_id" ref="esy_saas.view_subscription_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <group string="الفوترة">
-                    <field name="payment_state" widget="badge"/>
-                    <field name="last_invoice_id"/>
-                    <field name="next_invoice_date"/>
+            <xpath expr="//notebook" position="inside">
+                <page string="Billing">
                     <group>
-                        <button name="action_create_invoice" type="object"
-                                string="إنشاء فاتورة الآن" class="btn-primary"/>
-                        <button name="action_open_stripe_checkout" type="object"
-                                string="الدفع عبر Stripe"/>
-                        <button name="%(esy_saas_billing.action_esy_saas_billing_settings)d"
-                                type="action" string="إعدادات Stripe"/>
+                        <field name="last_invoice_id"/>
+                        <group>
+                            <button name="action_create_invoice" type="object"
+                                    string="Create Invoice Now" class="btn-primary"
+                                    groups="esy_saas.group_saas_manager"/>
+                            <button name="action_open_stripe_checkout" type="object"
+                                    string="Pay via Stripe"
+                                    groups="esy_saas.group_saas_manager"/>
+                            <button name="%(esy_saas_billing.action_esy_saas_billing_settings)d"
+                                    type="action" string="Stripe Settings"
+                                    groups="esy_saas.group_saas_manager"/>
+                        </group>
                     </group>
-                    <field name="invoice_ids" nolabel="1">
-                        <list string="الفواتير">
-                            <field name="name"/>
-                            <field name="invoice_date"/>
-                            <field name="invoice_date_due"/>
-                            <field name="amount_total"/>
-                            <field name="state" widget="badge"/>
-                            <field name="payment_state" widget="badge"/>
-                        </list>
-                    </field>
-                </group>
+                    <div class="alert alert-info" role="alert">
+                        Invoices are created as drafts by the daily cron
+                        (or with "Create Invoice Now") and are listed on
+                        the Invoices page. Payment state and the next
+                        invoice date are shown at the top of this form.
+                    </div>
+                </page>
             </xpath>
         </field>
     </record>

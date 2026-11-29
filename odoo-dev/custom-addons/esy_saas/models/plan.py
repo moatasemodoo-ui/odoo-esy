@@ -68,6 +68,15 @@ class EsySaasPlan(models.Model):
         'CHECK(price_monthly >= 0)',
         'The monthly price cannot be negative.',
     )
+    # The code is the key the post_init_hook uses to recognise the
+    # shipped default plans; duplicates would make the hook fill only
+    # the first match, so it must be unique. (NULL codes are fine:
+    # Postgres UNIQUE allows several NULLs, so a plan without a code
+    # is unaffected.)
+    _unique_code = models.Constraint(
+        'UNIQUE(code)',
+        'The plan code must be unique.',
+    )
     _check_trial_days = models.Constraint(
         'CHECK(trial_days >= 0)',
         'The trial days cannot be negative.',

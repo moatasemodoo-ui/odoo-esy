@@ -4,6 +4,7 @@
         <record id="cron_daily_backup" model="ir.cron">
             <field name="name">SaaS: Daily Client Backups</field>
             <field name="model_id" ref="model_esy_saas_backup"/>
+            <field name="user_id" ref="base.user_root"/>
             <field name="state">code</field>
             <field name="code">model.cron_daily_backup()</field>
             <field name="interval_number">1</field>

@@ -2,8 +2,11 @@
 """One-time password wizard (esy.saas.password.wizard).
 
 Shows a generated client admin password ONCE. The password is never
-stored on the client record — it exists only in this transient wizard
-until the admin closes it.
+stored on the client record — and never in this wizard's table either:
+the popup is opened with the password in the action context only (see
+``esy.saas.client._open_password_wizard``), so no record is created
+when the admin reads it. This model exists only so the form view has
+somewhere to render; its table should stay empty.
 """
 from odoo import fields, models
 

@@ -16,7 +16,7 @@
             <form string="SaaS Billing Settings">
                 <header>
                     <button name="action_esy_saas_billing_test_stripe" type="object"
-                            string="اختبار الاتصال بـ Stripe" class="btn-primary"/>
+                            string="Test Stripe Connection" class="btn-primary"/>
                 </header>
                 <sheet>
                     <group string="Stripe">
@@ -25,17 +25,17 @@
                         <field name="esy_saas_billing_stripe_publishable"/>
                         <field name="esy_saas_billing_stripe_webhook_secret" password="True"/>
                     </group>
-                    <group string="الفوترة">
+                    <group string="Billing">
                         <field name="esy_saas_billing_grace_days"/>
                     </group>
-                    <group string="كيف تُفعَّل المدفوعات؟">
+                    <group string="How to enable payments?">
                         <div class="alert alert-info" role="alert">
-                            <p>1. أنشئ حساباً في Stripe وفعّل الوضع التجريبي (Test mode).</p>
-                            <p>2. انسخ المفتاح السرّي (يبدأ بـ sk_test_) والمفتاح العام (يبدأ بـ pk_test_) والصقهما أعلاه، ثم احفظ.</p>
-                            <p>3. في لوحة Stripe أضف Webhook يشير إلى ‎/esy_saas_billing/stripe/webhook‎ على عنوان الخادم، وانسخ سرّ التوقيع (يبدأ بـ whsec_) والصقه أعلاه.</p>
-                            <p>4. اضغط «اختبار الاتصال بـ Stripe» للتأكد من عمل المفتاح.</p>
-                            <p>لا يُحفظ أي مفتاح في الكود أبداً؛ المفاتيح تُحفظ في إعدادات النظام فقط. ولا يُخصم أي مبلغ حقيقي ما دام الوضع التجريبي مفعّلاً.</p>
-                            <p>الأسعار لا تُكتب هنا إطلاقاً: سعر كل خطة يُقرأ من سجل الخطة نفسه (SaaS ← الخطط)، ويمكن للمالك تعديل أي خطة أو إضافة خطة جديدة في أي وقت.</p>
+                            <p>1. Create a Stripe account and enable test mode.</p>
+                            <p>2. Copy the secret key (starts with sk_test_), the publishable key (starts with pk_test_) and paste them above, then save.</p>
+                            <p>3. In the Stripe dashboard add a webhook pointing to /esy_saas_billing/stripe/webhook on the server address, and copy the signing secret (starts with whsec_) and paste it above.</p>
+                            <p>4. Click "Test Stripe Connection" to confirm the key works.</p>
+                            <p>No key is ever saved in code; keys are saved in the system settings only. And no real money is ever charged while test mode is on.</p>
+                            <p>Prices are never written here: each plan's price is read from the plan record itself (SaaS - Plans), and the owner can edit any plan or add a new plan at any time.</p>
                         </div>
                     </group>
                 </sheet>
@@ -49,5 +49,6 @@
         <field name="view_mode">form</field>
         <field name="view_id" ref="view_esy_saas_billing_settings"/>
         <field name="target">current</field>
+        <field name="groups_id" eval="[(4, ref('esy_saas.group_saas_manager'))]"/>
     </record>
 </odoo>

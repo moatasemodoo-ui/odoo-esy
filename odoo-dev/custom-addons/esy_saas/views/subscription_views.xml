@@ -85,7 +85,7 @@
                 <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
                 <filter string="Unpaid" name="unpaid" domain="[('payment_state', '=', 'unpaid')]"/>
                 <filter string="Overdue" name="overdue" domain="[('payment_state', '=', 'overdue')]"/>
-                <group string="Group By">
+                <group>
                     <filter string="Plan" name="plan" context="{'group_by': 'plan_id'}"/>
                     <filter string="State" name="state" context="{'group_by': 'state'}"/>
                 </group>

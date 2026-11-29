@@ -18,7 +18,7 @@ import logging
 from dateutil.relativedelta import relativedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -36,6 +36,25 @@ class SaasSubscription(models.Model):
         store=True,
         help="Most recent invoice generated for this subscription.",
     )
+    stripe_subscription_id = fields.Char(
+        string="Stripe Subscription ID",
+        readonly=True, copy=False,
+        help="Stripe subscription id (sub_...) created by the first "
+             "Checkout session. Webhook invoice events carry only this "
+             "id, so it is how invoice.paid / invoice.payment_failed "
+             "are matched back to this subscription.",
+    )
+
+    def _require_manager(self):
+        # Same gate as esy.saas.client: has_group() has no superuser
+        # bypass in Odoo 19, so crons (user_root) and sudo() calls
+        # pass through env.su instead.
+        if self.env.su:
+            return
+        if not self.env.user.has_group('esy_saas.group_saas_manager'):
+            raise AccessError(_(
+                'Only a SaaS Manager can do this. Ask a SaaS Manager.'
+            ))
 
     @api.depends("invoice_ids", "invoice_ids.invoice_date")
     def _compute_last_invoice_id(self):
@@ -98,11 +117,20 @@ class SaasSubscription(models.Model):
         ``next_invoice_date`` moves one month forward from the later
         of the old value and today, so a missed month never triggers
         an immediate second invoice.
-        Returns the created invoices.
+        Only active/trial subscriptions can be invoiced (a cancelled
+        or expired subscription never gets a new invoice), and a
+        missing sale journal fails with a clear error instead of an
+        invoice with no journal (account.move.journal_id is
+        required=True in Odoo 19). Returns the created invoices.
         """
+        self._require_manager()
         today = fields.Date.today()
         created = self.env["account.move"]
         for subscription in self:
+            if subscription.state not in ("active", "trial"):
+                raise UserError(_(
+                    "Cannot create an invoice for subscription %s: it is %s."
+                ) % (subscription.id, subscription.state))
             plan = subscription.plan_id
             if not plan:
                 _logger.warning(
@@ -115,39 +143,46 @@ class SaasSubscription(models.Model):
                 [("type", "=", "sale"), ("company_id", "=", self.env.company.id)],
                 limit=1,
             )
+            if not journal:
+                raise UserError(_(
+                    "No sale journal exists for the company. Create one "
+                    "(Accounting -> Configuration -> Journals) before "
+                    "invoicing subscription %s."
+                ) % subscription.id)
             account = subscription._get_income_account(journal)
             period = today.strftime("%Y-%m")
             line_name = _("%(plan)s — monthly subscription (%(period)s)") % {
                 "plan": plan.name,
                 "period": period,
             }
-            invoice = self.env["account.move"].create(
-                {
-                    "move_type": "out_invoice",
-                    "partner_id": partner.id,
-                    "journal_id": journal.id if journal else False,
-                    "currency_id": plan.currency_id.id
-                    if plan.currency_id
-                    else False,
-                    "invoice_date": today,
-                    "invoice_date_due": today
-                    + relativedelta(days=subscription._get_grace_days()),
-                    "invoice_origin": plan.name,
-                    "esy_saas_subscription_id": subscription.id,
-                    "invoice_line_ids": [
-                        (
-                            0,
-                            0,
-                            {
-                                "name": line_name,
-                                "quantity": 1,
-                                "price_unit": plan.price_monthly,
-                                "account_id": account.id,
-                            },
-                        )
-                    ],
-                }
-            )
+            invoice_vals = {
+                "move_type": "out_invoice",
+                "partner_id": partner.id,
+                "journal_id": journal.id,
+                "invoice_date": today,
+                "invoice_date_due": today
+                + relativedelta(days=subscription._get_grace_days()),
+                "invoice_origin": plan.name,
+                "esy_saas_subscription_id": subscription.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": line_name,
+                            "quantity": 1,
+                            "price_unit": plan.price_monthly,
+                            "account_id": account.id,
+                        },
+                    )
+                ],
+            }
+            # Only pass a currency when the plan has one: passing
+            # currency_id=False explicitly would bypass Odoo's default
+            # instead of letting it compute the company currency.
+            if plan.currency_id:
+                invoice_vals["currency_id"] = plan.currency_id.id
+            invoice = self.env["account.move"].create(invoice_vals)
             base_date = subscription.next_invoice_date or today
             if base_date < today:
                 base_date = today
@@ -183,12 +218,19 @@ class SaasSubscription(models.Model):
     # ------------------------------------------------------------------
     @api.model
     def _cron_create_invoices(self):
-        """Daily: invoice active subscriptions whose date has come."""
+        """Daily: invoice active subscriptions whose date has come.
+
+        A subscription whose ``next_invoice_date`` is empty is due as
+        well: new active subscriptions start with no date, and
+        nothing else ever sets it, so excluding them would mean the
+        first invoice is never created automatically.
+        """
         today = fields.Date.today()
         subscriptions = self.search(
             [
                 ("state", "=", "active"),
-                ("next_invoice_date", "!=", False),
+                "|",
+                ("next_invoice_date", "=", False),
                 ("next_invoice_date", "<=", today),
             ]
         )
@@ -209,7 +251,15 @@ class SaasSubscription(models.Model):
 
     @api.model
     def _cron_check_overdue(self):
-        """Daily: mark overdue subscriptions, suspend after grace days."""
+        """Daily: mark overdue subscriptions, suspend after grace days.
+
+        Only POSTED invoices count as overdue: a DRAFT invoice is not
+        a debt yet (the admin has not posted it), so it must never
+        mark a subscription overdue or suspend a client. When no
+        overdue invoice remains, a stale 'overdue' flag is cleared
+        (paid in full -> 'paid', otherwise -> 'unpaid'), so a payment
+        made outside Stripe is reflected too.
+        """
         today = fields.Date.today()
         grace_days = self._get_grace_days()
         subscriptions = self.search(
@@ -217,12 +267,21 @@ class SaasSubscription(models.Model):
         )
         for subscription in subscriptions:
             overdue_moves = subscription.invoice_ids.filtered(
-                lambda move: move.state in ("draft", "posted")
+                lambda move: move.state == "posted"
                 and move.payment_state in ("not_paid", "partial")
                 and move.invoice_date_due
                 and move.invoice_date_due < today
             )
             if not overdue_moves:
+                if subscription.payment_state == "overdue":
+                    posted = subscription.invoice_ids.filtered(
+                        lambda move: move.state == "posted")
+                    if posted and all(
+                            move.payment_state == "paid"
+                            for move in posted):
+                        subscription.payment_state = "paid"
+                    else:
+                        subscription.payment_state = "unpaid"
                 continue
             oldest_due = min(overdue_moves.mapped("invoice_date_due"))
             days_overdue = (today - oldest_due).days

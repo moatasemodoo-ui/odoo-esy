@@ -17,7 +17,7 @@
                 <field name="file_name"/>
                 <filter string="Successful" name="filter_success" domain="[('state', '=', 'success')]"/>
                 <filter string="Failed" name="filter_failed" domain="[('state', '=', 'failed')]"/>
-                <group string="Group By">
+                <group>
                     <filter string="Client" name="group_client" context="{'group_by': 'client_id'}"/>
                     <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
                 </group>

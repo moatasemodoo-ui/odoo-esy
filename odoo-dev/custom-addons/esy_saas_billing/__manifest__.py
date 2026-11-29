@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ESY SaaS Billing',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'category': 'Accounting',
     'summary': 'SaaS billing for Odoo.Esy: monthly invoicing, overdue follow-up and Stripe Checkout + webhooks.',
     'description': """
@@ -38,8 +38,9 @@ The owner can add, delete or edit any plan from the UI
     'author': 'Odoo.Esy',
     'website': 'https://odoo.esy',
     'license': 'LGPL-3',
-    'depends': ['esy_saas', 'sale', 'account'],
+    'depends': ['esy_saas', 'account'],
     'data': [
+        'security/ir.model.access.csv',
         'data/cron.xml',
         # res_config_settings_views.xml MUST come before
         # subscription_views.xml: the subscription form has a button

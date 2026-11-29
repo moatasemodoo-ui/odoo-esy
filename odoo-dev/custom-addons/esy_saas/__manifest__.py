@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ESY SaaS',
-    'version': '19.0.1.0.4',
+    'version': '19.0.1.0.5',
     'category': 'Services/SaaS',
     'summary': 'SaaS core for Odoo.Esy: plans, clients, subscriptions, provisioning of one database per client, trial expiry and plan enforcement.',
     'description': """
@@ -28,7 +28,8 @@ What it provides:
   odoo.service.db.exp_create_database, installs the modules allowed
   by the plan with the Odoo CLI, configures the new database (company
   name, admin language) through the registry pattern. The generated
-  admin password is shown ONCE in a wizard and is never stored.
+  admin password is shown ONCE in a wizard and is never stored in the
+  database (it is passed only in the action context for display).
 - Lifecycle: suspend/reactivate toggle ``active`` on all non-admin
   users in the client database (admin user id 2 excluded). Cancel
   never deletes a database; deleting a database needs a separate
@@ -44,7 +45,7 @@ No Odoo core changes. No secrets in code.
     'author': 'Odoo.Esy',
     'website': 'https://odoo.esy',
     'license': 'LGPL-3',
-    'depends': ['base', 'web'],
+    'depends': ['base', 'web', 'mail', 'account'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',

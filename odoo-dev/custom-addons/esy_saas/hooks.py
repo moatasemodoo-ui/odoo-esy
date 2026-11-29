@@ -40,23 +40,34 @@ _PLAN_MODULES = {
 
 
 def post_init_hook(env):
-    """Fill allowed_module_ids of the shipped default plans."""
+    """Fill allowed_module_ids of the shipped default plans.
+
+    One failing plan never aborts the whole install: each plan is
+    filled inside its own try/except and a failure is logged.
+    """
     Plan = env['esy.saas.plan']
     Module = env['ir.module.module']
     for code, names in _PLAN_MODULES.items():
-        plan = Plan.search([('code', '=', code)], limit=1)
-        if not plan:
-            _logger.warning("esy_saas: default plan %r not found, skipped", code)
-            continue
-        if plan.allowed_module_ids:
-            continue
-        modules = Module.search([('name', 'in', names)])
-        found = set(modules.mapped('name'))
-        missing = [n for n in names if n not in found]
-        if missing:
-            _logger.warning(
-                "esy_saas: plan %r: modules not in addons path, skipped: %s",
-                code, ", ".join(missing),
-            )
-        if modules:
-            plan.allowed_module_ids = [(6, 0, modules.ids)]
+        try:
+            plan = Plan.search([('code', '=', code)], limit=1)
+            if not plan:
+                _logger.warning(
+                    "esy_saas: default plan %r not found, skipped", code)
+                continue
+            if plan.allowed_module_ids:
+                continue
+            modules = Module.search([('name', 'in', names)])
+            found = set(modules.mapped('name'))
+            missing = [n for n in names if n not in found]
+            if missing:
+                _logger.warning(
+                    "esy_saas: plan %r: modules not in addons path, "
+                    "skipped: %s",
+                    code, ", ".join(missing),
+                )
+            if modules:
+                plan.allowed_module_ids = [(6, 0, modules.ids)]
+        except Exception:
+            _logger.exception(
+                "esy_saas: failed to fill allowed modules of plan %r; "
+                "the plan keeps an empty module list.", code)

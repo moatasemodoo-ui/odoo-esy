@@ -1,6 +1,6 @@
 {
     "name": "SaaS Backup",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Administration",
     "summary": "Automated per-client database backups for Odoo.Esy SaaS",
     "description": """

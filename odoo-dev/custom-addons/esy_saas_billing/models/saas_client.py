@@ -26,8 +26,15 @@ class SaasClient(models.Model):
             return self.partner_id
         partner = self.env["res.partner"]
         if self.contact_email:
+            # Match only within this company (or company-shared
+            # partners): the same e-mail in another company is a
+            # different customer and must not be reused here.
             partner = self.env["res.partner"].search(
-                [("email", "=", self.contact_email)], limit=1
+                [
+                    ("email", "=", self.contact_email),
+                    ("company_id", "in", [False, self.env.company.id]),
+                ],
+                limit=1,
             )
         if not partner:
             partner = self.env["res.partner"].create(

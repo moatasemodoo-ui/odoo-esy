@@ -13,6 +13,16 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #. module: esy_saas
+#: model:ir.module.module,shortdesc:esy_saas.module_esy_saas
+msgid "ESY SaaS"
+msgstr "ESY SaaS"
+
+#. module: esy_saas
+#: model:ir.module.module,summary:esy_saas.module_esy_saas
+msgid "SaaS core for Odoo.Esy: plans, clients, subscriptions, provisioning of one database per client, trial expiry and plan enforcement."
+msgstr "النواة الأساسية لـ SaaS في Odoo.Esy: الخطط والعملاء والاشتراكات وتجهيز قاعدة بيانات مستقلة لكل عميل وانتهاء التجربة وفرض الخطط."
+
+#. module: esy_saas
 #: model:ir.model,name:esy_saas.model_esy_saas_plan
 msgid "SaaS Plan"
 msgstr "خطة SaaS"
@@ -166,13 +176,24 @@ msgstr "مخالفات الخطة"
 
 #. module: esy_saas
 #: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__backup_count
-msgid "Backups"
-msgstr "النسخ الاحتياطية"
+msgid "Backup Count"
+msgstr "عدد النسخ الاحتياطية"
 
 #. module: esy_saas
 #: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__last_backup_date
-msgid "Last Backup"
-msgstr "آخر نسخة احتياطية"
+msgid "Last Backup Date"
+msgstr "تاريخ آخر نسخة احتياطية"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__suspended_from_state
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__suspended_from_state
+msgid "State Before Suspension"
+msgstr "الحالة قبل الإيقاف"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__suspended_user_ids
+msgid "Suspended User IDs"
+msgstr "معرّفات المستخدمين الموقوفين"
 
 #. module: esy_saas
 #: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__subscription_ids
@@ -245,16 +266,6 @@ msgstr "ملف أودو التنفيذي"
 #: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_odoo_conf
 msgid "Odoo Config File"
 msgstr "ملف إعدادات أودو"
-
-#. module: esy_saas
-#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_backup_dir
-msgid "Backup Directory"
-msgstr "مجلد النسخ الاحتياطية"
-
-#. module: esy_saas
-#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_grace_days
-msgid "Grace Days"
-msgstr "أيام السماح"
 
 #. module: esy_saas
 #: model:ir.model.fields,field_description:esy_saas.field_esy_saas_password_wizard__password
@@ -411,13 +422,28 @@ msgstr "المخالفات التي يجدها الفحص اليومي للخط�
 
 #. module: esy_saas
 #: model:ir.model.fields,help:esy_saas.field_esy_saas_client__backup_count
-msgid "Number of backups (esy_saas_backup module)."
-msgstr "عدد النسخ الاحتياطية (وحدة esy_saas_backup)."
+msgid "Number of successful backups (esy_saas_backup module)."
+msgstr "عدد النسخ الاحتياطية الناجحة (وحدة esy_saas_backup)."
 
 #. module: esy_saas
 #: model:ir.model.fields,help:esy_saas.field_esy_saas_client__last_backup_date
-msgid "Date of the latest backup (esy_saas_backup module)."
-msgstr "تاريخ أحدث نسخة احتياطية (وحدة esy_saas_backup)."
+msgid "Date of the latest successful backup (esy_saas_backup module)."
+msgstr "تاريخ أحدث نسخة احتياطية ناجحة (وحدة esy_saas_backup)."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__suspended_from_state
+msgid "State the client had before it was suspended, so reactivation restores it (a trial stays a trial) instead of always becoming active."
+msgstr "الحالة التي كان عليها العميل قبل إيقافه، ليستعيدها عند إعادة التفعيل (التجربة تبقى تجربة) بدلاً من أن تصبح نشطة دائماً."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_subscription__suspended_from_state
+msgid "State the subscription had before it was suspended, so reactivation restores it (a trial stays a trial) instead of always becoming active."
+msgstr "الحالة التي كان عليها الاشتراك قبل إيقافه، ليستعيدها عند إعادة التفعيل (التجربة تبقى تجربة) بدلاً من أن يصبح نشطاً دائماً."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__suspended_user_ids
+msgid "JSON list of the client-database user ids that the suspension deactivated. Reactivation re-activates only these users — users the client admin deactivated earlier for other reasons stay inactive."
+msgstr "قائمة JSON بمعرّفات مستخدمي قاعدة بيانات العميل التي أوقفها الإيقاف. إعادة التفعيل تُعيد تفعيل هؤلاء المستخدمين فقط — أما المستخدمون الذين أوقفهم مدير العميل سابقاً لأسباب أخرى فيبقون موقوفين."
 
 #. module: esy_saas
 #: model:ir.model.fields,help:esy_saas.field_esy_saas_subscription__end_date
@@ -453,16 +479,6 @@ msgstr "ملف أودو التنفيذي المستخدم لتثبيت الوح�
 #: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_odoo_conf
 msgid "Odoo configuration file used when installing modules in a new client database."
 msgstr "ملف إعدادات أودو المستخدم عند تثبيت الوحدات في قاعدة بيانات عميل جديدة."
-
-#. module: esy_saas
-#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_backup_dir
-msgid "Directory where client backups are stored (used by the esy_saas_backup module)."
-msgstr "المجلد الذي تُحفظ فيه نسخ العملاء الاحتياطية (تستخدمه وحدة esy_saas_backup)."
-
-#. module: esy_saas
-#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_grace_days
-msgid "Grace days after an invoice due date before a subscription is treated as overdue (used by the esy_saas_billing module)."
-msgstr "أيام السماح بعد تاريخ استحقاق الفاتورة قبل اعتبار الاشتراك متأخراً (تستخدمها وحدة esy_saas_billing)."
 
 #. module: esy_saas
 #: model:ir.ui.menu,name:esy_saas.menu_esy_saas_root
@@ -637,12 +653,6 @@ msgstr "المخالفات يكتشفها الفحص اليومي للخطط (م
 #: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
 msgid "Provisioning Failed"
 msgstr "فشل التجهيز"
-
-#. module: esy_saas
-#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
-#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
-msgid "Group By"
-msgstr "تجميع حسب"
 
 #. module: esy_saas
 #: model:ir.actions.act_window,help:esy_saas.action_client

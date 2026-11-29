@@ -37,7 +37,10 @@ class EsySaasBackup(models.Model):
     db_name = fields.Char(string="Database Name", readonly=True)
     file_name = fields.Char(string="File Name", readonly=True)
     file_path = fields.Char(string="File Path", readonly=True)
-    file_size = fields.Integer(string="File Size (bytes)", readonly=True)
+    file_size = fields.Float(string="File Size (bytes)", readonly=True,
+                             help="Size of the backup file in bytes. A Float "
+                                  "is used because a database zip can exceed "
+                                  "the 2.1 GB limit of a 32-bit Integer.")
     state = fields.Selection(
         [("success", "Success"), ("failed", "Failed")],
         string="State", default="success", required=True,
@@ -103,7 +106,9 @@ class EsySaasBackup(models.Model):
             })
 
         backup_dir = os.path.join(self._get_backup_dir(), db_name)
-        timestamp = fields.Datetime.now().strftime("%Y%m%d_%H%M%S")
+        # Microseconds in the timestamp: two backups in the same second
+        # would otherwise collide on the file name.
+        timestamp = fields.Datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         file_name = "%s_%s.zip" % (db_name, timestamp)
         file_path = os.path.join(backup_dir, file_name)
         try:
@@ -144,14 +149,20 @@ class EsySaasBackup(models.Model):
 
     @api.model
     def cron_daily_backup(self):
-        """Daily cron: back up every trial/active client.
+        """Daily cron: back up every provisioned trial/active client.
 
-        Suspended, expired and cancelled clients are skipped. One
-        client's failure is logged and recorded; the cron always
+        Suspended, expired and cancelled clients are skipped, and so
+        are clients that were never provisioned (they have no database
+        to back up — without the provision_state filter every
+        unprovisioned client would record a failed backup each day).
+        One client's failure is logged and recorded; the cron always
         continues with the next client.
         """
         clients = self.env["esy.saas.client"].search(
-            [("state", "in", ["trial", "active"])]
+            [
+                ("state", "in", ["trial", "active"]),
+                ("provision_state", "=", "provisioned"),
+            ]
         )
         for client in clients:
             try:

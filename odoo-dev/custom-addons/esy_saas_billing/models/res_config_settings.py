@@ -57,6 +57,45 @@ class ResConfigSettings(models.TransientModel):
         "subscription suspends the client.",
     )
 
+    def _check_test_mode_keys(self, secret, publishable=None):
+        """Enforce the test-mode flag: test mode takes only test keys.
+
+        The flag is stored but was never read before, so a live key
+        in "test mode" would take real money. Now a mismatch fails
+        loudly instead of charging a real card by accident.
+        """
+        test_mode = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param(PARAM_TEST_MODE, True)
+        )
+        # config_parameter stores booleans as strings ('True'/'False').
+        test_mode = str(test_mode).lower() not in ("false", "0", "")
+        if test_mode:
+            if not secret.startswith("sk_test_"):
+                raise UserError(_(
+                    "Stripe test mode is ON, but the secret key does "
+                    "not start with sk_test_. Enter a test key, or "
+                    "turn test mode off to use a live key."
+                ))
+            if publishable and not publishable.startswith("pk_test_"):
+                raise UserError(_(
+                    "Stripe test mode is ON, but the publishable key "
+                    "does not start with pk_test_."
+                ))
+        else:
+            if not secret.startswith("sk_live_"):
+                raise UserError(_(
+                    "Stripe test mode is OFF, but the secret key does "
+                    "not start with sk_live_. Enter a live key, or "
+                    "turn test mode on to use a test key."
+                ))
+            if publishable and not publishable.startswith("pk_live_"):
+                raise UserError(_(
+                    "Stripe test mode is OFF, but the publishable key "
+                    "does not start with pk_live_."
+                ))
+
     def action_esy_saas_billing_test_stripe(self):
         """Check the secret key against Stripe (read-only balance call)."""
         self.ensure_one()
@@ -67,6 +106,11 @@ class ResConfigSettings(models.TransientModel):
             raise UserError(
                 _("Please enter the Stripe secret key first (test mode).")
             )
+        publishable = (
+            self.env["ir.config_parameter"].sudo().get_param(PARAM_PUBLISHABLE)
+            or ""
+        ).strip()
+        self._check_test_mode_keys(secret, publishable)
         try:
             response = requests.get(
                 "https://api.stripe.com/v1/balance",

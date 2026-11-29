@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_move_saas_user,SaaS Invoices (user),model_account_move,esy_saas.group_saas_user,1,0,0,0
+access_esy_saas_stripe_event_user,SaaS Stripe Events (user),model_esy_saas_stripe_event,esy_saas.group_saas_user,1,0,0,0
+access_esy_saas_stripe_event_manager,SaaS Stripe Events (manager),model_esy_saas_stripe_event,esy_saas.group_saas_manager,1,1,1,1

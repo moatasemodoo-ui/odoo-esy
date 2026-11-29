@@ -12,12 +12,11 @@
         <field name="inherit_id" ref="esy_saas.view_client_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_backup_now" type="object" string="Backup Now" icon="fa-database"/>
+                <button name="action_backup_now" type="object" string="Backup Now" icon="fa-database"
+                        groups="esy_saas.group_saas_manager"/>
             </xpath>
             <xpath expr="//sheet" position="inside">
                 <group string="Backups">
-                    <field name="backup_count" readonly="1"/>
-                    <field name="last_backup_date" readonly="1"/>
                     <field name="backup_ids" readonly="1" nolabel="1"/>
                 </group>
             </xpath>
