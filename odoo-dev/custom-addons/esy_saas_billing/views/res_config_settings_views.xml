@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dedicated Stripe settings page.
+         Priority MUST stay above the core settings view (16): this is a
+         second PRIMARY form view for res.config.settings, and with the
+         default priority 16 its name ("esy...") sorts before the core
+         view ("res..."), so it would hijack the default Settings page.
+         Priority 100 keeps it reachable ONLY through its own action
+         (which sets view_id explicitly). Same pattern as
+         esy_ai_assistant (see that module's view comment). -->
+    <record id="view_esy_saas_billing_settings" model="ir.ui.view">
+        <field name="name">esy.saas.billing.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="SaaS Billing Settings">
+                <header>
+                    <button name="action_esy_saas_billing_test_stripe" type="object"
+                            string="اختبار الاتصال بـ Stripe" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group string="Stripe">
+                        <field name="esy_saas_billing_test_mode"/>
+                        <field name="esy_saas_billing_stripe_secret" password="True"/>
+                        <field name="esy_saas_billing_stripe_publishable"/>
+                        <field name="esy_saas_billing_stripe_webhook_secret" password="True"/>
+                    </group>
+                    <group string="الفوترة">
+                        <field name="esy_saas_billing_grace_days"/>
+                    </group>
+                    <group string="كيف تُفعَّل المدفوعات؟">
+                        <div class="alert alert-info" role="alert">
+                            <p>1. أنشئ حساباً في Stripe وفعّل الوضع التجريبي (Test mode).</p>
+                            <p>2. انسخ المفتاح السرّي (يبدأ بـ sk_test_) والمفتاح العام (يبدأ بـ pk_test_) والصقهما أعلاه، ثم احفظ.</p>
+                            <p>3. في لوحة Stripe أضف Webhook يشير إلى ‎/esy_saas_billing/stripe/webhook‎ على عنوان الخادم، وانسخ سرّ التوقيع (يبدأ بـ whsec_) والصقه أعلاه.</p>
+                            <p>4. اضغط «اختبار الاتصال بـ Stripe» للتأكد من عمل المفتاح.</p>
+                            <p>لا يُحفظ أي مفتاح في الكود أبداً؛ المفاتيح تُحفظ في إعدادات النظام فقط. ولا يُخصم أي مبلغ حقيقي ما دام الوضع التجريبي مفعّلاً.</p>
+                            <p>الأسعار لا تُكتب هنا إطلاقاً: سعر كل خطة يُقرأ من سجل الخطة نفسه (SaaS ← الخطط)، ويمكن للمالك تعديل أي خطة أو إضافة خطة جديدة في أي وقت.</p>
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esy_saas_billing_settings" model="ir.actions.act_window">
+        <field name="name">SaaS Billing Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_esy_saas_billing_settings"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

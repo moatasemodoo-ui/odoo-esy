@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One-time admin password popup. -->
+    <record id="view_password_wizard_form" model="ir.ui.view">
+        <field name="name">esy.saas.password.wizard.form</field>
+        <field name="model">esy.saas.password.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Admin Password">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        <field name="message"/>
+                    </div>
+                    <group>
+                        <field name="client_id" readonly="1"/>
+                        <field name="password" readonly="1"/>
+                    </group>
+                    <footer>
+                        <button string="Close" class="btn-primary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Delete-database confirmation. -->
+    <record id="action_delete_wizard" model="ir.actions.act_window">
+        <field name="name">Delete Database</field>
+        <field name="res_model">esy.saas.delete.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_delete_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_client_id': active_id}</field>
+    </record>
+
+    <record id="view_delete_wizard_form" model="ir.ui.view">
+        <field name="name">esy.saas.delete.wizard.form</field>
+        <field name="model">esy.saas.delete.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Delete Database">
+                <sheet>
+                    <div class="alert alert-danger" role="alert">
+                        This permanently deletes the client database and
+                        all of its data. There is no undo. Only confirm
+                        when the client is cancelled and a backup exists.
+                    </div>
+                    <group>
+                        <field name="client_id" readonly="1"/>
+                        <field name="db_name" readonly="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm" type="object"
+                                string="Delete the Database" class="btn-danger"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

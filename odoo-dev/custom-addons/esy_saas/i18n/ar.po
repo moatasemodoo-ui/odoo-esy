@@ -1,0 +1,902 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esy_saas
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: esy_saas
+#: model:ir.model,name:esy_saas.model_esy_saas_plan
+msgid "SaaS Plan"
+msgstr "خطة SaaS"
+
+#. module: esy_saas
+#: model:ir.model,name:esy_saas.model_esy_saas_client
+msgid "SaaS Client"
+msgstr "عميل SaaS"
+
+#. module: esy_saas
+#: model:ir.model,name:esy_saas.model_esy_saas_subscription
+#: model:ir.model.fields,field_description:esy_saas.field_account_move__esy_saas_subscription_id
+msgid "SaaS Subscription"
+msgstr "اشتراك SaaS"
+
+#. module: esy_saas
+#: model:ir.model,name:esy_saas.model_esy_saas_password_wizard
+msgid "SaaS One-Time Admin Password"
+msgstr "كلمة مرور مدير SaaS لمرة واحدة"
+
+#. module: esy_saas
+#: model:ir.model,name:esy_saas.model_esy_saas_delete_wizard
+msgid "SaaS Delete Database Confirmation"
+msgstr "تأكيد حذف قاعدة بيانات SaaS"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__name
+msgid "Plan Name"
+msgstr "اسم الخطة"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__price_monthly
+msgid "Monthly Price"
+msgstr "السعر الشهري"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__trial_days
+msgid "Trial Days"
+msgstr "أيام التجربة"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__max_users
+msgid "Max Users"
+msgstr "الحد الأقصى للمستخدمين"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__storage_limit_gb
+msgid "Storage Limit (GB)"
+msgstr "حد التخزين (غيغابايت)"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__allowed_module_ids
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "Allowed Modules"
+msgstr "الوحدات المسموحة"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__active
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_search
+#: selection:esy.saas.client,state:active
+#: selection:esy.saas.subscription,state:active
+msgid "Active"
+msgstr "نشط"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_plan__description
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__name
+msgid "Client Name"
+msgstr "اسم العميل"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__subdomain
+msgid "Subdomain"
+msgstr "النطاق الفرعي"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__contact_name
+msgid "Contact Name"
+msgstr "اسم جهة الاتصال"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__contact_email
+msgid "Contact Email"
+msgstr "البريد الإلكتروني لجهة الاتصال"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__contact_phone
+msgid "Contact Phone"
+msgstr "هاتف جهة الاتصال"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__plan_id
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__plan_id
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+msgid "Plan"
+msgstr "الخطة"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__state
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__state
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+msgid "State"
+msgstr "الحالة"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__db_name
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_delete_wizard_form
+msgid "Database Name"
+msgstr "اسم قاعدة البيانات"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__db_url
+msgid "Database URL"
+msgstr "رابط قاعدة البيانات"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__provision_state
+msgid "Provisioning State"
+msgstr "حالة التجهيز"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__provision_log
+msgid "Provisioning Log"
+msgstr "سجل التجهيز"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__admin_password_generated
+msgid "Admin Password Generated"
+msgstr "تم إنشاء كلمة مرور المدير"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__plan_violation
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Plan Violations"
+msgstr "مخالفات الخطة"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__backup_count
+msgid "Backups"
+msgstr "النسخ الاحتياطية"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__last_backup_date
+msgid "Last Backup"
+msgstr "آخر نسخة احتياطية"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__subscription_ids
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+#: model:ir.actions.act_window,name:esy_saas.action_subscription
+#: model:ir.ui.menu,name:esy_saas.menu_esy_saas_subscription
+msgid "Subscriptions"
+msgstr "الاشتراكات"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_client__note
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__client_id
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_password_wizard__client_id
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Client"
+msgstr "العميل"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__start_date
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__end_date
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__auto_renew
+msgid "Auto Renew"
+msgstr "التجديد التلقائي"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__payment_state
+msgid "Payment State"
+msgstr "حالة الدفع"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__next_invoice_date
+msgid "Next Invoice Date"
+msgstr "تاريخ الفاتورة التالية"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_subscription__invoice_ids
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_form
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_master_password
+msgid "Master Password"
+msgstr "كلمة المرور الرئيسية"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_base_domain
+msgid "Base Domain"
+msgstr "النطاق الأساسي"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_odoo_bin
+msgid "Odoo Binary"
+msgstr "ملف أودو التنفيذي"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_odoo_conf
+msgid "Odoo Config File"
+msgstr "ملف إعدادات أودو"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_backup_dir
+msgid "Backup Directory"
+msgstr "مجلد النسخ الاحتياطية"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_res_config_settings__esy_saas_grace_days
+msgid "Grace Days"
+msgstr "أيام السماح"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_password_wizard__password
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_password_wizard_form
+msgid "Admin Password"
+msgstr "كلمة مرور المدير"
+
+#. module: esy_saas
+#: model:ir.model.fields,field_description:esy_saas.field_esy_saas_password_wizard__message
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: esy_saas
+#: selection:esy.saas.client,state:trial
+#: selection:esy.saas.subscription,state:trial
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
+msgid "Trial"
+msgstr "تجربة"
+
+#. module: esy_saas
+#: selection:esy.saas.client,state:suspended
+#: selection:esy.saas.subscription,state:suspended
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
+msgid "Suspended"
+msgstr "موقوف"
+
+#. module: esy_saas
+#: selection:esy.saas.client,state:expired
+#: selection:esy.saas.subscription,state:expired
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
+msgid "Expired"
+msgstr "منتهٍ"
+
+#. module: esy_saas
+#: selection:esy.saas.client,state:cancelled
+#: selection:esy.saas.subscription,state:cancelled
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: esy_saas
+#: selection:esy.saas.subscription,payment_state:unpaid
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
+msgid "Unpaid"
+msgstr "غير مدفوع"
+
+#. module: esy_saas
+#: selection:esy.saas.subscription,payment_state:paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: esy_saas
+#: selection:esy.saas.subscription,payment_state:failed
+#: selection:esy.saas.client,provision_state:failed
+msgid "Failed"
+msgstr "فشل"
+
+#. module: esy_saas
+#: selection:esy.saas.subscription,payment_state:overdue
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: esy_saas
+#: selection:esy.saas.client,provision_state:not_provisioned
+msgid "Not Provisioned"
+msgstr "غير مجهز"
+
+#. module: esy_saas
+#: selection:esy.saas.client,provision_state:provisioning
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Provisioning"
+msgstr "التجهيز"
+
+#. module: esy_saas
+#: selection:esy.saas.client,provision_state:provisioned
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+msgid "Provisioned"
+msgstr "مجهز"
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_plan__code
+msgid "Short technical code, e.g. basic / standard / premium. Used only to recognise the shipped default plans."
+msgstr "رمز تقني قصير، مثال: basic / standard / premium. يُستخدم فقط للتعرف على الخطط الافتراضية المرفقة."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_plan__price_monthly
+msgid "Monthly subscription price. This is only the initial value: the owner can change it at any time from SaaS -> Plans."
+msgstr "سعر الاشتراك الشهري. هذه قيمة أولية فقط: يمكن للمالك تغييرها في أي وقت من SaaS ← الخطط."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_plan__currency_id
+msgid "Currency of the monthly price."
+msgstr "عملة السعر الشهري."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_plan__trial_days
+msgid "How many days a new subscription stays in trial. 0 means no trial."
+msgstr "عدد الأيام التي يبقى فيها الاشتراك الجديد في التجربة. 0 تعني بلا تجربة."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_plan__max_users
+msgid "Maximum number of active users in the client database. 0 means unlimited."
+msgstr "الحد الأقصى لعدد المستخدمين النشطين في قاعدة بيانات العميل. 0 تعني بلا حد."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_plan__storage_limit_gb
+msgid "Storage limit in gigabytes. 0 means unlimited."
+msgstr "حد التخزين بالغيغابايت. 0 تعني بلا حد."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_plan__allowed_module_ids
+msgid "Modules this plan allows. Provisioning installs exactly these modules in the client database. If empty, no extra modules are installed (the client database still works with the Odoo core)."
+msgstr "الوحدات التي تسمح بها هذه الخطة. التجهيز يثبّت هذه الوحدات فقط في قاعدة بيانات العميل. إذا كانت فارغة فلن تُثبَّت وحدات إضافية (وستعمل قاعدة بيانات العميل مع نواة أودو)."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__subdomain
+msgid "Lowercase letters, digits and dashes only, e.g. acme. The client database is esy_<subdomain> and the address is https://<subdomain>.<base domain>."
+msgstr "أحرف صغيرة وأرقام وشرطات فقط، مثال: acme. قاعدة بيانات العميل هي esy_<subdomain> والعنوان هو https://<subdomain>.<base domain>."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__contact_email
+msgid "Becomes the admin login of the client database."
+msgstr "تصبح اسم دخول المدير في قاعدة بيانات العميل."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__plan_id
+msgid "The plan defines the price, trial days, max users and allowed modules. Change the plan record to change what this client gets — no code change needed."
+msgstr "الخطة تحدد السعر وأيام التجربة والحد الأقصى للمستخدمين والوحدات المسموحة. غيّر سجل الخطة لتغيير ما يحصل عليه هذا العميل — بلا أي تغيير في الكود."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__db_name
+msgid "esy_<subdomain>."
+msgstr "esy_<subdomain>."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__db_url
+msgid "https://<subdomain>.<base domain>."
+msgstr "https://<subdomain>.<base domain>."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__admin_password_generated
+msgid "True after an admin password was generated. The password itself is shown once and is never stored."
+msgstr "تصبح صحيحة بعد إنشاء كلمة مرور للمدير. كلمة المرور نفسها تُعرض مرة واحدة ولا تُحفظ أبداً."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__plan_violation
+msgid "Violations found by the daily plan-enforcement cron (too many users, or modules installed that the plan does not allow). Violations never suspend a client automatically; the SaaS manager decides what to do."
+msgstr "المخالفات التي يجدها الفحص اليومي للخطط (مستخدمون أكثر من المسموح، أو وحدات مثبّتة لا تسمح بها الخطة). المخالفة لا توقف العميل تلقائياً أبداً — مدير SaaS هو من يقرر."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__backup_count
+msgid "Number of backups (esy_saas_backup module)."
+msgstr "عدد النسخ الاحتياطية (وحدة esy_saas_backup)."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_client__last_backup_date
+msgid "Date of the latest backup (esy_saas_backup module)."
+msgstr "تاريخ أحدث نسخة احتياطية (وحدة esy_saas_backup)."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_subscription__end_date
+msgid "Trial end = start date + the plan trial days. For a paid subscription the billing module sets the end date."
+msgstr "نهاية التجربة = تاريخ البدء + أيام تجربة الخطة. بالنسبة للاشتراك المدفوع تحدد وحدة الفوترة تاريخ الانتهاء."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_esy_saas_subscription__invoice_ids
+msgid "Invoices of this subscription (the link field on the invoice is defined here so this module installs on its own; the billing module creates the invoices)."
+msgstr "فواتير هذا الاشتراك (حقل الربط في الفاتورة معرّف هنا حتى تُثبَّت هذه الوحدة وحدها؛ وحدة الفوترة هي من تُنشئ الفواتير)."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_account_move__esy_saas_subscription_id
+msgid "Subscription this invoice belongs to (SaaS billing)."
+msgstr "الاشتراك الذي تنتمي إليه هذه الفاتورة (فوترة SaaS)."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_master_password
+msgid "Master password of the Odoo server (the same value as admin_passwd / ODOO_ADMIN_PASSWD). Provisioning refuses to run without it. Never share it."
+msgstr "كلمة المرور الرئيسية لخادم أودو (نفس قيمة admin_passwd / ODOO_ADMIN_PASSWD). التجهيز يرفض العمل بدونها. لا تشاركها مع أحد."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_base_domain
+msgid "Base domain for client addresses: https://<subdomain>.<base domain>."
+msgstr "النطاق الأساسي لعناوين العملاء: https://<subdomain>.<base domain>."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_odoo_bin
+msgid "Odoo executable used to install modules in a new client database."
+msgstr "ملف أودو التنفيذي المستخدم لتثبيت الوحدات في قاعدة بيانات عميل جديدة."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_odoo_conf
+msgid "Odoo configuration file used when installing modules in a new client database."
+msgstr "ملف إعدادات أودو المستخدم عند تثبيت الوحدات في قاعدة بيانات عميل جديدة."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_backup_dir
+msgid "Directory where client backups are stored (used by the esy_saas_backup module)."
+msgstr "المجلد الذي تُحفظ فيه نسخ العملاء الاحتياطية (تستخدمه وحدة esy_saas_backup)."
+
+#. module: esy_saas
+#: model:ir.model.fields,help:esy_saas.field_res_config_settings__esy_saas_grace_days
+msgid "Grace days after an invoice due date before a subscription is treated as overdue (used by the esy_saas_billing module)."
+msgstr "أيام السماح بعد تاريخ استحقاق الفاتورة قبل اعتبار الاشتراك متأخراً (تستخدمها وحدة esy_saas_billing)."
+
+#. module: esy_saas
+#: model:ir.ui.menu,name:esy_saas.menu_esy_saas_root
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_esy_saas_settings
+msgid "SaaS"
+msgstr "SaaS"
+
+#. module: esy_saas
+#: model:ir.ui.menu,name:esy_saas.menu_esy_saas_client
+#: model:ir.actions.act_window,name:esy_saas.action_client
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_tree
+msgid "Clients"
+msgstr "العملاء"
+
+#. module: esy_saas
+#: model:ir.ui.menu,name:esy_saas.menu_esy_saas_plan
+#: model:ir.actions.act_window,name:esy_saas.action_plan
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_tree
+msgid "Plans"
+msgstr "الخطط"
+
+#. module: esy_saas
+#: model:ir.ui.menu,name:esy_saas.menu_esy_saas_settings
+#: model:ir.actions.act_window,name:esy_saas.action_esy_saas_settings
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_esy_saas_settings
+msgid "SaaS Settings"
+msgstr "إعدادات SaaS"
+
+#. module: esy_saas
+#: model:res.groups,name:esy_saas.group_saas_user
+msgid "SaaS User"
+msgstr "مستخدم SaaS"
+
+#. module: esy_saas
+#: model:res.groups,name:esy_saas.group_saas_manager
+msgid "SaaS Manager"
+msgstr "مدير SaaS"
+
+#. module: esy_saas
+#: model:ir.cron,name:esy_saas.cron_trial_expiry
+msgid "SaaS: Expire Trials"
+msgstr "SaaS: إنهاء التجارب"
+
+#. module: esy_saas
+#: model:ir.cron,name:esy_saas.cron_enforce_plans
+msgid "SaaS: Enforce Plans"
+msgstr "SaaS: تطبيق الخطط"
+
+#. module: esy_saas
+#: model:ir.actions.act_window,name:esy_saas.action_delete_wizard
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_delete_wizard_form
+msgid "Delete Database"
+msgstr "حذف قاعدة البيانات"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_kanban
+msgid "/ month"
+msgstr "/ شهرياً"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_kanban
+msgid "Trial: "
+msgstr "التجربة: "
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_kanban
+msgid " days"
+msgstr " يوم"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_kanban
+msgid "Max users: "
+msgstr "الحد الأقصى للمستخدمين: "
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "e.g. Basic"
+msgstr "مثال: الأساسية"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "e.g. basic"
+msgstr "مثال: basic"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "Pricing"
+msgstr "التسعير"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "Limits"
+msgstr "الحدود"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "What does this plan include?"
+msgstr "ماذا تشمل هذه الخطة؟"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_form
+msgid "Provisioning installs exactly these modules in the client database. Change this list any time — no code change is needed."
+msgstr "التجهيز يثبّت هذه الوحدات فقط في قاعدة بيانات العميل. غيّر هذه القائمة في أي وقت — بلا أي تغيير في الكود."
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_plan_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: esy_saas
+#: model:ir.actions.act_window,help:esy_saas.action_plan
+msgid "No plans yet"
+msgstr "لا توجد خطط بعد"
+
+#. module: esy_saas
+#: model:ir.actions.act_window,help:esy_saas.action_plan
+msgid "Create the first plan: name, monthly price, trial days, max users and the modules it allows. Everything here is editable at any time — plans are data, not code."
+msgstr "أنشئ أول خطة: الاسم، السعر الشهري، أيام التجربة، الحد الأقصى للمستخدمين، والوحدات التي تسمح بها. كل شيء هنا قابل للتعديل في أي وقت — الخطط بيانات وليست كوداً."
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Provision"
+msgstr "جهّز"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Provision Again"
+msgstr "جهّز مرة أخرى"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Suspend"
+msgstr "أوقف"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Reactivate"
+msgstr "أعد التفعيل"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Reset Admin Password"
+msgstr "إعادة تعيين كلمة مرور المدير"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Client / company name"
+msgstr "اسم العميل / الشركة"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "e.g. acme"
+msgstr "مثال: acme"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Database"
+msgstr "قاعدة البيانات"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "The admin password is shown only once, in a popup, when the database is provisioned or when the password is reset. It is never stored here."
+msgstr "كلمة مرور المدير تُعرض مرة واحدة فقط، في نافذة منبثقة، عند تجهيز قاعدة البيانات أو عند إعادة تعيين كلمة المرور. ولا تُحفظ هنا أبداً."
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+msgid "Violations are found by the daily plan check (too many users, or modules the plan does not allow). A violation never suspends a client automatically — the SaaS manager decides what to do."
+msgstr "المخالفات يكتشفها الفحص اليومي للخطط (مستخدمون أكثر من المسموح، أو وحدات لا تسمح بها الخطة). المخالفة لا توقف العميل تلقائياً أبداً — مدير SaaS هو من يقرر."
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+msgid "Provisioning Failed"
+msgstr "فشل التجهيز"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_search
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_search
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: esy_saas
+#: model:ir.actions.act_window,help:esy_saas.action_client
+msgid "No clients yet"
+msgstr "لا يوجد عملاء بعد"
+
+#. module: esy_saas
+#: model:ir.actions.act_window,help:esy_saas.action_client
+msgid "Create the first client: company name, subdomain and contact email, then press Provision to create its own database."
+msgstr "أنشئ أول عميل: اسم الشركة، النطاق الفرعي، والبريد الإلكتروني لجهة الاتصال، ثم اضغط «جهّز» لإنشاء قاعدة بيانات خاصة به."
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_form
+msgid "Dates and Payment"
+msgstr "التواريخ والدفع"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_form
+msgid "Subscription"
+msgstr "الاشتراك"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_subscription_form
+msgid "Invoices are created by the billing module (esy_saas_billing). Until it is installed, this list stays empty."
+msgstr "الفواتير تُنشئها وحدة الفوترة (esy_saas_billing). وحتى تُثبَّت، تبقى هذه القائمة فارغة."
+
+#. module: esy_saas
+#: model:ir.actions.act_window,help:esy_saas.action_subscription
+msgid "No subscriptions yet"
+msgstr "لا توجد اشتراكات بعد"
+
+#. module: esy_saas
+#: model:ir.actions.act_window,help:esy_saas.action_subscription
+msgid "A subscription is created for a client and a plan. Its trial end date comes from the plan (trial days)."
+msgstr "الاشتراك يُنشأ لعميل وخطة. تاريخ نهاية تجربته يأتي من الخطة (أيام التجربة)."
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_password_wizard_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_client_form
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_delete_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_delete_wizard_form
+msgid "This permanently deletes the client database and all of its data. There is no undo. Only confirm when the client is cancelled and a backup exists."
+msgstr "هذا يحذف قاعدة بيانات العميل نهائياً مع كل بياناتها. لا يوجد تراجع. أكّد فقط عندما يكون العميل ملغياً وتوجد نسخة احتياطية."
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_delete_wizard_form
+msgid "Delete the Database"
+msgstr "احذف قاعدة البيانات"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_esy_saas_settings
+msgid "About the Master Password"
+msgstr "حول كلمة المرور الرئيسية"
+
+#. module: esy_saas
+#: model_terms:ir.ui.view,arch_db:esy_saas.view_esy_saas_settings
+msgid "The master password must be the same value as the server admin_passwd (ODOO_ADMIN_PASSWD). Provisioning refuses to run without it. It is stored as a system parameter — change it here whenever the server password changes."
+msgstr "كلمة المرور الرئيسية يجب أن تكون نفس قيمة admin_passwd في الخادم (ODOO_ADMIN_PASSWD). التجهيز يرفض العمل بدونها. وهي محفوظة كمعامل نظام — غيّرها هنا كلما تغيرت كلمة مرور الخادم."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "The monthly price cannot be negative."
+msgstr "لا يمكن أن يكون السعر الشهري سالباً."
+
+#. module: esy_saas
+#. odoo-python
+msgid "The trial days cannot be negative."
+msgstr "لا يمكن أن تكون أيام التجربة سالبة."
+
+#. module: esy_saas
+#. odoo-python
+msgid "The maximum number of users cannot be negative."
+msgstr "لا يمكن أن يكون الحد الأقصى للمستخدمين سالباً."
+
+#. module: esy_saas
+#. odoo-python
+msgid "The storage limit cannot be negative."
+msgstr "لا يمكن أن يكون حد التخزين سالباً."
+
+#. module: esy_saas
+#. odoo-python
+msgid "This subdomain is already used by another client."
+msgstr "هذا النطاق الفرعي مستخدم من عميل آخر."
+
+#. module: esy_saas
+#. odoo-python
+msgid "The subdomain may only contain lowercase letters, digits and dashes, and must start with a letter or a digit."
+msgstr "النطاق الفرعي يقبل الأحرف الصغيرة والأرقام والشرطات فقط، ويجب أن يبدأ بحرف أو رقم."
+
+#. module: esy_saas
+#. odoo-python
+msgid "The subdomain must be lowercase without spaces."
+msgstr "النطاق الفرعي يجب أن يكون بأحرف صغيرة وبدون مسافات."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Only a SaaS Manager can do this. Ask a SaaS Manager."
+msgstr "مدير SaaS فقط يستطيع فعل هذا. اطلب من مدير SaaS."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Enter a subdomain first."
+msgstr "أدخل النطاق الفرعي أولاً."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Enter the contact email first: it becomes the admin login of the client database."
+msgstr "أدخل البريد الإلكتروني لجهة الاتصال أولاً: فهو يصبح اسم دخول المدير في قاعدة بيانات العميل."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Provisioning started for database %s."
+msgstr "بدأ التجهيز لقاعدة البيانات %s."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Database %s already exists: creation skipped."
+msgstr "قاعدة البيانات %s موجودة بالفعل: تم تخطي الإنشاء."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Database %s created."
+msgstr "تم إنشاء قاعدة البيانات %s."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Modules installed: %s."
+msgstr "الوحدات المثبّتة: %s."
+
+#. module: esy_saas
+#. odoo-python
+msgid "No modules are allowed on the plan, so no extra modules were installed. Add modules to the plan (SaaS -> Plans) and provision again."
+msgstr "لا توجد وحدات مسموحة في الخطة، لذلك لم تُثبَّت وحدات إضافية. أضف وحدات إلى الخطة (SaaS ← الخطط) وجهّز مرة أخرى."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Client database configured (company name, admin language)."
+msgstr "تم ضبط قاعدة بيانات العميل (اسم الشركة، لغة المدير)."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Provisioning failed: %s"
+msgstr "فشل التجهيز: %s"
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Provisioning finished. State: %s."
+msgstr "اكتمل التجهيز. الحالة: %s."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Provisioning finished. Save this admin password now — it is shown only once and is never stored."
+msgstr "اكتمل التجهيز. احفظ كلمة مرور المدير هذه الآن — تُعرض مرة واحدة فقط ولا تُحفظ أبداً."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Suspended: %s non-admin user(s) deactivated in %s."
+msgstr "تم الإيقاف: تعطيل %s مستخدم غير مدير في %s."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Reactivated: %s non-admin user(s) activated in %s."
+msgstr "تمت إعادة التفعيل: تفعيل %s مستخدم غير مدير في %s."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Cancelled. The database was NOT deleted."
+msgstr "تم الإلغاء. لم تُحذف قاعدة البيانات."
+
+#. module: esy_saas
+#. odoo-python
+msgid "The client database is not provisioned yet, so there is no admin password to reset."
+msgstr "قاعدة بيانات العميل لم تُجهَّز بعد، لذلك لا توجد كلمة مرور مدير لإعادة تعيينها."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Admin password reset."
+msgstr "تمت إعادة تعيين كلمة مرور المدير."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Admin password reset. Save this password now — it is shown only once and is never stored."
+msgstr "تمت إعادة تعيين كلمة مرور المدير. احفظ كلمة المرور هذه الآن — تُعرض مرة واحدة فقط ولا تُحفظ أبداً."
+
+#. module: esy_saas
+#. odoo-python
+msgid "A database can only be deleted for a cancelled client. Cancel the client first."
+msgstr "لا يمكن حذف قاعدة بيانات إلا لعميل ملغى. ألغِ العميل أولاً."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Database %s does not exist."
+msgstr "قاعدة البيانات %s غير موجودة."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Database %s deleted by the SaaS manager."
+msgstr "حذف مدير SaaS قاعدة البيانات %s."
+
+#. module: esy_saas
+#. odoo-python
+msgid "Database Deleted"
+msgstr "تم حذف قاعدة البيانات"
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Database %s was deleted."
+msgstr "تم حذف قاعدة البيانات %s."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Too many active users: %s active, plan allows %s."
+msgstr "مستخدمون نشطون أكثر من المسموح: %s نشط، والخطة تسمح بـ %s."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Modules installed that the plan does not allow: %s."
+msgstr "وحدات مثبّتة لا تسمح بها الخطة: %s."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Plan check failed: %s"
+msgstr "فشل فحص الخطة: %s"
+
+#. module: esy_saas
+#. odoo-python
+msgid "The SaaS master password is not set. Open SaaS -> Settings and enter the master password (the same value as the server admin_passwd) before provisioning a client."
+msgstr "كلمة المرور الرئيسية لـ SaaS غير مضبوطة. افتح SaaS ← الإعدادات وأدخل كلمة المرور الرئيسية (نفس قيمة admin_passwd في الخادم) قبل تجهيز عميل."
+
+#. module: esy_saas
+#. odoo-python
+#, python-format
+msgid "Installing modules in the client database failed (Odoo exited with code %s):\n%s"
+msgstr "فشل تثبيت الوحدات في قاعدة بيانات العميل (خرج أودو بالرمز %s):\n%s"

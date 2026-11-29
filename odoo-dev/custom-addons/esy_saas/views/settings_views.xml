@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- IMPORTANT: priority MUST stay above the core settings view (16).
+         This is a second PRIMARY form view for res.config.settings; with
+         the default priority 16 its name ("esy...") sorts before the
+         core view ("res..."), so it would hijack the default Settings
+         page. Priority 100 keeps this page reachable ONLY through its
+         own action (which sets view_id explicitly) and never as the
+         default. (Same lesson as esy_ai_assistant.) -->
+    <record id="view_esy_saas_settings" model="ir.ui.view">
+        <field name="name">esy.saas.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="SaaS Settings">
+                <sheet>
+                    <group string="SaaS">
+                        <field name="esy_saas_master_password" password="True"/>
+                        <field name="esy_saas_base_domain"/>
+                        <field name="esy_saas_odoo_bin"/>
+                        <field name="esy_saas_odoo_conf"/>
+                    </group>
+                    <group string="About the Master Password">
+                        <div class="alert alert-warning" role="alert">
+                            The master password must be the same value as
+                            the server admin_passwd (ODOO_ADMIN_PASSWD).
+                            Provisioning refuses to run without it. It is
+                            stored as a system parameter — change it here
+                            whenever the server password changes.
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esy_saas_settings" model="ir.actions.act_window">
+        <field name="name">SaaS Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_esy_saas_settings"/>
+        <field name="target">inline</field>
+    </record>
+</odoo>

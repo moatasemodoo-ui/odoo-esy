@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Backups menu under the SaaS root menu (defined by esy_saas).
+
+        ASSUMPTION (must be verified against the esy_saas module as
+        built): the SaaS root menu has the external id
+        esy_saas.menu_esy_saas_root. If the esy_saas module names it
+        differently, update the parent below to match.
+    -->
+    <menuitem id="menu_esy_saas_backup" name="Backups" parent="esy_saas.menu_esy_saas_root" action="action_esy_saas_backup" sequence="40"/>
+</odoo>

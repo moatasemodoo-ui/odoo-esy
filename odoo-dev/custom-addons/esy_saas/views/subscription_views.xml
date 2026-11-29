@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_subscription_tree" model="ir.ui.view">
+        <field name="name">esy.saas.subscription.tree</field>
+        <field name="model">esy.saas.subscription</field>
+        <field name="arch" type="xml">
+            <tree string="Subscriptions"
+                  decoration-danger="state == 'suspended'"
+                  decoration-muted="state in ('expired', 'cancelled')"
+                  decoration-success="state == 'active'">
+                <field name="client_id"/>
+                <field name="plan_id"/>
+                <field name="state" widget="badge"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="payment_state" widget="badge"/>
+                <field name="next_invoice_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_subscription_form" model="ir.ui.view">
+        <field name="name">esy.saas.subscription.form</field>
+        <field name="model">esy.saas.subscription</field>
+        <field name="arch" type="xml">
+            <form string="Subscription">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="trial,active,suspended,expired,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Subscription">
+                            <field name="client_id"/>
+                            <field name="plan_id"/>
+                            <field name="auto_renew"/>
+                        </group>
+                        <group string="Dates and Payment">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="next_invoice_date"/>
+                            <field name="payment_state" widget="badge"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Invoices">
+                            <field name="invoice_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="invoice_date_due"/>
+                                    <field name="amount_total"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="payment_state" widget="badge"/>
+                                </tree>
+                            </field>
+                            <div class="alert alert-info" role="alert">
+                                Invoices are created by the billing module
+                                (esy_saas_billing). Until it is installed,
+                                this list stays empty.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_subscription_search" model="ir.ui.view">
+        <field name="name">esy.saas.subscription.search</field>
+        <field name="model">esy.saas.subscription</field>
+        <field name="arch" type="xml">
+            <search string="Subscriptions">
+                <field name="client_id"/>
+                <field name="plan_id"/>
+                <filter string="Trial" name="trial" domain="[('state', '=', 'trial')]"/>
+                <filter string="Active" name="active" domain="[('state', '=', 'active')]"/>
+                <filter string="Suspended" name="suspended" domain="[('state', '=', 'suspended')]"/>
+                <filter string="Expired" name="expired" domain="[('state', '=', 'expired')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <filter string="Unpaid" name="unpaid" domain="[('payment_state', '=', 'unpaid')]"/>
+                <filter string="Overdue" name="overdue" domain="[('payment_state', '=', 'overdue')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Plan" name="plan" context="{'group_by': 'plan_id'}"/>
+                    <filter string="State" name="state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_subscription" model="ir.actions.act_window">
+        <field name="name">Subscriptions</field>
+        <field name="res_model">esy.saas.subscription</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_subscription_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No subscriptions yet
+            </p>
+            <p>
+                A subscription is created for a client and a plan. Its
+                trial end date comes from the plan (trial days).
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_plan_tree" model="ir.ui.view">
+        <field name="name">esy.saas.plan.tree</field>
+        <field name="model">esy.saas.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Plans">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="price_monthly" widget="monetary"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="trial_days"/>
+                <field name="max_users"/>
+                <field name="storage_limit_gb"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_plan_kanban" model="ir.ui.view">
+        <field name="name">esy.saas.plan.kanban</field>
+        <field name="model">esy.saas.plan</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="price_monthly"/>
+                <field name="currency_id"/>
+                <field name="trial_days"/>
+                <field name="max_users"/>
+                <field name="active"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div>
+                                    <field name="price_monthly" widget="monetary"/>
+                                    <span> / month</span>
+                                </div>
+                                <div>
+                                    <span>Trial: </span><field name="trial_days"/>
+                                    <span> days</span>
+                                </div>
+                                <div>
+                                    <span>Max users: </span><field name="max_users"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_plan_form" model="ir.ui.view">
+        <field name="name">esy.saas.plan.form</field>
+        <field name="model">esy.saas.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Basic"/></h1>
+                    </div>
+                    <group>
+                        <group string="Pricing">
+                            <field name="code" placeholder="e.g. basic"/>
+                            <field name="price_monthly" widget="monetary"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group string="Limits">
+                            <field name="trial_days"/>
+                            <field name="max_users"/>
+                            <field name="storage_limit_gb"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" placeholder="What does this plan include?"/>
+                    </group>
+                    <group string="Allowed Modules">
+                        <field name="allowed_module_ids" widget="many2many_tags">
+                            <tree>
+                                <field name="name"/>
+                                <field name="shortdesc"/>
+                            </tree>
+                        </field>
+                        <div class="alert alert-info" role="alert">
+                            Provisioning installs exactly these modules in
+                            the client database. Change this list any time —
+                            no code change is needed.
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_plan_search" model="ir.ui.view">
+        <field name="name">esy.saas.plan.search</field>
+        <field name="model">esy.saas.plan</field>
+        <field name="arch" type="xml">
+            <search string="Plans">
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_plan" model="ir.actions.act_window">
+        <field name="name">Plans</field>
+        <field name="res_model">esy.saas.plan</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_plan_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No plans yet
+            </p>
+            <p>
+                Create the first plan: name, monthly price, trial days,
+                max users and the modules it allows. Everything here is
+                editable at any time — plans are data, not code.
+            </p>
+        </field>
+    </record>
+</odoo>

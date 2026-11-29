@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_esy_saas_backup_manager,esy.saas.backup manager,model_esy_saas_backup,esy_saas.group_saas_manager,1,1,1,1
+access_esy_saas_backup_user,esy.saas.backup user,model_esy_saas_backup,esy_saas.group_saas_user,1,0,0,0

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root menu: every root menu needs an action in Odoo 19, so the
+         root opens the Clients list. The Backups menu is added by the
+         esy_saas_backup module. -->
+    <menuitem id="menu_esy_saas_root" name="SaaS"
+              action="action_client" sequence="10"
+              groups="esy_saas.group_saas_user"/>
+    <menuitem id="menu_esy_saas_client" parent="menu_esy_saas_root"
+              action="action_client" sequence="10"/>
+    <menuitem id="menu_esy_saas_plan" parent="menu_esy_saas_root"
+              action="action_plan" sequence="20"/>
+    <menuitem id="menu_esy_saas_subscription" parent="menu_esy_saas_root"
+              action="action_subscription" sequence="30"/>
+    <menuitem id="menu_esy_saas_settings" parent="menu_esy_saas_root"
+              action="action_esy_saas_settings" sequence="90"
+              groups="esy_saas.group_saas_manager"/>
+</odoo>

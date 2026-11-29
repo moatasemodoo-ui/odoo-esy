@@ -1,0 +1,180 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esy_saas_billing
+#
+# NOTE: view strings that are already written in Arabic in the XML
+# (billing group, buttons, help texts) need no entry here. Selection
+# labels of payment_state are defined in esy_saas and translated
+# there; they are deliberately NOT duplicated here.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: esy_saas_billing
+#: model:ir.module.module,shortdesc:esy_saas_billing.module_esy_saas_billing
+msgid "ESY SaaS Billing"
+msgstr "فوترة SaaS في Odoo.Esy"
+
+#. module: esy_saas_billing
+#: model:ir.module.module,summary:esy_saas_billing.module_esy_saas_billing
+msgid "SaaS billing for Odoo.Esy: monthly invoicing, overdue follow-up and Stripe Checkout + webhooks."
+msgstr "فوترة SaaS في Odoo.Esy: فواتير شهرية ومتابعة المتأخرات وStripe Checkout مع Webhooks."
+
+#. module: esy_saas_billing
+#: model:ir.actions.act_window,name:esy_saas_billing.action_esy_saas_billing_settings
+#: model_terms:ir.ui.view,arch_db:esy_saas_billing.view_esy_saas_billing_settings
+msgid "SaaS Billing Settings"
+msgstr "إعدادات فوترة SaaS"
+
+#. module: esy_saas_billing
+#: model:ir.cron,name:esy_saas_billing.cron_esy_saas_billing_invoices
+msgid "SaaS Billing: create monthly invoices"
+msgstr "فوترة SaaS: إنشاء الفواتير الشهرية"
+
+#. module: esy_saas_billing
+#: model:ir.cron,name:esy_saas_billing.cron_esy_saas_billing_overdue
+msgid "SaaS Billing: check overdue subscriptions"
+msgstr "فوترة SaaS: فحص الاشتراكات المتأخرة"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_account_move__esy_saas_subscription_id
+msgid "SaaS Subscription"
+msgstr "اشتراك SaaS"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_esy_saas_client__partner_id
+msgid "Customer (Billing)"
+msgstr "العميل (للفوترة)"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_esy_saas_subscription__last_invoice_id
+msgid "Last Invoice"
+msgstr "آخر فاتورة"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_res_config_settings__esy_saas_billing_stripe_secret
+msgid "Stripe Secret Key"
+msgstr "المفتاح السرّي لـ Stripe"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_res_config_settings__esy_saas_billing_stripe_publishable
+msgid "Stripe Publishable Key"
+msgstr "المفتاح العام لـ Stripe"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_res_config_settings__esy_saas_billing_stripe_webhook_secret
+msgid "Stripe Webhook Secret"
+msgstr "سرّ Webhook في Stripe"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_res_config_settings__esy_saas_billing_test_mode
+msgid "Stripe Test Mode"
+msgstr "الوضع التجريبي لـ Stripe"
+
+#. module: esy_saas_billing
+#: model:ir.model.fields,field_description:esy_saas_billing.field_res_config_settings__esy_saas_billing_grace_days
+msgid "Grace Days Before Suspension"
+msgstr "أيام السماح قبل الإيقاف"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/saas_subscription.py:0
+msgid "No income account is configured for the company. Please set a default account on the sales journal or create an income account first."
+msgstr "لا يوجد حساب إيرادات مضبوط للشركة. حدّد حساباً افتراضياً في يومية المبيعات أو أنشئ حساب إيرادات أولاً."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/saas_subscription.py:0
+msgid "%(plan)s — monthly subscription (%(period)s)"
+msgstr "%(plan)s — اشتراك شهري (%(period)s)"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+msgid "Please enter the Stripe secret key first (test mode)."
+msgstr "أدخل المفتاح السرّي لـ Stripe أولاً (الوضع التجريبي)."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Could not reach Stripe: %s"
+msgstr "تعذّر الوصول إلى Stripe: %s"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+msgid "Connection to Stripe works."
+msgstr "الاتصال بـ Stripe يعمل."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/models/res_config_settings.py:0
+msgid "Stripe rejected the key (HTTP %s): %s"
+msgstr "رفضت Stripe المفتاح (HTTP %s): %s"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Payment error"
+msgstr "خطأ في الدفع"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "An unexpected error happened while opening the payment page. Please try again later or contact the system administrator."
+msgstr "حدث خطأ غير متوقع أثناء فتح صفحة الدفع. حاول لاحقاً أو تواصل مع مدير النظام."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Stripe is not configured"
+msgstr "لم تُضبط Stripe بعد"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Online payment is not set up yet. The administrator needs to enter the Stripe keys in Settings (SaaS Billing), in test mode first, before payments can be accepted."
+msgstr "الدفع الإلكتروني غير مفعّل بعد. يجب على المدير إدخال مفاتيح Stripe في الإعدادات (فوترة SaaS)، في الوضع التجريبي أولاً، قبل قبول المدفوعات."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Subscription not found"
+msgstr "الاشتراك غير موجود"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "The requested subscription does not exist."
+msgstr "الاشتراك المطلوب غير موجود."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "This plan is free"
+msgstr "هذه الخطة مجانية"
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "This subscription plan has no price, so there is nothing to pay online. Please contact the administrator."
+msgstr "هذه الخطة بلا سعر، فلا يوجد ما يُدفع إلكترونياً. تواصل مع المدير."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Stripe refused to open the payment page. Please check the Stripe keys in Settings (test mode) and try again."
+msgstr "رفضت Stripe فتح صفحة الدفع. تحقق من مفاتيح Stripe في الإعدادات (الوضع التجريبي) وحاول مجدداً."
+
+#. module: esy_saas_billing
+#. odoo-python
+#: code:addons/esy_saas_billing/controllers/main.py:0
+msgid "Stripe did not return a payment page. Please try again later."
+msgstr "لم تُرجع Stripe صفحة دفع. حاول لاحقاً."

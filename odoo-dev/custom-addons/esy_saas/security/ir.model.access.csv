@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_esy_saas_plan_user,SaaS Plan (user),model_esy_saas_plan,esy_saas.group_saas_user,1,0,0,0
+access_esy_saas_plan_manager,SaaS Plan (manager),model_esy_saas_plan,esy_saas.group_saas_manager,1,1,1,1
+access_esy_saas_client_user,SaaS Client (user),model_esy_saas_client,esy_saas.group_saas_user,1,1,0,0
+access_esy_saas_client_manager,SaaS Client (manager),model_esy_saas_client,esy_saas.group_saas_manager,1,1,1,1
+access_esy_saas_subscription_user,SaaS Subscription (user),model_esy_saas_subscription,esy_saas.group_saas_user,1,1,0,0
+access_esy_saas_subscription_manager,SaaS Subscription (manager),model_esy_saas_subscription,esy_saas.group_saas_manager,1,1,1,1
+access_esy_saas_password_wizard_user,SaaS Password Wizard (user),model_esy_saas_password_wizard,esy_saas.group_saas_user,1,1,1,0
+access_esy_saas_password_wizard_manager,SaaS Password Wizard (manager),model_esy_saas_password_wizard,esy_saas.group_saas_manager,1,1,1,1
+access_esy_saas_delete_wizard_user,SaaS Delete Wizard (user),model_esy_saas_delete_wizard,esy_saas.group_saas_user,1,1,1,0
+access_esy_saas_delete_wizard_manager,SaaS Delete Wizard (manager),model_esy_saas_delete_wizard,esy_saas.group_saas_manager,1,1,1,1

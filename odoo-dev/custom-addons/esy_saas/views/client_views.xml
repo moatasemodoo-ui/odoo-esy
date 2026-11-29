@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_client_tree" model="ir.ui.view">
+        <field name="name">esy.saas.client.tree</field>
+        <field name="model">esy.saas.client</field>
+        <field name="arch" type="xml">
+            <tree string="Clients"
+                  decoration-danger="state == 'suspended'"
+                  decoration-muted="state in ('expired', 'cancelled')"
+                  decoration-success="state == 'active'">
+                <field name="name"/>
+                <field name="subdomain"/>
+                <field name="plan_id"/>
+                <field name="state" widget="badge"/>
+                <field name="provision_state" widget="badge"/>
+                <field name="db_name"/>
+                <field name="contact_email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_client_kanban" model="ir.ui.view">
+        <field name="name">esy.saas.client.kanban</field>
+        <field name="model">esy.saas.client</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="subdomain"/>
+                <field name="plan_id"/>
+                <field name="state"/>
+                <field name="provision_state"/>
+                <field name="db_url"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.state.raw_value == 'suspended' ? 'oe_kanban_color_1' : ''} #{record.state.raw_value == 'active' ? 'oe_kanban_color_10' : ''}">
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div><field name="subdomain"/></div>
+                                <div><field name="plan_id"/></div>
+                                <div>
+                                    <field name="state" widget="badge"/>
+                                    <field name="provision_state" widget="badge"/>
+                                </div>
+                                <div><field name="db_url"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_client_form" model="ir.ui.view">
+        <field name="name">esy.saas.client.form</field>
+        <field name="model">esy.saas.client</field>
+        <field name="arch" type="xml">
+            <form string="Client">
+                <header>
+                    <button name="action_provision" type="object"
+                            string="Provision" class="btn-primary"
+                            invisible="provision_state == 'provisioned'"/>
+                    <button name="action_provision" type="object"
+                            string="Provision Again" class="btn-primary"
+                            invisible="provision_state != 'failed'"/>
+                    <button name="action_suspend" type="object"
+                            string="Suspend" class="btn-warning"
+                            invisible="state not in ('trial', 'active')"/>
+                    <button name="action_reactivate" type="object"
+                            string="Reactivate" class="btn-primary"
+                            invisible="state != 'suspended'"/>
+                    <button name="action_reset_admin_password" type="object"
+                            string="Reset Admin Password"
+                            invisible="provision_state != 'provisioned'"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel" class="btn-danger"
+                            invisible="state == 'cancelled'"/>
+                    <button name="%(esy_saas.action_delete_wizard)d" type="action"
+                            string="Delete Database" class="btn-danger"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="trial,active,suspended,expired,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Client / company name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Client">
+                            <field name="subdomain" placeholder="e.g. acme"/>
+                            <field name="plan_id"/>
+                            <field name="contact_name"/>
+                            <field name="contact_email" widget="email"/>
+                            <field name="contact_phone" widget="phone"/>
+                        </group>
+                        <group string="Database">
+                            <field name="db_name"/>
+                            <field name="db_url" widget="url"/>
+                            <field name="provision_state" widget="badge"/>
+                            <field name="admin_password_generated" readonly="1"/>
+                            <field name="backup_count"/>
+                            <field name="last_backup_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Provisioning">
+                            <field name="provision_log" readonly="1"/>
+                            <div class="alert alert-warning" role="alert">
+                                The admin password is shown only once, in a
+                                popup, when the database is provisioned or
+                                when the password is reset. It is never
+                                stored here.
+                            </div>
+                        </page>
+                        <page string="Plan Violations">
+                            <field name="plan_violation" readonly="1"/>
+                            <div class="alert alert-info" role="alert">
+                                Violations are found by the daily plan check
+                                (too many users, or modules the plan does
+                                not allow). A violation never suspends a
+                                client automatically — the SaaS manager
+                                decides what to do.
+                            </div>
+                        </page>
+                        <page string="Subscriptions">
+                            <field name="subscription_ids">
+                                <tree>
+                                    <field name="plan_id"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="payment_state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_client_search" model="ir.ui.view">
+        <field name="name">esy.saas.client.search</field>
+        <field name="model">esy.saas.client</field>
+        <field name="arch" type="xml">
+            <search string="Clients">
+                <field name="name"/>
+                <field name="subdomain"/>
+                <field name="contact_email"/>
+                <field name="db_name"/>
+                <filter string="Trial" name="trial" domain="[('state', '=', 'trial')]"/>
+                <filter string="Active" name="active" domain="[('state', '=', 'active')]"/>
+                <filter string="Suspended" name="suspended" domain="[('state', '=', 'suspended')]"/>
+                <filter string="Expired" name="expired" domain="[('state', '=', 'expired')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <filter string="Provisioned" name="provisioned" domain="[('provision_state', '=', 'provisioned')]"/>
+                <filter string="Provisioning Failed" name="failed" domain="[('provision_state', '=', 'failed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Plan" name="plan" context="{'group_by': 'plan_id'}"/>
+                    <filter string="State" name="state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_client" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">esy.saas.client</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_client_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No clients yet
+            </p>
+            <p>
+                Create the first client: company name, subdomain and
+                contact email, then press Provision to create its own
+                database.
+            </p>
+        </field>
+    </record>
+</odoo>

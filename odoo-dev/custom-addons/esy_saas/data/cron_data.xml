@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Daily: expire trials whose end date has passed. -->
+    <record id="cron_trial_expiry" model="ir.cron">
+        <field name="name">SaaS: Expire Trials</field>
+        <field name="model_id" ref="model_esy_saas_subscription"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_trial_expiry()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d 02:00:00')"/>
+    </record>
+
+    <!-- Daily: check clients against their plan (users, modules).
+         Reports violations only — never suspends automatically. -->
+    <record id="cron_enforce_plans" model="ir.cron">
+        <field name="name">SaaS: Enforce Plans</field>
+        <field name="model_id" ref="model_esy_saas_client"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_enforce_plans()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d 03:00:00')"/>
+    </record>
+</odoo>

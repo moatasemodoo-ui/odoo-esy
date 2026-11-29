@@ -1,0 +1,170 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* esy_saas_backup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: esy_saas_backup
+#: model:ir.model,name:esy_saas_backup.model_esy_saas_backup
+msgid "SaaS Backup"
+msgstr "نسخة SaaS الاحتياطية"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__client_id
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_backup_search
+msgid "Client"
+msgstr "العميل"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__db_name
+msgid "Database Name"
+msgstr "اسم قاعدة البيانات"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__file_name
+msgid "File Name"
+msgstr "اسم الملف"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__file_path
+msgid "File Path"
+msgstr "مسار الملف"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__file_size
+msgid "File Size (bytes)"
+msgstr "حجم الملف (بايت)"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__state
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_backup_search
+msgid "State"
+msgstr "الحالة"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__backup_date
+msgid "Backup Date"
+msgstr "تاريخ النسخة الاحتياطية"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_backup__log
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_backup_form
+msgid "Log"
+msgstr "السجل"
+
+#. module: esy_saas_backup
+#: selection:esy.saas.backup,state:success
+msgid "Success"
+msgstr "ناجحة"
+
+#. module: esy_saas_backup
+#: selection:esy.saas.backup,state:failed
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_backup_search
+msgid "Failed"
+msgstr "فاشلة"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_client__backup_ids
+#: model:ir.actions.act_window,name:esy_saas_backup.action_esy_saas_backup
+#: model:ir.ui.menu,name:esy_saas_backup.menu_esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_client_form_backup
+msgid "Backups"
+msgstr "النسخ الاحتياطية"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_client__backup_count
+msgid "Backup Count"
+msgstr "عدد النسخ الاحتياطية"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_esy_saas_client__last_backup_date
+msgid "Last Backup Date"
+msgstr "تاريخ آخر نسخة احتياطية"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_res_config_settings__esy_saas_backup_dir
+msgid "SaaS Backup Directory"
+msgstr "مجلد النسخ الاحتياطية (SaaS)"
+
+#. module: esy_saas_backup
+#: model:ir.model.fields,field_description:esy_saas_backup.field_res_config_settings__esy_saas_backup_keep_count
+msgid "Backups to Keep per Client"
+msgstr "عدد النسخ الاحتياطية المحفوظة لكل عميل"
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_client_form_backup
+msgid "Backup Now"
+msgstr "نسخ احتياطي الآن"
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_backup_form
+msgid "Backup Details"
+msgstr "تفاصيل النسخة الاحتياطية"
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.res_config_settings_view_form_saas_backup
+msgid "SaaS Backups"
+msgstr "النسخ الاحتياطية (SaaS)"
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.res_config_settings_view_form_saas_backup
+msgid "Automatic Backups"
+msgstr "النسخ الاحتياطي التلقائي"
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.res_config_settings_view_form_saas_backup
+msgid "Backup Directory"
+msgstr "مجلد النسخ الاحتياطية"
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.res_config_settings_view_form_saas_backup
+msgid "Backups to Keep"
+msgstr "عدد النسخ المحفوظة"
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.res_config_settings_view_form_saas_backup
+msgid "Backups are stored as files on this server only. They are never uploaded or sent anywhere. After each successful backup, older backups beyond the kept count are deleted; the newest backup is never deleted."
+msgstr "تُحفظ النسخ الاحتياطية كملفات على هذا الخادم فقط، ولا تُرفع أو تُرسل إلى أي مكان. بعد كل نسخة ناجحة تُحذف النسخ القديمة التي تتجاوز العدد المحفوظ، ولا تُحذف أحدث نسخة أبداً."
+
+#. module: esy_saas_backup
+#: model_terms:ir.ui.view,arch_db:esy_saas_backup.view_esy_saas_backup_search
+msgid "Successful"
+msgstr "الناجحة"
+
+#. module: esy_saas_backup
+#. odoo-python
+#: code:addons/esy_saas_backup/models/esy_saas_backup.py:0
+msgid "No database name set for this client."
+msgstr "لم يتم تحديد اسم قاعدة البيانات لهذا العميل."
+
+#. module: esy_saas_backup
+#. odoo-python
+#: code:addons/esy_saas_backup/models/esy_saas_backup.py:0
+msgid "Backup file created."
+msgstr "تم إنشاء ملف النسخة الاحتياطية."
+
+#. module: esy_saas_backup
+#. odoo-python
+#: code:addons/esy_saas_backup/models/esy_saas_client.py:0
+msgid "Backup"
+msgstr "النسخ الاحتياطي"
+
+#. module: esy_saas_backup
+#. odoo-python
+#: code:addons/esy_saas_backup/models/esy_saas_client.py:0
+msgid "Backup created successfully: %s"
+msgstr "تم إنشاء النسخة الاحتياطية بنجاح: %s"
+
+#. module: esy_saas_backup
+#. odoo-python
+#: code:addons/esy_saas_backup/models/esy_saas_client.py:0
+msgid "Backup failed: %s"
+msgstr "فشل النسخ الاحتياطي: %s"
